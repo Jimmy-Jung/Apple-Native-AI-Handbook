@@ -1,6 +1,8 @@
 // JunyoungJung · 2026-12-16
 import { icon } from './icons.js'
 
+import { createNavigation } from './reading-ui.js'
+
 const groups = [
   [
     '학습',
@@ -41,35 +43,17 @@ const groups = [
     ]
   ]
 ]
-const last = new Map()
+const workspace = createNavigation(
+  groups.map(([title, icon, pages]) => ({ title, icon, pages })),
+  'Apple Native AI',
+  { help: `<button class="icon" data-help aria-label="사용 방법" title="사용 방법">${icon('help', 20)}</button>` }
+)
 export function navigation(page, route, resume) {
-  const group = groups.find((g) => g[2].some(([id]) => id === page)) || groups[0]
-  last.set(group, route)
-  if (page !== 'intro') last.set(groups[0], group === groups[0] ? route : resume)
-  const rail = document.querySelector('#workspace-rail')
-  rail.innerHTML =
-    '<img width="34" height="34" src="mark.svg" alt="Apple Native AI">' +
-    groups
-      .map(
-        (g) =>
-          `<a href="#${last.get(g) || g[2][0][0]}" ${group === g ? 'aria-current="page"' : ''}>${icon(g[1], 21)}<span>${g[0]}</span></a>`
-      )
-      .join('')
-  rail.insertAdjacentHTML(
-    'beforeend',
-    `<button class="icon" data-help aria-label="사용 방법" title="사용 방법">${icon('help', 20)}</button>`
-  )
-  const tabs = document.querySelector('#workspace-pages')
-  tabs.setAttribute('aria-label', group[0] + ' 메뉴')
-  tabs.innerHTML = group[2]
-    .map(
-      ([key, title]) =>
-        `<a href="#${key === 'intro' ? resume : key}" class="${key === 'intro' ? 'continue' : ''}" ${key === page ? 'aria-current="page"' : ''}>${title}</a>`
-    )
-    .join('')
-  const selected = tabs.querySelector('[aria-current]')
-  if (selected) tabs.scrollLeft = selected.offsetLeft - (tabs.clientWidth - selected.offsetWidth) / 2
-  document.body.dataset.page = page
+  workspace.remember('intro', '#' + resume)
+  workspace.show(page, '#' + route, { intro: '#' + resume })
+  if (groups[0][2].some(([id]) => id === page)) {
+    document.querySelector('#workspace-pages a').classList.add('continue')
+  }
 }
 
 export function category(k) {

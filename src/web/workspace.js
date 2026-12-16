@@ -44,30 +44,22 @@ function drawTree(anchor) {
     if (c) values.push(parts[c.part - 1], c.title, c.m.en, c.m.figureTitle, ...c.m.terms.map((t) => t[0]))
     return values.join(' ').toLowerCase().includes(q)
   }
-  function sections(ps) {
-    return `<div class="toc-sections">${ps.map((p) => `<a data-section="${p.key}" href="#${p.key}" ${p === activePage ? 'aria-current="page"' : ''}><small>${p.c ? p.num : '·'}</small><span>${p.title}</span><i>${checkMark(p)}</i></a>`).join('')}</div>`
+  function sectionLink(p) {
+    return `<a data-section="${p.key}" href="#${p.key}" ${p === activePage ? 'aria-current="page"' : ''}><small>${p.c ? p.num : '·'}</small><span>${esc(p.title)}</span><i>${checkMark(p)}</i></a>`
   }
   const intro = pages.slice(0, 3).filter(matches)
   const lead = intro.length
-    ? `<div class="toc-part"><a class="toc-heading-link ${!activePage.c ? 'current' : ''}" href="#intro">들어가며</a>${q || !activePage.c ? sections(intro) : ''}</div>`
+    ? `<div class="toc-part"><a class="toc-heading-link ${!activePage.c ? 'current' : ''}" href="#intro">들어가며</a>${q || !activePage.c ? `<div class="toc-sections">${intro.map(sectionLink).join('')}</div>` : ''}</div>`
     : ''
-  nav.innerHTML =
-    lead +
-      parts
-        .map((title, i) => {
-          const group = chapters.filter((c) => c.part === i + 1)
-          const rows = group
-            .map((c) => {
-              const active = c === activePage.c
-              const ps = q ? c.pages.filter(matches) : active ? c.pages : []
-              if (q && !ps.length) return ''
-              return `<a class="toc-chapter${active ? ' current' : ''}" data-chapter="${c.n}" href="#m${c.id}"><small>${c.n}장</small><span>${c.title}</span></a>${ps.length ? sections(ps) : ''}`
-            })
-            .join('')
-          if (!rows) return ''
-          return `<div class="toc-part"><a class="toc-heading-link${activePage.c?.part === i + 1 ? ' current' : ''}" href="#m${group[0].id}"><small>${i + 1}부</small><span>${title}</span></a>${rows}</div>`
-        })
-        .join('') || '<p>일치하는 절이 없습니다.</p>'
+  nav.innerHTML = outline({
+    parts: parts.map((title, i) => ({
+      title, number: i + 1,
+      chapters: chapters.filter(c => c.part === i + 1).map(c => ({ number: c.n, title: c.title, items: c.pages }))
+    })),
+    activePart: activePage.c?.part,
+    activeChapter: activePage.c?.n,
+    query: q, opening: lead, matches, href: p => '#m' + p.c.id, link: sectionLink
+  })
   if (anchor != null && chapterRow())
     nav.scrollTop += chapterRow().getBoundingClientRect().top - nav.getBoundingClientRect().top - anchor
   else nav.scrollTop = 0
@@ -134,35 +126,6 @@ function editMemo() {
   editor.focus({ preventScroll: true })
   editor.setSelectionRange(editor.value.length, editor.value.length)
 }
-function openBasics(first) {
-  const dialog = document.createElement('dialog')
-  dialog.className = 'book-basics'
-  dialog.innerHTML = `<header class="row spread"><b>기초 지식</b><button class="icon" aria-label="닫기">${icon('close', 21)}</button></header><div class="basics-content"></div>`
-  const content = dialog.lastElementChild,
-    close = dialog.querySelector('button')
-  function show(link) {
-    dialog.setAttribute('aria-label', link.textContent.trim())
-    content.innerHTML = supplement(link.hash.slice(1))
-    content.scrollTop = 0
-  }
-  close.onclick = () => dialog.close()
-  content.onclick = (e) => {
-    const next = e.target.closest('a[href^="#foundation"]')
-    if (!next || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
-    e.preventDefault()
-    e.stopPropagation()
-    show(next)
-    close.focus()
-  }
-  dialog.onkeydown = (e) => {
-    e.stopPropagation()
-    cycleTab(e, dialog)
-  }
-  dialog.onclose = () => dialog.remove()
-  document.body.append(dialog)
-  show(first)
-  dialog.showModal()
-}
 function panel() {
   const p = activePage,
     c = p.c
@@ -188,20 +151,16 @@ function panel() {
       '<b>관련 개념</b>' + related + link(c ? 'm' + c.id + '-s7' : 'book', '개념 사전에서 보기', 'textlink'),
     memo: `<textarea id="note-${p.key}" aria-label="이 절의 메모" data-note="${p.key}" placeholder="읽다가 떠오른 생각을 적어 보세요.">${esc(state.notes[p.key] || '')}</textarea><p role="status">이 브라우저에 자동 저장됩니다.</p>`
   }
-  tools.innerHTML = `<header class="row spread"><b>학습 도구</b>${control('close-tools', 'close', '학습 도구 접기')}</header>
- <div class="book-tabs">${tabs.map(([id, name, label]) => `<button data-tab="${id}" aria-pressed="${id === toolTab}">${icon(name, 15)}${label}</button>`).join('')}</div>
- <div class="tool-body">${toolTab === 'memo' || toolTab === 'sim' ? `<div class="small-label">${p.num} ${c ? '· ' + esc(c.m.en) : ''}</div>` : ''}<h3>${p.title}</h3>${content[toolTab]}</div>`
+  const label = toolTab === 'memo' || toolTab === 'sim'
+    ? `<div class="small-label">${p.num} ${c ? '· ' + esc(c.m.en) : ''}</div>` : ''
+  tools.innerHTML = toolPanel(tabs, toolTab, `${label}<h3>${esc(p.title)}</h3>${content[toolTab]}`)
   calculate(tools.querySelector('[data-model]'))
   for (const experiment of tools.querySelectorAll('[data-live]')) updateExperiment(experiment)
-  tools.querySelectorAll('.basics-list a').forEach((link) => {
-    link.setAttribute('aria-haspopup', 'dialog')
-    link.onclick = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
-      e.preventDefault()
-      e.stopPropagation()
-      openBasics(link)
-    }
-  })
+  if (toolTab === 'basics') {
+    bindBasics(tools, (content, link) => {
+      content.innerHTML = supplement(link.hash.slice(1))
+    }, 'a[href^="#foundation"]')
+  }
   $('#close-tools').onclick = () => {
     if (document.body.classList.contains('tools-open')) return closeShelf()
     pager.preserve(() => document.body.classList.remove('tools-pinned'))

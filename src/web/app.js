@@ -1,10 +1,11 @@
 // JunyoungJung · 2026-12-16
+import { outline, toolPanel, bindBasics } from './reading-ui.js'
 import { dialogs } from './dialogs.js'
 import { data } from './book-data.js'
 import { navigation, category } from './navigation.js'
 import { scrollReader } from './scroll-reader.js'
 import { icon } from './icons.js'
-import { setupShelf, closeShelf, openOverlay, resizePanel, cycleTab } from './shelf.js'
+import { setupShelf, closeShelf, openOverlay, resizePanel } from './shelf.js'
 import { trackPanel, showPosition, showProgress } from './shelf.js'
 
 document.body.insertAdjacentHTML('beforeend', dialogs)

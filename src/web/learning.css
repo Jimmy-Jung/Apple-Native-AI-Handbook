@@ -1296,65 +1296,21 @@ body:not(.book-mode) #main {
 #main .small {
   font-size: 14px;
 }
-#book-tools .book-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 5px;
-}
-#book-tools .book-tabs button {
-  height: 36px;
-}
 #book-tools .tool-body h3 {
   font-size: 16px;
   line-height: 1.6;
   margin: 0 0 14px;
 }
-html:has(.book-basics[open]) {
-  overflow: hidden;
-}
 .book-basics {
-  width: min(960px, 94vw);
-  padding: 0;
   border: 0;
-  overflow: hidden;
   border-radius: 16px;
   color: var(--ink);
 }
-.book-basics header {
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--line);
-}
 .basics-content {
-  padding: 16px clamp(16px, 4vw, 32px) 24px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  max-height: calc(85dvh - 56px);
+  padding-top: 16px;
 }
 .basics-content h1 {
   font-size: 25px;
-}
-.basics-list {
-  display: grid;
-  gap: 8px;
-  margin-top: 20px;
-}
-.basics-list b {
-  font-size: 14px;
-  color: var(--muted);
-}
-.basics-list a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  line-height: 1.5;
-  color: var(--blue-ink);
-}
-.basics-list a:hover {
-  background: var(--tint);
 }
 #book-tools .tool-body .textlink {
   margin-top: 14px;
