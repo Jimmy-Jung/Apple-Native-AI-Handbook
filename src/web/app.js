@@ -51,8 +51,11 @@ function swiftCode(source) {
     )
     .join('')
 }
+function codeBlock(label, code) {
+  return `<div class="handbook-code"><div><span>${esc(label)}</span><button type="button" onclick="copy(this)">코드 복사</button></div><pre>${swiftCode(code)}</pre></div>`
+}
 function excerpt(v) {
-  return `<div class="source"><div><span>TutorLab　/　V${v.id} · ${v.file} ${v.line}행</span><button onclick="copy(this)">코드 복사</button></div><pre>${swiftCode(v.code)}</pre></div>`
+  return codeBlock(`TutorLab　/　V${v.id} · ${v.file} ${v.line}행`, v.code)
 }
 const pages = data.sections.map(({ id: key, title, module, body, labId }, pos) => {
   const c = byModule(module)

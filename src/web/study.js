@@ -193,9 +193,9 @@ function supplement(key) {
       flow(['입력', '계산', '적용']) +
       '<p>' +
       example +
-      '</p><div class="source"><div>Swift · 계산 예시</div><pre>' +
-      swiftCode(swift) +
-      '</pre></div><h2>교재에서 이어 보기</h2><div class="row">' +
+      '</p>' +
+      codeBlock('Swift · 계산 예시', swift) +
+      '<h2>교재에서 이어 보기</h2><div class="row">' +
       ml(ids) +
       '</div>' +
       link('foundations', '전체 기초 지식맵', '')

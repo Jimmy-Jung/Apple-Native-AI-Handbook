@@ -34,15 +34,6 @@
     color: var(--muted);
     margin-top: 12px;
   }
-  .diagram {
-    background: #f1f6ff;
-    border: 1px solid #dbe8ff;
-    border-radius: 17px;
-    padding: 22px;
-  }
-  .diagram svg {
-    width: 100%;
-  }
   code,
   pre {
     font:
@@ -55,35 +46,6 @@
     background: var(--tint);
     padding: 1px 4px;
     border-radius: 4px;
-  }
-  .source {
-    color: #e8eeff;
-    background: var(--code);
-    border-radius: 13px;
-    overflow: hidden;
-    margin: 18px 0;
-  }
-  .source > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 19px;
-    border-bottom: 1px solid #ffffff28;
-    font-size: 13px;
-  }
-  .source button {
-    padding: 3px 9px;
-    background: transparent;
-    border: 1px solid #ffffff40;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  .source pre {
-    margin: 0;
-    padding: 17px 19px;
-    overflow: auto;
-    font-size: 13.5px;
   }
   .kw {
     color: #b8b0ff;
@@ -211,53 +173,9 @@
     background: var(--accent);
     border-color: transparent;
   }
-  .slim {
-    display: none;
-  }
   .foot {
     gap: 12px;
     flex-wrap: wrap;
-  }
-  @media (max-width: 620px) {
-    .paper svg,
-    .diagram svg {
-      display: none;
-    }
-    .slim {
-      display: block;
-    }
-    .paper .slim svg {
-      display: block;
-      max-width: 385px;
-      margin: auto;
-    }
-    .paper .slim svg + svg {
-      border-top: 1px solid var(--line);
-    }
-    .diagram .slim {
-      padding: 10px;
-      text-align: center;
-      color: #2259bd;
-      font-weight: 650;
-    }
-    .slim div {
-      padding: 10px;
-      border: 1px solid #c9d9f4;
-      background: white;
-      border-radius: 10px;
-    }
-    .slim div:nth-child(2) {
-      background: #2259bd;
-      color: white;
-    }
-    .slim div:first-child {
-      display: flex;
-      justify-content: space-around;
-    }
-    .slim strong {
-      font-size: 21px;
-      margin-left: 10px;
-    }
   }
   [hidden] {
     display: none !important;
@@ -478,13 +396,6 @@
     #reader section > svg {
       width: 100%;
     }
-    #reader .source > div {
-      gap: 7px;
-      padding: 10px;
-    }
-    .source button {
-      flex-shrink: 0;
-    }
   }
   em {
     color: var(--accent);
@@ -607,20 +518,6 @@
   }
   main details[open] summary {
     margin-bottom: 10px;
-  }
-  main details pre,
-  main > pre {
-    overflow: auto;
-    max-width: 100%;
-  }
-  main > pre {
-    background: var(--code);
-    color: white;
-    border-radius: 10px;
-    padding: 16px;
-  }
-  main .source pre {
-    font-size: 0.8em;
   }
   .term {
     color: var(--accent);
@@ -787,12 +684,6 @@
     .pager {
       font-size: 14px;
       gap: 12px;
-    }
-    .source > div {
-      gap: 10px;
-    }
-    .source button {
-      flex-shrink: 0;
     }
     .box {
       padding: 13px;
@@ -1200,27 +1091,98 @@ body:not(.book-mode) #main {
 #main summary + * {
   margin-top: 12px;
 }
-#main .source pre,
-#main > pre {
-  background: var(--code);
-  color: #f1f6ff;
-  font-size: 0.82em;
-  line-height: 1.75;
-  max-width: 100%;
-  overflow: auto;
-  padding: 18px;
-}
-#main .source > div {
-  color: #dfebff;
-  background: #1e3151;
-}
-#main .source button {
-  color: white;
-}
 #main svg:not([width]),
 #large svg {
   width: 100%;
   display: block;
+}
+/* Atlas의 출처 링크와 화살표에 쓰이는 스타일이 코드와 본문 그림에 섞이지 않도록 분리한다. */
+.handbook-code {
+  margin: 18px 0;
+  border-radius: 13px;
+  background: #16253f;
+  color: #f1f6ff;
+  overflow: hidden;
+  min-width: 0;
+}
+.handbook-code > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(12px, 2vw, 18px);
+  border-bottom: 1px solid #ffffff26;
+  background: #1e3151;
+  color: #dfebff;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.handbook-code button {
+  flex: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  min-height: 32px;
+  border: 1px solid #ffffff55;
+  border-radius: 7px;
+  color: white;
+}
+.handbook-code button:is(:hover, :focus-visible) {
+  background: #ffffff19;
+}
+.handbook-code pre {
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  font-size: max(13px, 0.82em);
+  line-height: 1.75;
+}
+.model-diagram {
+  container-type: inline-size;
+  background: #f1f6ff;
+  border: 1px solid #dbe8ff;
+  border-radius: 17px;
+  padding: clamp(12px, 2vw, 22px);
+}
+.model-diagram > .slim {
+  display: none;
+}
+@container (max-width: 540px) {
+  #main .model-diagram > svg {
+    display: none;
+  }
+  .model-diagram > .slim {
+    display: grid;
+    gap: 4px;
+    color: #2259bd;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 620;
+    line-height: 1.55;
+  }
+  .model-diagram .slim div {
+    padding: 10px;
+    border: 1px solid #c9d9f4;
+    background: white;
+    border-radius: 10px;
+  }
+  .model-diagram .slim div:first-child {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .model-diagram .slim div:nth-child(2) {
+    background: #2259bd;
+    color: white;
+  }
+  .model-diagram .slim strong {
+    font-size: 21px;
+    margin-left: 10px;
+  }
 }
 #main .art {
   width: 65% !important;
@@ -1523,12 +1485,6 @@ html:has(.book-basics[open]) {
   }
   #main .leaf h2 {
     font-size: 21px;
-  }
-  #main .source > div {
-    gap: 10px;
-  }
-  #main .source button {
-    flex-shrink: 0;
   }
   .reading-position {
     font-size: 12px;

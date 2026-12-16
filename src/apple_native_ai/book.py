@@ -77,7 +77,7 @@ def manuscript(root):
             if token not in {"figure", "lab:lab", "lab:route", "lab:loop", *(f"swift:{i}" for i in expected)}:
                 raise ValueError(f"{key} · 지원하지 않는 블록 {token}")
         # 기존 코드 블록 안의 빈 줄은 Markdown 문단으로 나누지 않는다.
-        blocks = re.split(r"(<div class=\"source\">.*?</pre></div>)", source, flags=re.S)
+        blocks = re.split(r"(<div class=\"handbook-code\">.*?</pre></div>)", source, flags=re.S)
         item["body"] = "".join(b if n % 2 else md.render(b) for n, b in enumerate(blocks))
     if remaining:
         extra = ", ".join(str(p.relative_to(content)) for p in sorted(remaining))

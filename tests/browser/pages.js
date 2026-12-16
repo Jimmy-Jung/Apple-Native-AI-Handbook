@@ -3,7 +3,7 @@ async (page) => {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   const reports = []
-  for (const width of [390, 1360]) {
+  for (const width of [390, 1024, 1360]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto('http://127.0.0.1:8764/#intro')
     await page.reload()
@@ -15,8 +15,55 @@ async (page) => {
         const bad = [],
           wide = [],
           blocks = [],
-          anchors = []
-        let tested = 0
+          anchors = [],
+          layout = []
+        let tested = 0,
+          codeBlocks = 0,
+          figures = 0
+        function checkLayout(root, key) {
+          for (const details of root.querySelectorAll('details:has(pre)')) details.open = true
+          for (const pre of root.querySelectorAll('pre')) {
+            const box = pre.closest('.handbook-code')
+            const button = box?.querySelector('button')
+            if (
+              !button ||
+              !pre.clientWidth ||
+              button.getBoundingClientRect().bottom > pre.getBoundingClientRect().top + 1 ||
+              pre.clientWidth < box.clientWidth - 1 ||
+              pre.scrollWidth > pre.clientWidth + 1 ||
+              box.scrollWidth > box.clientWidth + 1 ||
+              getComputedStyle(button).whiteSpace !== 'nowrap'
+            )
+              layout.push([key, 'code'])
+            codeBlocks++
+          }
+          for (const svg of root.querySelectorAll('figure svg')) {
+            const rect = svg.getBoundingClientRect()
+            if (!rect.width) continue
+            const frame = svg.closest('figure').getBoundingClientRect()
+            if (
+              rect.top < frame.top - 1 ||
+              rect.bottom > frame.bottom + 1 ||
+              getComputedStyle(svg).transform !== 'none'
+            )
+              layout.push([key, 'figure'])
+            figures++
+          }
+          if (key === 'm6-s1') {
+            const model = root.querySelector('.model-diagram')
+            const diagram = model?.querySelector('svg')?.getBoundingClientRect()
+            const slim = model?.querySelector('.slim')?.getBoundingClientRect()
+            if (
+              !diagram ||
+              !slim ||
+              !!diagram.width === !!slim.width ||
+              (innerWidth === 390 && !slim.width) ||
+              (innerWidth === 1360 && !diagram.width) ||
+              diagram.width > model.clientWidth + 1
+            )
+              layout.push([key, 'model'])
+          }
+        }
         async function open(key) {
           if (location.hash === '#' + key) return
           await new Promise((resolve) => {
@@ -31,6 +78,7 @@ async (page) => {
           if (document.documentElement.scrollWidth > innerWidth + 1) wide.push(id)
           if (!el?.querySelector('.lessonText')?.textContent.trim() || el?.innerText.includes('{{'))
             blocks.push(id)
+          if (el) checkLayout(el, id)
           tested++
         }
         const extras = [
@@ -64,6 +112,7 @@ async (page) => {
         ]
         for (const key of extras) {
           await open(key)
+          checkLayout(document.querySelector('main'), key)
           if (!document.querySelector('main h1')) bad.push(key)
           if (document.documentElement.scrollWidth > innerWidth + 1) wide.push(key)
         }
@@ -71,7 +120,18 @@ async (page) => {
           await open('try-v' + v.id)
           if (!document.querySelector('[data-anchor="try-v' + v.id + '"]')) anchors.push(v.id)
         }
-        return { width: innerWidth, tested, extras: extras.length, bad, wide, blocks, anchors }
+        return {
+          width: innerWidth,
+          tested,
+          extras: extras.length,
+          bad,
+          wide,
+          blocks,
+          anchors,
+          codeBlocks,
+          figures,
+          layout
+        }
       })
     )
   }

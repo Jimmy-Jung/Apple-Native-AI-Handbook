@@ -433,7 +433,7 @@ if consent {
 학생의 답이 틀렸다는 사실은 대입으로 알 수 있다. 그다음에 어떤 힌트를 건넬지는 또 다른 문제다. 이 두 판단 사이에 **MLModel**이 어디에 놓이는지 살펴보자.
 
 <figure>
-<div class="diagram" role="img" aria-label="signMatch 1과 priorCount 2를 입력하면 MLModel이 0.70을 반환한다">
+<div class="model-diagram" role="img" aria-label="signMatch 1과 priorCount 2를 입력하면 MLModel이 0.70을 반환한다">
 <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgNzYwIDIyMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWhpZGRlbj0idHJ1ZSIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQXBwbGUgU0QgR290aGljIE5lbyxzYW5zLXNlcmlmIj48dGV4dCB4PSIxMDIiIHk9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmaWxsPSIjNDE2Mzk3IiBmb250LXdlaWdodD0iNjgwIj4wMeOAgOyeheugpSDtirnsp5U8L3RleHQ+PHRleHQgeD0iMzgwIiB5PSIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzQxNjM5NyIgZm9udC13ZWlnaHQ9IjY4MCI+MDLjgIDrqqjrjbgg7Iuk7ZaJPC90ZXh0Pjx0ZXh0IHg9IjY1NyIgeT0iMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM0MTYzOTciIGZvbnQtd2VpZ2h0PSI2ODAiPjAz44CA7Lac66Cl6rCSPC90ZXh0PjxyZWN0IHg9IjIiIHk9IjUxIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjY4IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYzlkOWY0IiByeD0iMTIiIC8+PHRleHQgeD0iMTkiIHk9IjkyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMyNDNkNjQiIGZvbnQtd2VpZ2h0PSI1NjAiPnNpZ25NYXRjaDwvdGV4dD48dGV4dCB4PSIxNzMiIHk9Ijk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMTg1ZWQwIiBmb250LXdlaWdodD0iNjUwIj4xPC90ZXh0PjxyZWN0IHg9IjIiIHk9IjEzNCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2OCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2M5ZDlmNCIgcng9IjEyIiAvPjx0ZXh0IHg9IjE5IiB5PSIxNzUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzI0M2Q2NCIgZm9udC13ZWlnaHQ9IjU2MCI+cHJpb3JDb3VudDwvdGV4dD48dGV4dCB4PSIxNzMiIHk9IjE3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzE4NWVkMCIgZm9udC13ZWlnaHQ9IjY1MCI+MjwvdGV4dD48cGF0aCBkPSJNMjAzIDg1aDI5cTE0IDAgMTQgMTR2NTVxMCAxNC0xNCAxNGgtMjlNMjQ2IDEyNmgzNG0tNy02IDcgNi03IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRkNzljYSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTMwOCA0OXYtOSBNMzA4IDIwMXY5IiBmaWxsPSJub25lIiBzdHJva2U9IiM4OWE5ZTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik0zNTUgNDl2LTkgTTM1NSAyMDF2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODlhOWUyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNNDAyIDQ5di05IE00MDIgMjAxdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg5YTllMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTQ0OSA0OXYtOSBNNDQ5IDIwMXY5IiBmaWxsPSJub25lIiBzdHJva2U9IiM4OWE5ZTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjI4NyIgeT0iNDkiIHdpZHRoPSIxODYiIGhlaWdodD0iMTUzIiBmaWxsPSIjMjI1OWJkIiBzdHJva2U9IiMxYTRkYTciIHJ4PSIxNyIgLz48dGV4dCB4PSIzODAiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyOCIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI2NTAiPk1MTW9kZWw8L3RleHQ+PHRleHQgeD0iMzgwIiB5PSIxNTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiNkYmVhZmYiIGZvbnQtd2VpZ2h0PSI1MDAiPnByZWRpY3Rpb24oZnJvbTopPC90ZXh0PjxwYXRoIGQ9Ik00NzQgMTI2aDczbS03LTYgNyA2LTcgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGQ3OWNhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cmVjdCB4PSI1NTQiIHk9IjUxIiB3aWR0aD0iMjAzIiBoZWlnaHQ9IjE1MSIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2M5ZDlmNCIgcng9IjEyIiAvPjx0ZXh0IHg9IjY1NiIgeT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmaWxsPSIjNWE2Zjk0IiBmb250LXdlaWdodD0iNTUwIj5zY29yZTwvdGV4dD48dGV4dCB4PSI2NTYiIHk9IjE1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI0NiIgZmlsbD0iIzFiNWFiZSIgZm9udC13ZWlnaHQ9IjcwMCI+MC43MDwvdGV4dD48L3N2Zz4=" />
 <div class="slim">
 <div>
@@ -539,7 +539,7 @@ Core ML은 이 객체들이 속한 프레임워크다. Create ML은 지원하는
 
 Mac 스크립트는 원본 파일을 컴파일한 뒤 실행 객체를 만든다. Xcode가 앱 번들용으로 모델을 이미 컴파일한 경우에는 이 단계를 매 질문마다 반복할 필요가 없다.
 
-<div class="source">
+<div class="handbook-code">
 
 <div>
 
@@ -558,7 +558,7 @@ print(<span class="str">"입력"</span>, keys)
 
 `modelDescription`은 이 모델이 어떤 입력과 출력을 기대하는지 알려 준다. 두 입력은 모두 Double이다. 화면에서 계산한 오류 횟수가 Int여도 모델에 맞게 바꿔야 한다.
 
-<div class="source">
+<div class="handbook-code">
 
 <div>
 
@@ -588,7 +588,7 @@ Create ML에서 지원하는 표 형식 분류기를 학습하거나 coremltools
 
 `Example/Run.swift`와 `Example/HintScore.mlmodel`을 한 폴더에 저장한다. 터미널에서 두 파일이 있는 폴더(전체 묶음에서는 `Example`)를 열고 `swift Run.swift`를 실행한다. Xcode 27.2를 설치한 이 Mac에서 아래 네 경우를 확인했다. 모델과 실행 파일은 같은 폴더에 둔다.
 
-<div class="source">
+<div class="handbook-code">
 
 <div>
 
@@ -726,7 +726,7 @@ Swift로 계산 확인하기
 
 토큰마다 같은 양을 할당한다고 가정한 손계산을 Swift로 옮겼다. 모델이 일부 구간만 저장하거나 캐시를 압축한다면 실제 보관 토큰 수와 자료형부터 바꿔야 한다.
 
-<div class="source">
+<div class="handbook-code">
 
 <div>
 
@@ -962,7 +962,7 @@ MLX는 배열 연산을 지연 평가하므로 계산을 예약한 직후 타이
 
 두 입력의 공통 구간이 끝나는 위치를 찾는다. 한쪽이 다른 쪽의 접두어인 경우도 잡도록 개수를 따로 비교한다. 모델을 실행하기 전에 적용할 수 있는 입력 검사다.
 
-<div class="source">
+<div class="handbook-code">
 
 <div>
 

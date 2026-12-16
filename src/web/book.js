@@ -123,9 +123,9 @@ function guideLinks(m) {
   )
 }
 async function copy(button) {
-  const pre = button.closest('.source').querySelector('pre')
+  const pre = button.closest('.handbook-code').querySelector('pre')
   try {
-    await navigator.clipboard.writeText(pre.innerText)
+    await navigator.clipboard.writeText(pre.textContent)
     button.innerText = '복사 완료'
   } catch {
     const r = document.createRange()
@@ -146,13 +146,9 @@ function project(v) {
     v.steps +
     '</p><div class="box tint"><strong>완료 기준</strong><p>' +
     v.done +
-    '</p></div><div class="line"><h3>Swift 실습 코드</h3><button class="pill" onclick="copyCode(this)">복사</button></div><small>' +
-    v.file +
-    ' · ' +
-    v.line +
-    '행부터 발췌 · Xcode 27.2</small><pre>' +
-    swiftCode(v.code) +
-    '</pre><h3>확장 과제</h3><p>' +
+    '</p></div><h3>Swift 실습 코드</h3><small>Xcode 27.2</small>' +
+    excerpt(v) +
+    '<h3>확장 과제</h3><p>' +
     v.more +
     '</p><h3>관련 모듈</h3><div class="row">' +
     ml(v.m) +
@@ -163,18 +159,6 @@ function project(v) {
     ' ' +
     link('notes', '노트 보기')
   )
-}
-async function copyCode(b) {
-  try {
-    await navigator.clipboard.writeText($('pre').innerText)
-    b.textContent = '복사됨'
-  } catch {
-    let r = document.createRange()
-    r.selectNodeContents($('pre'))
-    getSelection().removeAllRanges()
-    getSelection().addRange(r)
-    b.textContent = '⌘C로 복사'
-  }
 }
 function diagrams(rows) {
   return rows
@@ -350,7 +334,7 @@ function troubleshoot(c) {
 function practice(v) {
   return `<details class="practice" ${simulated.includes(v.id) ? '' : `data-anchor="try-v${v.id}" open`}>
  <summary>TutorLab V${v.id}　${v.title}</summary><small>${v.dep} · ${v.file} ${v.line}행</small>
- <p>${v.steps}</p><details><summary>Swift 코드와 대조하기</summary><div class="source"><div>Swift · TutorLab<button onclick="copy(this)">복사</button></div><pre>${swiftCode(v.code)}</pre></div></details>
+ <p>${v.steps}</p><details><summary>Swift 코드와 대조하기</summary>${excerpt(v)}</details>
  <details><summary>완료 기준과 확장 과제</summary><p>${v.done}</p><p><b>확장 과제</b>　${v.more}</p></details>
  <div class="row">${link('v' + v.id, '실습 기록 열기', '')}${link('setup', '실행 환경 보기', '')}</div></details>`
 }

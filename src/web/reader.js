@@ -206,7 +206,6 @@ document.addEventListener('keydown', (e) => {
 })
 Object.assign(window, {
   copy,
-  copyCode,
   fullFigure,
   calc,
   advance,
