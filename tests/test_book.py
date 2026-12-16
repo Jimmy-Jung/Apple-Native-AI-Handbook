@@ -31,14 +31,30 @@ class HandbookTests(TestCase):
         self.assertEqual(len(book["parts"]), 5)
         self.assertEqual([c["id"] for c in book["chapters"]], [1, 2, 3, 6, 4, 5, *range(7, 16)])
         ids = [s["id"] for s in book["sections"]]
-        self.assertEqual(ids[:3], ["intro", "how", "setup"])
-        self.assertEqual(len(ids), 111)
+        self.assertEqual(ids[:2], ["intro", "m1-s1"])
+        self.assertEqual(set(book["guides"]), {"how", "setup"})
+        self.assertEqual(sum(bool(p["module"]) for p in book["sections"]), 108)
+        self.assertEqual(len(ids), 109)
         self.assertIn("memory-1", ids)
         self.assertIn("m8-s6", ids)
         self.assertEqual(len(book["M"][3]["terms"][18]), 3)
         self.assertIn("KV Cache", book["M"][3]["terms"][18][0])
         self.assertEqual(sum("{{figure}}" in s["body"] for s in book["sections"]), 15)
         self.assertEqual(len(book["J"]), 15)
+
+    def test_section_learning_links(self):
+        book = self.data
+        for item in book["sections"][1:]:
+            module = book["M"][item["module"] - 1]
+            self.assertIn("concepts", item)
+            for i in item["concepts"]:
+                self.assertTrue(module["examples"][i])
+                self.assertEqual(len(module["paths"][i]), 3)
+            self.assertTrue(book["topics"][item["foundation"]][1])
+        by_key = {s["id"]: s for s in book["sections"]}
+        self.assertNotEqual(by_key["m8-s2"]["concepts"], by_key["m8-s3"]["concepts"])
+        self.assertIn("Reciprocal Rank Fusion (RRF)",
+                      [book["M"][7]["terms"][i][0] for i in by_key["m8-s3"]["concepts"]])
 
     def test_source_and_labs(self):
         projects = self.data["P"]

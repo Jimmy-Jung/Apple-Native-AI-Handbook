@@ -124,561 +124,1201 @@
   "sections": [
     {
       "id": "intro",
-      "title": "이 책에서 만들 것",
-      "module": 0
-    },
-    {
-      "id": "how",
-      "title": "이 책을 읽는 방법",
-      "module": 0
-    },
-    {
-      "id": "setup",
-      "title": "실습 환경 준비",
+      "title": "들어가며",
       "module": 0
     },
     {
       "id": "m1-s1",
       "title": "모델을 쓸 수 있는가",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        0,
+        1,
+        2
+      ],
+      "foundation": 11
     },
     {
       "id": "m1-s2",
       "title": "기기가 지원되면 바로 답할 수 있을까?",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        11,
+        10,
+        13
+      ],
+      "foundation": 11
     },
     {
       "id": "m1-s3",
       "title": "한국어 튜터를 여는 두 조건",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        12,
+        10,
+        4
+      ],
+      "foundation": 4
     },
     {
       "id": "m1-s4",
       "title": "모델이 바뀌면 같은 답이 나올까?",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        16,
+        14,
+        15
+      ],
+      "foundation": 11
     },
     {
       "id": "m1-s5",
       "title": "Swift · 기기 상태와 한국어 지원 확인",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        4,
+        10,
+        12
+      ],
+      "foundation": 10
     },
     {
       "id": "m1-s6",
       "title": "직접 확인하기",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        10,
+        11,
+        12
+      ],
+      "foundation": 11
     },
     {
       "id": "m1-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 1
+      "module": 1,
+      "concepts": [
+        2,
+        5,
+        3
+      ],
+      "foundation": 4
     },
     {
       "id": "m2-s1",
       "title": "세션에 질문을 보내는 과정",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        3,
+        0,
+        1
+      ],
+      "foundation": 4
     },
     {
       "id": "m2-s2",
       "title": "후속 질문은 무엇을 기억할까?",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        8,
+        7,
+        26
+      ],
+      "foundation": 9
     },
     {
       "id": "m2-s3",
       "title": "두 번째 조각이 첫 문장을 포함하는 이유",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        17,
+        18,
+        3
+      ],
+      "foundation": 10
     },
     {
       "id": "m2-s4",
       "title": "도구 결과가 학생의 답변이 되는 과정",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        21,
+        19,
+        20
+      ],
+      "foundation": 5
     },
     {
       "id": "m2-s5",
       "title": "Swift · 누적 응답을 화면에 반영하기",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        18,
+        17,
+        29
+      ],
+      "foundation": 10
     },
     {
       "id": "m2-s6",
       "title": "직접 확인하기",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        4,
+        5,
+        12
+      ],
+      "foundation": 4
     },
     {
       "id": "m2-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 2
+      "module": 2,
+      "concepts": [
+        27,
+        28,
+        26
+      ],
+      "foundation": 9
     },
     {
       "id": "m3-s1",
       "title": "풀이를 기기 밖으로 보내기 전에",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        0,
+        6,
+        7
+      ],
+      "foundation": 11
     },
     {
       "id": "m3-s2",
       "title": "긴 풀이에서 어떤 정보만 보낼까?",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        7,
+        6,
+        16
+      ],
+      "foundation": 7
     },
     {
       "id": "m3-s3",
       "title": "원격 경로가 열리는 세 조건",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        11,
+        13,
+        14
+      ],
+      "foundation": 11
     },
     {
       "id": "m3-s4",
       "title": "전송이 끊겼을 때의 처리",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        17,
+        14,
+        10
+      ],
+      "foundation": 10
     },
     {
       "id": "m3-s5",
       "title": "Swift · 전송 동의와 한도 검사",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        13,
+        11,
+        6
+      ],
+      "foundation": 11
     },
     {
       "id": "m3-s6",
       "title": "직접 확인하기",
       "module": 3,
-      "labId": "route"
+      "labId": "route",
+      "concepts": [
+        14,
+        10,
+        17
+      ],
+      "foundation": 10
     },
     {
       "id": "m3-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 3
+      "module": 3,
+      "concepts": [
+        6,
+        5,
+        9
+      ],
+      "foundation": 7
     },
     {
       "id": "m6-s1",
       "title": "MLModel은 무엇을 실행할까?",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        1,
+        0,
+        6
+      ],
+      "foundation": 11
     },
     {
       "id": "m6-s2",
       "title": "왜 답안 전체를 넘기지 않을까?",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        4,
+        5,
+        19
+      ],
+      "foundation": 1
     },
     {
       "id": "m6-s3",
       "title": "0.70은 어디에서 왔을까?",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        17,
+        6,
+        16
+      ],
+      "foundation": 0
     },
     {
       "id": "m6-s4",
       "title": "같은 모델이라는 말이 가리키는 세 가지",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        13,
+        9,
+        1
+      ],
+      "foundation": 11
     },
     {
       "id": "m6-s5",
       "title": "Swift · 입력 이름과 타입 확인",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        5,
+        4,
+        1
+      ],
+      "foundation": 1
     },
     {
       "id": "m6-s6",
       "title": "실습 · 실행 결과와 반례",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        6,
+        17,
+        19
+      ],
+      "foundation": 0
     },
     {
       "id": "m6-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 6
+      "module": 6,
+      "concepts": [
+        2,
+        3,
+        23
+      ],
+      "foundation": 6
     },
     {
       "id": "memory-1",
       "title": "AI 모델은 메모리를 어디에 사용하는가?",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        21,
+        18,
+        24
+      ],
+      "foundation": 7
     },
     {
       "id": "memory-2",
       "title": "모델의 가중치란 무엇인가?",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        20,
+        7,
+        9
+      ],
+      "foundation": 1
     },
     {
       "id": "memory-3",
       "title": "문장은 어떻게 토큰으로 변환되는가?",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        7,
+        8,
+        17
+      ],
+      "foundation": 4
     },
     {
       "id": "memory-4",
       "title": "모델은 다음 토큰을 어떻게 예측하는가?",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        17,
+        9,
+        10
+      ],
+      "foundation": 5
     },
     {
       "id": "memory-5",
       "title": "이전 계산 결과를 왜 저장하는가?",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        22,
+        17,
+        18
+      ],
+      "foundation": 9
     },
     {
       "id": "m4-s1",
       "title": "KV 캐시의 동작 원리",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        18,
+        12,
+        17
+      ],
+      "foundation": 9
     },
     {
       "id": "m4-s2",
       "title": "KV 캐시의 메모리 사용량 계산",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        4,
+        18,
+        24
+      ],
+      "foundation": 7
     },
     {
       "id": "m4-s4",
       "title": "양자화로 줄일 수 있는 메모리",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        19,
+        20,
+        21
+      ],
+      "foundation": 8
     },
     {
       "id": "m4-s6",
       "title": "실습 · 문맥 길이와 메모리",
       "module": 4,
-      "labId": "lab"
+      "labId": "lab",
+      "concepts": [
+        24,
+        5,
+        18
+      ],
+      "foundation": 7
     },
     {
       "id": "m4-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 4
+      "module": 4,
+      "concepts": [
+        27,
+        28,
+        25
+      ],
+      "foundation": 6
     },
     {
       "id": "m5-s1",
       "title": "변환 전후의 입력 맞추기",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        7,
+        8,
+        10
+      ],
+      "foundation": 1
     },
     {
       "id": "m5-s2",
       "title": "같은 이미지를 넣었다는 말은 충분할까?",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        10,
+        11,
+        12
+      ],
+      "foundation": 0
     },
     {
       "id": "m5-s3",
       "title": "최댓값의 위치가 같아도 앱의 행동은 바뀐다",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        21,
+        20,
+        4
+      ],
+      "foundation": 8
     },
     {
       "id": "m5-s4",
       "title": "모델 로딩과 실행 준비",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        13,
+        9,
+        14
+      ],
+      "foundation": 6
     },
     {
       "id": "m5-s5",
       "title": "Swift · 모델 로드 시간 측정",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        9,
+        13,
+        19
+      ],
+      "foundation": 11
     },
     {
       "id": "m5-s6",
       "title": "직접 확인하기",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        19,
+        14,
+        15
+      ],
+      "foundation": 7
     },
     {
       "id": "m5-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 5
+      "module": 5,
+      "concepts": [
+        16,
+        17,
+        18
+      ],
+      "foundation": 7
     },
     {
       "id": "m7-s1",
       "title": "문장이 모델의 입력이 되기까지",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        10,
+        11,
+        13
+      ],
+      "foundation": 4
     },
     {
       "id": "m7-s2",
       "title": "두 기기의 질문이 정말 같을까?",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        11,
+        10,
+        8
+      ],
+      "foundation": 4
     },
     {
       "id": "m7-s3",
       "title": "처음 달라진 위치로 원인을 좁힌다",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        6,
+        10,
+        4
+      ],
+      "foundation": 1
     },
     {
       "id": "m7-s4",
       "title": "가중치를 복사한 뒤에도 답이 달라지는 이유",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        12,
+        8,
+        15
+      ],
+      "foundation": 8
     },
     {
       "id": "m7-s5",
       "title": "Swift · 두 입력이 처음 달라지는 위치",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        1,
+        6,
+        10
+      ],
+      "foundation": 4
     },
     {
       "id": "m7-s6",
       "title": "직접 확인하기",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        13,
+        12,
+        20
+      ],
+      "foundation": 5
     },
     {
       "id": "m7-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 7
+      "module": 7,
+      "concepts": [
+        19,
+        17,
+        18
+      ],
+      "foundation": 9
     },
     {
       "id": "m8-s1",
       "title": "교재를 검색할 단위 정하기",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        5,
+        1,
+        6
+      ],
+      "foundation": 4
     },
     {
       "id": "m8-s2",
       "title": "교재의 어느 문장을 근거로 삼을까?",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        27,
+        6,
+        28
+      ],
+      "foundation": 4
     },
     {
       "id": "m8-s3",
       "title": "두 검색기의 점수를 직접 더하지 않는 이유",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        21,
+        13,
+        20,
+        19,
+        30
+      ],
+      "foundation": 0
     },
     {
       "id": "m8-s4",
       "title": "검색 색인은 어디에서 관리할까?",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        15,
+        16,
+        25
+      ],
+      "foundation": 0
     },
     {
       "id": "m8-s5",
       "title": "Swift · 교재에서 단어 찾기",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        20,
+        17,
+        6
+      ],
+      "foundation": 4
     },
     {
       "id": "m8-s6",
       "title": "직접 확인하기",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        0,
+        23,
+        27
+      ],
+      "foundation": 4
     },
     {
       "id": "m8-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 8
+      "module": 8,
+      "concepts": [
+        28,
+        22,
+        27
+      ],
+      "foundation": 0
     },
     {
       "id": "m9-s1",
       "title": "모델의 요청과 앱의 실행",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        3,
+        0,
+        4
+      ],
+      "foundation": 5
     },
     {
       "id": "m9-s2",
       "title": "요청한 일과 실행한 일은 어떻게 구분할까?",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        4,
+        22,
+        10
+      ],
+      "foundation": 10
     },
     {
       "id": "m9-s3",
       "title": "두 후보를 검산하려면 왜 모델로 돌아가야 할까?",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        1,
+        8,
+        24
+      ],
+      "foundation": 5
     },
     {
       "id": "m9-s4",
       "title": "같은 요청의 중복 실행 막기",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        30,
+        27,
+        25
+      ],
+      "foundation": 10
     },
     {
       "id": "m9-s5",
       "title": "Swift · 검산 요청과 호출 한도",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        24,
+        1,
+        21
+      ],
+      "foundation": 5
     },
     {
       "id": "m9-s6",
       "title": "직접 확인하기",
       "module": 9,
-      "labId": "loop"
+      "labId": "loop",
+      "concepts": [
+        9,
+        28,
+        29
+      ],
+      "foundation": 10
     },
     {
       "id": "m9-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 9
+      "module": 9,
+      "concepts": [
+        0,
+        26,
+        23
+      ],
+      "foundation": 5
     },
     {
       "id": "m10-s1",
       "title": "추가 학습이 필요한 오류",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        12,
+        0,
+        3
+      ],
+      "foundation": 2
     },
     {
       "id": "m10-s2",
       "title": "정답을 먼저 말하는 이유는 무엇일까?",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        1,
+        0,
+        2
+      ],
+      "foundation": 4
     },
     {
       "id": "m10-s3",
       "title": "한 번에 한 조건을 바꿔 원인을 분리한다",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        10,
+        9,
+        12
+      ],
+      "foundation": 2
     },
     {
       "id": "m10-s4",
       "title": "모델에 맞는 변경 방법 고르기",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        4,
+        5,
+        6
+      ],
+      "foundation": 3
     },
     {
       "id": "m10-s5",
       "title": "Swift · 문항별 결과 비교",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        14,
+        12,
+        13
+      ],
+      "foundation": 8
     },
     {
       "id": "m10-s6",
       "title": "직접 확인하기",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        0,
+        1,
+        12
+      ],
+      "foundation": 2
     },
     {
       "id": "m10-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 10
+      "module": 10,
+      "concepts": [
+        3,
+        7,
+        8
+      ],
+      "foundation": 3
     },
     {
       "id": "m11-s1",
       "title": "학생이 입력한 식 복원하기",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        1,
+        0,
+        11
+      ],
+      "foundation": 6
     },
     {
       "id": "m11-s2",
       "title": "글자를 맞히고도 식을 틀리는 이유",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        2,
+        4,
+        1
+      ],
+      "foundation": 6
     },
     {
       "id": "m11-s3",
       "title": "같은 2가 지수와 계수로 갈라지는 순간",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        4,
+        2,
+        11
+      ],
+      "foundation": 0
     },
     {
       "id": "m11-s4",
       "title": "인식한 식을 복습 화면으로 연결하기",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        24,
+        25,
+        26
+      ],
+      "foundation": 11
     },
     {
       "id": "m11-s5",
       "title": "Swift · 글자 인식 결과 읽기",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        0,
+        1,
+        9
+      ],
+      "foundation": 6
     },
     {
       "id": "m11-s6",
       "title": "직접 확인하기",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        11,
+        10,
+        12
+      ],
+      "foundation": 11
     },
     {
       "id": "m11-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 11
+      "module": 11,
+      "concepts": [
+        18,
+        23,
+        15
+      ],
+      "foundation": 10
     },
     {
       "id": "m12-s1",
       "title": "힌트 카드의 표시와 제출",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        3,
+        4,
+        6
+      ],
+      "foundation": 11
     },
     {
       "id": "m12-s2",
       "title": "화면에 보이면 제출해도 될까?",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        10,
+        11,
+        7
+      ],
+      "foundation": 10
     },
     {
       "id": "m12-s3",
       "title": "필드가 모두 있어도 제출을 막아야 할 때",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        16,
+        4,
+        17
+      ],
+      "foundation": 11
     },
     {
       "id": "m12-s4",
       "title": "생성 완료와 제출 가능을 나누기",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        13,
+        9,
+        7
+      ],
+      "foundation": 10
     },
     {
       "id": "m12-s5",
       "title": "Swift · 힌트 카드의 필드 선언",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        2,
+        4,
+        16
+      ],
+      "foundation": 11
     },
     {
       "id": "m12-s6",
       "title": "직접 확인하기",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        7,
+        8,
+        13
+      ],
+      "foundation": 10
     },
     {
       "id": "m12-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 12
+      "module": 12,
+      "concepts": [
+        6,
+        5,
+        17
+      ],
+      "foundation": 11
     },
     {
       "id": "m13-s1",
       "title": "한 번의 답에서 얻을 수 있는 정보",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        2,
+        1,
+        3
+      ],
+      "foundation": 2
     },
     {
       "id": "m13-s2",
       "title": "정답을 맞힌 학생이 모두 알고 있었을까?",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        9,
+        8,
+        15
+      ],
+      "foundation": 2
     },
     {
       "id": "m13-s3",
       "title": "75%가 어떻게 77.5%가 될까?",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        7,
+        6,
+        4
+      ],
+      "foundation": 2
     },
     {
       "id": "m13-s4",
       "title": "같은 답안은 한 번만 반영하기",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        17,
+        6,
+        15
+      ],
+      "foundation": 10
     },
     {
       "id": "m13-s5",
       "title": "Swift · 답안으로 숙련도 갱신",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        6,
+        7,
+        2
+      ],
+      "foundation": 2
     },
     {
       "id": "m13-s6",
       "title": "직접 확인하기",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        15,
+        9,
+        16
+      ],
+      "foundation": 2
     },
     {
       "id": "m13-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 13
+      "module": 13,
+      "concepts": [
+        16,
+        11,
+        12
+      ],
+      "foundation": 2
     },
     {
       "id": "m14-s1",
       "title": "무엇을 좋은 설명으로 볼까?",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        13,
+        2,
+        12
+      ],
+      "foundation": 2
     },
     {
       "id": "m14-s2",
       "title": "평균 점수가 그대로면 품질도 같을까?",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        14,
+        4,
+        5
+      ],
+      "foundation": 2
     },
     {
       "id": "m14-s3",
       "title": "두 번의 2점이 서로 다른 의미를 갖는 이유",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        12,
+        13,
+        11
+      ],
+      "foundation": 3
     },
     {
       "id": "m14-s4",
       "title": "평균 정확도가 가리는 실패",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        2,
+        1,
+        3
+      ],
+      "foundation": 2
     },
     {
       "id": "m14-s5",
       "title": "Swift · 새로 틀린 문항 추리기",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        10,
+        14,
+        18
+      ],
+      "foundation": 2
     },
     {
       "id": "m14-s6",
       "title": "직접 확인하기",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        5,
+        4,
+        6
+      ],
+      "foundation": 3
     },
     {
       "id": "m14-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 14
+      "module": 14,
+      "concepts": [
+        0,
+        9,
+        24
+      ],
+      "foundation": 2
     },
     {
       "id": "m15-s1",
       "title": "어디서부터 어디까지 잴까?",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        11,
+        0,
+        10
+      ],
+      "foundation": 10
     },
     {
       "id": "m15-s2",
       "title": "첫 글자가 늦는 것과 생성이 느린 것은 어떻게 구분할까?",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        16,
+        17,
+        14
+      ],
+      "foundation": 10
     },
     {
       "id": "m15-s3",
       "title": "사라진 1초는 어디에서 왔을까?",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        12,
+        13,
+        15
+      ],
+      "foundation": 11
     },
     {
       "id": "m15-s4",
       "title": "성능을 기록할 때 남기지 않을 정보",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        29,
+        30,
+        31
+      ],
+      "foundation": 7
     },
     {
       "id": "m15-s5",
       "title": "Swift · 첫 텍스트 도착 시간 측정",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        17,
+        16,
+        11
+      ],
+      "foundation": 10
     },
     {
       "id": "m15-s6",
       "title": "직접 확인하기",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        0,
+        1,
+        5
+      ],
+      "foundation": 6
     },
     {
       "id": "m15-review",
       "title": "핵심 정리와 연습 문제",
-      "module": 15
+      "module": 15,
+      "concepts": [
+        18,
+        19,
+        20
+      ],
+      "foundation": 7
     }
   ]
 }

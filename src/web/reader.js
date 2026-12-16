@@ -21,12 +21,24 @@ function bodyHTML(p) {
     .replace(/{{lab:(\w+)}}/g, (_, key) => lab(key, true))
 }
 function remember() {
-  if (!activePage || !pager) return
+  if (!activePage?.c || !pager) return
   state.offsets[activePage.key] = Math.round(pager.offset())
   state.last = activePage.key
   save()
 }
 function createLeaf(p) {
+  if (!p.c) {
+    const first = sections[0]
+    const intro = introArticle({
+      id: p.key, title: p.title, caption: 'Apple Native AI · 수학 튜터 만들기',
+      html: '<div class="lessonText">' + p.body + '</div>',
+      next: '#' + first.key, nextTitle: first.num + ' ' + first.title
+    })
+    intro.classList.add('leaf')
+    intro.dataset.key = p.key
+    intro.tabIndex = -1
+    return intro
+  }
   const holder = document.createElement('template')
   holder.innerHTML = lesson(p)
   const leaf = holder.content.firstElementChild
@@ -37,7 +49,7 @@ function createLeaf(p) {
 }
 function openPage(p, key) {
   activePage = p
-  state.last = p.key
+  if (p.c) state.last = p.key
   mastery = 0.4
   toolTab ??= p.labId || (p.c && (p === p.c.pages[0] || p.key === sectionKey(p.c))) ? 'sim' : 'words'
   panel()
@@ -95,6 +107,7 @@ function render() {
   if (key.startsWith('book/')) key = key.slice(5)
   const wantsMemo = key.endsWith('/memo')
   if (wantsMemo) key = key.slice(0, -5)
+  if (wantsMemo && ['intro', 'how', 'setup'].includes(key)) key = 'notes'
   const target =
     key === 'citation-check'
       ? byModule(8)
@@ -106,13 +119,13 @@ function render() {
   const p = target
     ? pageIndex.get(sectionKey(target))
     : pageIndex.get(key.replace(/-toc$/, '').replace(/-s9$/, '-review'))
-  navigation(p ? 'intro' : category(key), p ? p.key : category(key), p?.key || resume()?.key || 'intro')
+  navigation(p ? 'intro' : category(key), p ? p.key : key, p?.key || resume()?.key || 'intro')
   if (p) tocAnchor = locateChapter(p.c)
   header(p)
 
   if (p) {
     openPage(p, key)
-    if (wantsMemo) editMemo()
+    if (wantsMemo && p.c) editMemo()
   } else {
     const last = resume()
     main.innerHTML =
@@ -172,7 +185,7 @@ document.addEventListener('click', (e) => {
   }
   if (e.target.closest('[data-help]')) {
     $('#meaning').innerHTML =
-      `<div class="row spread"><h2>교재 사용법</h2><button class="icon" aria-label="닫기" onclick="this.closest('dialog').close()">${icon('close')}</button></div><p>스크롤하면 읽던 위치만 저장됩니다. 각 절 끝에서 읽음으로 표시하거나 취소하세요.</p><p>상단에서 북마크를 저장하고 학습 도구에서 메모를 남길 수 있습니다. 기록 → 나의 학습에서 확인하세요.</p><div class="row wrap">${link('home', '전체 차례') + link('table', '기술 비교') + link('swift', 'Swift 예제')}</div>`
+      `<div class="row spread"><h2>교재 사용법</h2><button class="icon" aria-label="닫기" onclick="this.closest('dialog').close()">${icon('close')}</button></div>${data.guides.how}<div class="row wrap">${link('setup', '실습 환경 준비') + link('intro', '들어가며')}</div><div class="row wrap">${link('home', '전체 차례') + link('table', '기술 비교') + link('swift', 'Swift 예제')}</div>`
     $('#meaning').showModal()
     return
   }
@@ -195,7 +208,7 @@ document.addEventListener('click', (e) => {
   document.querySelectorAll('dialog[open]').forEach((d) => d.close())
   if (a.getAttribute('href') === location.hash) {
     e.preventDefault()
-    if (a.matches('.word')) {
+    if (a.matches('.word') && a.closest('.entry')) {
       a.closest('.entry').scrollIntoView()
       requestedJump = false
     } else render()

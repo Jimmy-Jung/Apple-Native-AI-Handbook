@@ -4,7 +4,7 @@ function lab(k, inline = false) {
     labels = ['메모리 계산', '도구 호출 루프', '기술 선택']
   const menu =
     heading(
-      '부록 G',
+      '실습',
       '실험실',
       '입력 조건을 바꿔 결과를 비교하세요. 아래 수치와 호출은 원리를 보여 주는 모의 실험입니다.'
     ) +

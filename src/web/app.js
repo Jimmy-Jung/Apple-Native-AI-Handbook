@@ -1,5 +1,5 @@
 // JunyoungJung · 2026-12-16
-import { outline, toolPanel, bindBasics } from './reading-ui.js'
+import { introArticle, outline, toolPanel, bindBasics } from './reading-ui.js'
 import { dialogs } from './dialogs.js'
 import { data } from './book-data.js'
 import { navigation, category } from './navigation.js'
@@ -58,12 +58,14 @@ function codeBlock(label, code) {
 function excerpt(v) {
   return codeBlock(`TutorLab　/　V${v.id} · ${v.file} ${v.line}행`, v.code)
 }
-const pages = data.sections.map(({ id: key, title, module, body, labId }, pos) => {
+const pages = data.sections.map(({ id: key, title, module, body, labId, concepts, foundation }, pos) => {
   const c = byModule(module)
-  const p = { key, title, c, body, labId, pos, num: c ? c.n + '.' + (c.pages.length + 1) : '들어가며' }
+  const p = { key, title, c, body, labId, concepts, foundation, pos, num: c ? c.n + '.' + (c.pages.length + 1) : '' }
   if (c) c.pages.push(p)
   return p
 })
 const pageIndex = new Map(pages.map((p) => [p.key, p]))
 for (const c of chapters) pageIndex.set('m' + c.id, c.pages[0])
 for (const alias of ['m4-s3', 'm4-s5']) pageIndex.set(alias, pageIndex.get('m4-s2'))
+
+const sections = pages.filter((p) => p.c)

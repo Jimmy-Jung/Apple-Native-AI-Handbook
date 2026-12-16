@@ -17,7 +17,7 @@ function reveal() {
   const top = nav.getBoundingClientRect().top
   const y = current.getBoundingClientRect().top - top
   if (y < 0 || y + current.offsetHeight > nav.clientHeight) {
-    const start = current.closest('.toc-part').getBoundingClientRect().top - top
+    const start = (current.closest('.toc-part') || current).getBoundingClientRect().top - top
     nav.scrollTop +=
       y + current.offsetHeight - start < nav.clientHeight * 0.75 ? start - 12 : y - nav.clientHeight * 0.38
   }
@@ -41,15 +41,14 @@ function drawTree(anchor) {
     const c = p.c
     if (number) return (number[2] === '장' ? c?.n : c?.part) === Number(number[1])
     const values = [p.num, p.title]
-    if (c) values.push(parts[c.part - 1], c.title, c.m.en, c.m.figureTitle, ...c.m.terms.map((t) => t[0]))
+    if (c) values.push(parts[c.part - 1], c.title, c.m.en, c.m.figureTitle, ...p.concepts.map((i) => c.m.terms[i][0]))
     return values.join(' ').toLowerCase().includes(q)
   }
   function sectionLink(p) {
     return `<a data-section="${p.key}" href="#${p.key}" ${p === activePage ? 'aria-current="page"' : ''}><small>${p.c ? p.num : '·'}</small><span>${esc(p.title)}</span><i>${checkMark(p)}</i></a>`
   }
-  const intro = pages.slice(0, 3).filter(matches)
-  const lead = intro.length
-    ? `<div class="toc-part"><a class="toc-heading-link ${!activePage.c ? 'current' : ''}" href="#intro">들어가며</a>${q || !activePage.c ? `<div class="toc-sections">${intro.map(sectionLink).join('')}</div>` : ''}</div>`
+  const lead = matches(pages[0])
+    ? `<a class="toc-intro" data-section="intro" href="#intro" ${!activePage.c ? 'aria-current="page"' : ''}>들어가며</a>`
     : ''
   nav.innerHTML = outline({
     parts: parts.map((title, i) => ({
@@ -68,14 +67,15 @@ function drawTree(anchor) {
   updateHere()
 }
 function updateCount() {
-  const value = count(pages)
-  showProgress('#book-count', value, `${pages.length}절 중 ${value}절 읽음`)
+  const value = count(sections)
+  showProgress('#book-count', value, `${sections.length}절 중 ${value}절 읽음`)
 }
 function rebuildNav() {
   if (!activePage) return
   const p = activePage
   showPosition(p.num, p.title)
-  document.title = p.num + ' ' + p.title + ' · Apple Native AI'
+  $('#book-star').hidden = $('#open-tools').hidden = !p.c
+  document.title = (p.c ? p.num + ' ' : '') + p.title + ' · Apple Native AI'
   $('#book-star').setAttribute('aria-pressed', !!state.bookmarks[p.key])
   if (!$('#toc-list').children.length || observedChapter !== p.c) drawTree(tocAnchor ?? locateChapter(p.c))
   else {
@@ -129,26 +129,24 @@ function editMemo() {
 function panel() {
   const p = activePage,
     c = p.c
+  if (!c) {
+    if (document.body.classList.contains('tools-open')) closeShelf()
+    document.body.classList.remove('tools-pinned')
+    $('#open-tools').setAttribute('aria-expanded', 'false')
+    tools.replaceChildren()
+    return
+  }
   const tabs = [
     ['sim', 'lab', '실험'],
     ['basics', 'book', '기초 지식'],
     ['words', 'blocks', '관련 개념'],
     ['memo', 'pen', '메모']
   ]
-  const basics = topics.map((t, i) => [t, i]).filter(([t]) => !c || t[3].includes(c.id))
-  const related = (c?.m.related || [1, 6, 8, 9])
-    .map((id) => {
-      const other = byModule(id)
-      return `<details><summary>${other.title}</summary><p>${outcomes[id - 1]}</p>${link(other.pages[0].key, other.pages[0].num + '절 읽기 ' + icon('arrow', 15), 'textlink')}</details>`
-    })
-    .join('')
+  const basics = [p.foundation, ...topics.flatMap((t, i) => i !== p.foundation && t[3].includes(c.id) ? [i] : [])]
   const content = {
-    sim: c
-      ? `${(toolTab === 'sim' && panelLab(c)) || `<p>${outcomes[c.id - 1]}</p>`}<div class="lab-links">${experimentsFor(c)}</div>`
-      : link('learn', '첫 수업 시작하기', 'btn'),
-    basics: `<nav class="basics-list"><b>기초 주제</b>${basics.map(([t, i]) => link('foundation-' + i, t[1] + icon('chev', 16), '')).join('')}${link('foundations', '기초 지식맵 전체 보기' + icon('chev', 16), '')}</nav>`,
-    words:
-      '<b>관련 개념</b>' + related + link(c ? 'm' + c.id + '-s7' : 'book', '개념 사전에서 보기', 'textlink'),
+    sim: toolTab === 'sim' ? sectionLab(p) : '',
+    basics: `<nav class="basics-list"><b>먼저 볼 기초</b>${basics.map((i) => link('foundation-' + i, topics[i][1] + icon('chev', 16), '')).join('')}${link('foundations', '기초 지식맵 전체 보기' + icon('chev', 16), '')}</nav>`,
+    words: '<b>관련 개념</b>' + conceptLinks(p) + link('map/' + p.key, '이 절의 지식맵 보기', 'textlink'),
     memo: `<textarea id="note-${p.key}" aria-label="이 절의 메모" data-note="${p.key}" placeholder="읽다가 떠오른 생각을 적어 보세요.">${esc(state.notes[p.key] || '')}</textarea><p role="status">이 브라우저에 자동 저장됩니다.</p>`
   }
   const label = toolTab === 'memo' || toolTab === 'sim'
@@ -206,7 +204,7 @@ function header(p) {
     search: control('toc-search', 'search', '목차 검색'),
     query:
       '<input hidden type="search" id="toc-query" aria-label="교재 목차 검색" placeholder="부, 장, 절, 용어, 그림 제목 검색">',
-    footer: `<div class="row spread"><b id="book-count"></b><button class="textlink" id="toc-here" hidden>현재 절</button></div><progress id="book-progress" max="${pages.length}" aria-label="교재 진도"></progress>`
+    footer: `<div class="row spread"><b id="book-count"></b><button class="textlink" id="toc-here" hidden>현재 절</button></div><progress id="book-progress" max="${sections.length}" aria-label="교재 진도"></progress>`
   })
   nav.onscroll = updateHere
   treeObserver = new ResizeObserver(updateHere)

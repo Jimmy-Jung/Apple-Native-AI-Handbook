@@ -38,7 +38,7 @@ def reader_edition(root, output):
     parts, chapters = data["parts"], data["chapters"]
     order = {c["id"]: i for i, c in enumerate(chapters, 1)}
     edition = ['<h1>Apple Native AI Engineering Handbook</h1>',
-               '<p>JunyoungJung · 2026-12-16　/　5부 15장 111절</p>']
+               '<p>JunyoungJung · 2026-12-16　/　5부 15장 108절</p>']
     for i, part in enumerate(parts, 1):
         edition.append(f"<h3>{i}부　{escape(part)}</h3>")
         for c in chapters:
@@ -52,9 +52,12 @@ def reader_edition(root, output):
     previous = None
     for section in data["sections"]:
         mid = section["module"]
+        if not mid:
+            edition.extend(['<h2 id="intro">들어가며</h2>', section["body"].replace("<h2>", "<h3>").replace("</h2>", "</h3>")])
+            continue
         if mid != previous:
             previous, n = mid, 0
-            title = "들어가며" if not mid else f'{order[mid]}장　{chapters[order[mid]-1]["title"]}'
+            title = f'{order[mid]}장　{chapters[order[mid]-1]["title"]}'
             edition.append(f'<h2 id="chapter-{mid}">{escape(title)}</h2>')
         n += 1
         number = f"{order[mid]}.{n}　" if mid else ""
@@ -88,6 +91,7 @@ def reader_edition(root, output):
         if section["id"].endswith("-review"):
             edition.append(f'<p><b>적용 문제</b>　{escape(data["prompts"][mid-1])}</p>'
                            f'<p><b>해설</b>　{escape(data["explanations"][mid-1])}</p></div>')
+    edition.extend(['<h2 id="setup">실습 환경 준비</h2>', data["guides"]["setup"]])
     text = "\n".join(edition)
     css = (root / "src/web/print.css").read_text()
     (output / "print.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8">'

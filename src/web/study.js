@@ -99,35 +99,19 @@ function supplement(key) {
   if (Object.hasOwn(labs, key)) return labView(key)
   if (key === 'evidence')
     return (
-      heading(
-        '교재 검색 실험',
-        '근거 찾기',
-        '예제 교재에서 ‘인수분해’를 찾은 다음, ‘외계어’로 바꿔 보세요. 검색 결과에 쪽수가 있을 때와 근거가 없을 때 튜터가 어떻게 답해야 할까요?'
-      ) +
+      heading('학습', '근거 찾기', '학생이 “곱이 0이면 왜 한 인수가 0이 되나요?”라고 물었습니다. 같은 내용을 다른 말로 찾을 때 검색 결과가 어떻게 달라지는지 확인하세요.') +
+      '<h2>1. 검색이 실패하는 표현 찾기</h2><p>‘영인수 성질’을 검색한 다음 ‘인수분해’로 바꿔 보세요. 의미가 통해도 교재에 같은 단어가 없으면 V5가 문장을 찾지 못합니다.</p>' +
       simulator(5) +
-      '<h2>검색 결과를 답변에 쓰기 전에</h2><p>검색 순위가 높아도 학생의 질문에 맞는 문장인지 확인해야 합니다. 원문에 없는 설명은 인용에서 빼고, 근거가 부족하면 추가로 필요한 조건을 물어보세요.</p><div class="row wrap">' +
-      link('ranking', '검색 순위 비교') +
-      link('citation-check', '인용 확인') +
-      link('m8-s1', '교재에서 읽기') +
-      '</div>'
+      '<h2>2. 두 검색 결과의 기준 비교하기</h2><p>단어 검색은 표현을, 의미 검색은 벡터의 방향을 비교할 수 있습니다. 다음 모의 실험에서 의미 검색 결과를 켜고 32쪽과 19쪽의 순서를 비교하세요.</p>' +
+      link('foundation-0', '벡터와 내적부터 보기', 'textlink') +
+      '<h2>3. 순위 합산하기</h2>' + modelControls('ranking') +
+      link('m8-30', 'RRF 계산식 확인', 'textlink') +
+      '<h2>4. 코드와 대조하기</h2><p>TutorLab V5는 단어를 나누고 문장에 들어 있는지 확인합니다. 위 실험에서 추가한 의미 검색이 실제 코드에 있는지 비교해 보세요.</p>' +
+      link('v5', 'V5 코드와 완료 기준', 'pill') +
+      '<h2>5. 답변을 뒷받침하는 문장 고르기</h2><p>32쪽에서 인용할 문장을 먼저 고르세요. 검색된 쪽에 근거가 없다면 설명을 만들어 내지 말고 학생에게 필요한 조건을 물어보세요.</p>' +
+      link('citation-check', '인용 확인') + link('m8-s2', '교재에서 읽기', 'pill')
     )
-  if (key === 'learn')
-    return (
-      heading(
-        '입문 수업',
-        '한 문제로 시작하기',
-        '학생이 2x + 3 = 11을 풀어 x = 7을 얻었습니다. 풀이를 확인한 뒤 어떤 힌트를 줄지 결정해 보세요.'
-      ) +
-      [
-        ['map', '전체 흐름 보기', '학생의 질문이 모델과 도구를 오가는 순서를 살펴봅니다.'],
-        ['try-v8', '답안 검산', '7과 4를 차례로 넣고 검산 결과와 숙련도 변화를 비교합니다.'],
-        ['try-v5', '교재 검색', '영인수 성질과 인수분해로 같은 내용을 찾아봅니다.'],
-        ['loop', '도구 호출', '예산을 1회로 바꾸면 두 번째 후보를 검산할 수 있을까요?'],
-        ['try-v9', '회귀 비교', '전체 정답 수가 같더라도 새로 틀린 문항을 찾아봅니다.']
-      ]
-        .map(([k, t, d], i) => list(k, '0' + (i + 1), t, d))
-        .join('')
-    )
+  if (key === 'learn' || key.startsWith('learn/')) return coursePage(key)
   if (key === 'swift')
     return (
       heading(
@@ -142,8 +126,8 @@ function supplement(key) {
     mastery = 0.4
     return (
       heading(
+        '실습',
         'Playground',
-        '교재 검색과 검산',
         '브라우저에서 합성 입력을 바꿔 보세요. 아래 실험은 네트워크나 기기 모델을 사용하지 않습니다.'
       ) + simulated.map(simulator).join('')
     )
@@ -151,8 +135,8 @@ function supplement(key) {
   if (key === 'runs')
     return (
       heading(
+        '기록',
         '실험 기록',
-        '이번 학습의 실행 결과',
         'V5·V8·V9 실행 요약을 최근 30건까지 표시합니다. 새로고침하면 사라집니다.'
       ) +
       (runs.map(([v, text, time]) => list('try-v' + v, 'V' + v, esc(text), time)).join('') ||
@@ -161,8 +145,8 @@ function supplement(key) {
   if (key === 'foundations')
     return (
       heading(
+        '탐색',
         '기초 지식맵',
-        '개념에서 실습까지',
         '기초 개념을 고르면 작은 수로 계산하고 Swift 표현과 관련 장을 대조할 수 있습니다.'
       ) +
       [...new Set(topics.map((t) => t[0]))]

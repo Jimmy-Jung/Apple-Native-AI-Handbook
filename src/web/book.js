@@ -63,7 +63,8 @@ function art() {
 function mapPage() {
   return (
     '<div class="mapWrap">' +
-    heading('부록 F', '전체 지식맵', '관심 있는 영역을 누르면 해당 개념과 수학 튜터 사례로 이동합니다.') +
+    heading('탐색', '지식맵', '그림에서 관심 있는 영역을 선택하거나 목차에서 절별 개념과 실습을 찾아보세요.') +
+    '<a class="pill" href="#map/folders">부와 장으로 찾기</a>' +
     '<div class="wideMap">' +
     knowledge[0] +
     '</div><div class="compactMap">' +
@@ -80,7 +81,7 @@ function mapPage() {
     '</div><h3>학습 순서</h3><div class="row">' +
     link('t6', '시간별 로드맵') +
     link('t1', '세 가지 설계 비교') +
-    link('book', '용어 사전 열기') +
+    link('book', '개념 사전 열기') +
     link('v0', '첫 실습 열기') +
     '</div></div>'
   )
@@ -154,6 +155,7 @@ function project(v) {
     ml(v.m) +
     '</div>' +
     note('v' + v.id) +
+    projectSteps(v) +
     '<hr>' +
     link('code', '실습 목록') +
     ' ' +
@@ -195,25 +197,25 @@ function exportNotes() {
 }
 const note = (k) =>
   `<h2>학습 기록</h2><label for="memo" class="small">처음 세운 가설, 확인한 결과, 바꿀 판단을 적으세요. 실제 학생 정보는 입력하지 마세요.</label><textarea id="memo" data-note="${k}">${esc(state.notes[k] || '')}</textarea><div class="line"><span class="hint" id="saved"></span><button class="btn ${done(k) ? 'on' : 'primary'}" data-complete="${k}">${done(k) ? '✓ 학습 완료 · 되돌리기' : '학습 완료 표시'}</button></div>`
-const appendix = [
-  ['book', 'A', '용어 사전'],
-  ['table', 'B', '기술 비교표'],
-  ['code', 'C', '실습 프로젝트'],
-  ['fix', 'D', '문제 해결'],
-  ['play', 'E', 'WWDC와 공식 문서'],
-  ['map', 'F', '전체 지식맵'],
-  ['lab', 'G', '실험실']
+const resourcesMenu = [
+  ['book', '개념 사전'],
+  ['table', '기술 비교표'],
+  ['code', '실전 프로젝트'],
+  ['fix', '문제 해결'],
+  ['play', 'WWDC와 공식 문서'],
+  ['map', '지식맵'],
+  ['lab', '시뮬레이터']
 ]
 const base = 'nativeai-handbook-1'
-let state = { done: {}, notes: {}, read: {}, bookmarks: {}, offsets: {}, applied: {} },
+let state = { course: {}, levels: {}, done: {}, notes: {}, read: {}, bookmarks: {}, offsets: {}, applied: {} },
   persist = true
 try {
   const saved = JSON.parse(localStorage.getItem(base))
   if (saved && typeof saved === 'object') {
-    for (const key of ['read', 'notes', 'done', 'offsets', 'applied', 'bookmarks']) {
-      if (saved[key] && typeof saved[key] === 'object') state[key] = saved[key]
+    for (const key of ['course', 'levels', 'read', 'notes', 'done', 'offsets', 'applied', 'bookmarks']) {
+      if (saved[key] && typeof saved[key] === 'object' && !Array.isArray(saved[key])) state[key] = saved[key]
     }
-    if (pageIndex.has(saved.last)) state.last = saved.last
+    if (pageIndex.get(saved.last)?.c) state.last = saved.last
     if ([16, 18, 20, 22].includes(saved.size)) state.size = saved.size
   }
 } catch {
@@ -244,7 +246,7 @@ function mark(p, value) {
 function cover() {
   return `<div class="cover"><div class="eyebrow">SWIFT　 /　 2026.12</div><h1>Apple Native AI<br>Engineering Handbook</h1><p>Swift로 만드는 중학교 수학 AI 튜터</p>${art()}<small>JunyoungJung　·　5부 15장</small></div>
  ${homeRoutes()}
- <div class="directory"><h2>차례</h2>${link('intro', '들어가며　 이 책에서 만들 것', '')}${parts
+ <div class="directory"><h2>차례</h2>${link('intro', '들어가며', '')}${parts
    .map(
      (t, i) =>
        `<h3>제${i + 1}부　${t}</h3>${chapters
@@ -258,7 +260,7 @@ function cover() {
          )
          .join('')}`
    )
-   .join('')}<h3>부록</h3>${appendix.map(([id, n, t]) => link(id, `<span>${n}</span>${t}`, '')).join('')}</div>`
+   .join('')}<h3>학습 자료</h3>${resourcesMenu.map(([id, t]) => link(id, t, '')).join('')}</div>`
 }
 const appliedCount = () => chapters.filter((c) => state.applied[c.id]).length
 const sectionKey = (c) => 'm' + c.id + '-s6'
@@ -365,11 +367,12 @@ function labDirectory() {
   ]
   return (
     heading(
-      '부록 C',
-      '수학 튜터 실습',
+      '학습',
+      '실전 프로젝트',
       '실습을 선택하면 해당 장의 실습 위치로 이동한다. V5·V8·V9는 브라우저에서 예제 규칙을 시험할 수 있다.'
     ) +
     `<div class="row">${link('setup', 'TutorLab 실행 준비', 'pill')}${link('lab', '모의 실험실', 'pill')}</div>` +
+    projectProgress() +
     groups
       .map(
         ([title, ids]) =>
@@ -401,8 +404,8 @@ function labDirectory() {
 function issueDirectory() {
   return (
     heading(
-      '부록 D',
-      '어디에서 막혔나요?',
+      '탐색',
+      '문제 해결',
       '증상을 선택한 뒤 직접 관찰한 결과에 따라 다음 확인 방법을 찾는다.'
     ) +
     `<input id="symptom" type="search" aria-label="증상 검색" placeholder="검색, 첫 글자, V5, 발열…" oninput="filterIssues(this.value)">
@@ -467,18 +470,19 @@ function lesson(p) {
     }
     ${practice ? troubleshoot(c) : ''}
     ${last ? quiz(c, true) + memo('m' + c.id, '장 전체 메모') : ''}
+    ${sectionReview(p)}
     ${resources}
     <div class="book-mark">${readButton(p)}</div>
     </article>`
 }
 function finish() {
-  const first = pages.find((p) => !state.read[p.key])
-  return `<h1>${first ? '읽기 기록' : '마지막 장까지 읽었습니다'}</h1><p>${pages.length}절 중 ${count(pages)}절을 읽었습니다. 적용 문제는 ${appliedCount()}개 장에서 맞혔습니다.</p><div class="row">${first ? link(first.key, '첫 번째 안 읽은 절로 이동') : ''}${link('notes', '학습 노트')}${link('home', '전체 차례')}</div>`
+  const first = sections.find((p) => !state.read[p.key])
+  return `<h1>${first ? '읽기 기록' : '마지막 장까지 읽었습니다'}</h1><p>${sections.length}절 중 ${count(sections)}절을 읽었습니다. 적용 문제는 ${appliedCount()}개 장에서 맞혔습니다.</p><div class="row">${first ? link(first.key, '첫 번째 안 읽은 절로 이동') : ''}${link('notes', '학습 노트')}${link('home', '전체 차례')}</div>`
 }
 function dictionary(filter = '') {
   const level = filter ? Number(filter.slice(1)) : -1
   return (
-    `<h1>용어 사전</h1><p>P0는 시작 전, P1은 구현 중, P2는 역할 파악, P3는 심화 학습용입니다.</p>
+    `<h1>개념 사전</h1>${dictionarySearch()}<p>P0는 시작 전, P1은 구현 중, P2는 역할 파악, P3는 심화 학습용입니다.</p>
  <div class="row">${['', 'p0', 'p1', 'p2', 'p3'].map((f) => link(f || 'book', f ? f.toUpperCase() : '전체', 'pill ' + (f === filter ? 'on' : ''))).join('')}</div>` +
     chapters
       .map((c) => {
@@ -489,7 +493,7 @@ function dictionary(filter = '') {
               : ''
           )
           .join('')
-        return rows ? `<h3>${chapterName(c.id)}</h3><div class="row">${rows}</div>` : ''
+        return rows ? `<section data-dictionary="${c.id}"><h3>${chapterName(c.id)}</h3><div class="row">${rows}</div></section>` : ''
       })
       .join('')
   )
@@ -498,7 +502,7 @@ function glossary(c, filter = '') {
   const m = c.m,
     groups = new Map(m.groups)
   return (
-    link(filter || 'book', '← 용어 사전', '') +
+    link(filter || 'book', '← 개념 사전', '') +
     `<h1>${chapterName(c.id)}</h1><div class="row">${link(c.pages[0].key, '본문 읽기', 'pill')}${filter ? link('m' + m.id + '-s7', '필터 해제', 'pill') : m.groups.map(([n, t]) => link(`m${m.id}-g${n}`, t, 'pill')).join('')}</div>` +
     m.terms
       .map(([t, d, p], i) => {
@@ -572,6 +576,11 @@ function results() {
       hits.push(list(id, k, esc(t), esc(s)))
   }
   J.forEach((j, i) => add('j' + i, 'J' + pad(i + 1), j.t, j.c, j.s + tests[i].join(' ')))
+  for (const [id, label, title, target] of memoEntries()) {
+    if (state.notes[id]) add(target, label, title, state.notes[id])
+  }
+  course.forEach((step, i) => add('learn/' + i, '입문 수업', step.title, step.task))
+  for (const [key, label] of Object.entries(guideNames)) add(key, '안내', label, '', data.guides[key].replace(/<[^>]*>/g, ' '))
   for (const p of pages) {
     const c = p.c,
       extra = !c
@@ -621,24 +630,26 @@ document.addEventListener('keydown', (e) => {
   }
 })
 function notes() {
-  const bookmarks = pages.filter((p) => state.bookmarks[p.key])
-  const records = pages
+  const bookmarks = sections.filter((p) => state.bookmarks[p.key])
+  const records = sections
     .map((p) => [p.key, p.num, p.title])
     .concat(
       chapters.map((c) => ['m' + c.id, c.n + '장', c.title]),
       P.map((v) => ['v' + v.id, 'V' + v.id, v.title])
     )
   return (
-    `<h1>나의 학습</h1><p>${count(pages)}절 읽음 · ${chapters.filter((c) => state.done['m' + c.id]).length}장 읽음 · 적용 확인 ${appliedCount()}장 · 실습 ${P.filter((v) => state.done['v' + v.id]).length}개 완료</p>
+    `<h1>나의 학습</h1><p>${count(sections)}절 읽음 · ${chapters.filter((c) => state.done['m' + c.id]).length}장 읽음 · 적용 확인 ${appliedCount()}장 · 실습 ${P.filter((v) => state.done['v' + v.id]).length}개 완료</p>
  <p>메모와 진도는 현재 브라우저에 저장됩니다. 파일이나 접속 주소, 브라우저를 바꾸기 전에 기록을 내보내세요. 가져오면 기존 메모에 새 기록을 합칩니다.</p>
  <div class="row"><button class="btn" onclick="exportNotes()">기록 내보내기</button><button class="pill" onclick="document.getElementById('json').click()">가져오기</button><input hidden type="file" id="json" accept=".json" onchange="restore(this.files[0])"></div>
+ ${studyProgress()}
+ ${previousGuideNotes()}
  <h2>북마크와 메모</h2>
  ${bookmarks.map((p) => list(p.key, p.num, p.title, '북마크 읽기')).join('')}
- ${pages
+ ${sections
    .filter((p) => state.notes[p.key])
    .map((p) => list('book/' + p.key + '/memo', p.num, p.title, '메모 편집 · ' + esc(state.notes[p.key])))
    .join('')}
- ${!bookmarks.length && !pages.some((p) => state.notes[p.key]) ? '<p>교재에서 북마크를 누르거나 메모를 남기면 여기에 표시됩니다.</p>' : ''}
+ ${!bookmarks.length && !sections.some((p) => state.notes[p.key]) ? '<p>교재에서 북마크를 누르거나 메모를 남기면 여기에 표시됩니다.</p>' : ''}
  <h2>적용 문제</h2><div class="row">${chapters.map((c) => link('m' + c.id + '-review', c.n + '장' + (state.applied[c.id] ? ' ✓' : ''), 'pill')).join('')}</div>
  <h2>읽은 절과 장·실습 기록</h2>` +
     (records
@@ -652,13 +663,13 @@ async function restore(file) {
   try {
     const obj = JSON.parse(await file.text())
     if (!obj.notes || !obj.done) throw Error()
-    const valid = [...pages.map((p) => p.key), ...chapters.map((c) => 'm' + c.id), ...P.map((v) => 'v' + v.id)]
+    const valid = ['how', 'setup', ...pages.map((p) => p.key), ...chapters.map((c) => 'm' + c.id), ...P.map((v) => 'v' + v.id)]
     for (const id of valid) {
       const t = obj.notes[id]
       if (typeof t === 'string' && t && state.notes[id] !== t && !state.notes[id]?.endsWith('\n\n' + t))
         state.notes[id] = [state.notes[id], t].filter(Boolean).join('\n\n')
       if (obj.done[id] === true) state.done[id] = true
-      if (obj.bookmarks?.[id] === true && pageIndex.has(id)) state.bookmarks[id] = true
+      if (obj.bookmarks?.[id] === true && (pageIndex.has(id) || Object.hasOwn(guideNames, id))) state.bookmarks[id] = true
     }
     for (const p of pages)
       if (obj.read?.[p.key] === true || (p.c && obj.read?.[p.key] == null && obj.done['m' + p.c.id] === true))
@@ -669,7 +680,12 @@ async function restore(file) {
       const y = obj.offsets?.[p.key]
       if (Number.isFinite(y) && y >= 0) state.offsets[p.key] = y
     }
-    if (pageIndex.has(obj.last)) state.last = obj.last
+    for (const id of ['how', 'setup']) if (obj.read?.[id] === true) state.read[id] = true
+    for (const step of course) if (obj.course?.[step.id] === true) state.course[step.id] = true
+    for (const id of conceptIndex.keys()) {
+      if (levels.includes(obj.levels?.[id])) state.levels[id] = obj.levels[id]
+    }
+    if (pageIndex.get(obj.last)?.c) state.last = obj.last
     if ([16, 18, 20, 22].includes(obj.size)) state.size = obj.size
     save()
     render()
@@ -684,9 +700,13 @@ function reference(k) {
   const match = k.match(/^m(\d+)-(s[789]|g\d+|\d+)(?:-(p[0-3]))?$/)
   if (match && byModule(+match[1])) {
     const c = byModule(+match[1])
+    if (conceptIndex.has('m' + c.id + '-' + match[2])) return conceptPage(c, +match[2], match[3])
     return match[2] === 's8' ? `<h1>${c.n}장 참고 자료</h1>${guideLinks(c.m)}` : glossary(c, match[3])
   }
   if (k === 'book' || /^p[0-3]$/.test(k)) return dictionary(k === 'book' ? '' : k)
+  if (Object.hasOwn(guideNames, k)) return guidePage(k)
+  if (k === 'map/folders') return '<h1>지식맵</h1>' + link('map', '전체 구조', 'textlink') + mapDirectory()
+  if (k.startsWith('map/') && pageIndex.get(k.slice(4))?.c) return sectionMap(pageIndex.get(k.slice(4)))
   if (k === 'finish') return finish()
   if (k === 't6') {
     const t = T[6],
@@ -702,7 +722,7 @@ function reference(k) {
       })
     return (
       link('table', '← 기술 비교표', '') +
-      heading('부록 B', t.title, t.lead) +
+      heading('참고 자료', t.title, t.lead) +
       table(t.cols, rows) +
       refs(t.refs)
     )
@@ -732,8 +752,8 @@ function reference(k) {
   } else if (k === 'play')
     x =
       heading(
-        '부록 E',
-        'WWDC 가이드',
+        '탐색',
+        '참고 자료',
         '주제를 펼친 뒤 챕터를 누르면 Apple 영상의 해당 시점부터 볼 수 있습니다. P0 세션부터 시작하세요.'
       ) +
       link('table', '기술 비교표') +
@@ -744,13 +764,13 @@ function reference(k) {
   else if (k === 'atlas') {
     cat = 'map'
     x =
-      heading('ATLAS / 22 FLOWS', '설계 흐름도', '각 단계를 읽고 모듈로 이동해 원리와 실습을 확인하세요.') +
+      heading('ATLAS / 22 FLOWS', '아키텍처', '각 단계를 읽고 모듈로 이동해 원리와 실습을 확인하세요.') +
       diagrams(A)
   } else if (k === 'notes') x = notes()
   else if (k === 'fix') x = issueDirectory()
   else if (k === 'table')
     x =
-      heading('부록 B', '기술 레퍼런스', '버전과 기기 제약은 공식 지원표에서 다시 확인하세요.') +
+      heading('참고 자료', '기술 레퍼런스', '버전과 기기 제약은 공식 지원표에서 다시 확인하세요.') +
       T.map((t, i) => list('t' + i, pad(i + 1), t.title)).join('')
   else if (k === 'code') x = labDirectory() + link('swift', 'Swift 예제 보기')
   else return cover()

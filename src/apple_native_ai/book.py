@@ -54,12 +54,21 @@ def manuscript(root):
     textbook = content / "textbook"
     folders = {c["id"]: f"chapter-{n:02d}" for n, c in enumerate(chapters, 1)}
     folders[0] = "00-intro"
+    data["guides"] = {key: md.render(read(content / "guides" / f"{key}.md"))
+                      for key in ("how", "setup")}
     remaining = set(textbook.rglob("*.md"))
     seen = set()
     for item in data["sections"]:
         key = item["id"]
         if not re.fullmatch(r"[a-z0-9-]+", key) or key in seen or item["module"] not in ids | {0}:
             raise ValueError(f"절 ID 또는 소속 장 확인 · {key}")
+        if item["module"]:
+            terms = data["M"][item["module"] - 1]["terms"]
+            indices = item["concepts"]
+            if (len(set(indices)) != len(indices) or len(indices) < 3
+                    or not all(0 <= i < len(terms) for i in indices)
+                    or not 0 <= item["foundation"] < len(data["topics"])):
+                raise ValueError(f"절별 개념과 기초 주제 확인 · {key}")
         seen.add(key)
         path = textbook / folders[item["module"]] / f"{key}.md"
         if path not in remaining:
@@ -84,7 +93,7 @@ def manuscript(root):
         raise ValueError(f"목차에 없는 원고입니다 · {extra}")
     groups = [s["module"] for s in data["sections"]]
     sequence = [mid for i, mid in enumerate(groups) if not i or mid != groups[i - 1]]
-    if sequence != [0, *(c["id"] for c in chapters)] or groups.count(0) != 3:
+    if sequence != [0, *(c["id"] for c in chapters)] or groups.count(0) != 1 or data["sections"][0]["id"] != "intro":
         raise ValueError("도입과 장 순서 확인")
     for c in chapters:
         mid = c["id"]
@@ -111,7 +120,7 @@ def build_site(root: Path) -> dict[str, bytes]:
         "navigation.js": read(web / "navigation.js"),
         "learning.css": read(web / "learning.css"),
         "app.js": "\n".join(read(web / name) for name in
-                            ("app.js", "experiments.js", "book.js", "study.js", "workspace.js", "reader.js")),
+                            ("app.js", "experiments.js", "book.js", "study.js", "learning.js", "workspace.js", "reader.js")),
     }
     files["dialogs.js"] = "export const dialogs = " + json.dumps(read(web / "dialogs.html"), ensure_ascii=False) + "\n"
     return assemble_site(title="Apple Native AI", head=read(web / "head.html"), files=files)

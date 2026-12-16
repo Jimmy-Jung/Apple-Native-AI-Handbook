@@ -82,6 +82,10 @@ async (page) => {
           tested++
         }
         const extras = [
+          'how', 'setup', 'map/folders',
+          ...Array.from({length: 5}, (_, i) => 'learn/' + i),
+          ...data.sections.filter(s => s.module).map(s => 'map/' + s.id),
+          ...data.M.flatMap(m => m.terms.map((_,i) => 'm' + m.id + '-' + i)),
           'home',
           'map',
           'atlas',
@@ -114,6 +118,9 @@ async (page) => {
           await open(key)
           checkLayout(document.querySelector('main'), key)
           if (!document.querySelector('main h1')) bad.push(key)
+          if (/^m[0-9]+-[0-9]+$/.test(key) && !document.getElementById(key)) bad.push(key)
+          if (key.startsWith('map/') && key !== 'map/folders' &&
+              !document.querySelector('main .study-block')) bad.push(key)
           if (document.documentElement.scrollWidth > innerWidth + 1) wide.push(key)
         }
         for (const v of data.P) {

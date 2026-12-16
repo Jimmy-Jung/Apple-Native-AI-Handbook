@@ -57,6 +57,10 @@ export function navigation(page, route, resume) {
 }
 
 export function category(k) {
+  if (k.startsWith('map/')) return 'map'
+  if (k.startsWith('learn/')) return 'learn'
+  if (k === 'setup') return 'code'
+  if (k === 'how') return 'intro'
   if (k === 'table') return 'play'
   if (k === 'swift') return 'code'
   if (k === 'home') return 'intro'
