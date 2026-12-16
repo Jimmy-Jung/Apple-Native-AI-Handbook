@@ -1,0 +1,684 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-16",
+  "parts": [
+    "Apple Native AI 이해하기",
+    "AI 모델의 동작 원리 이해하기",
+    "AI의 능력 확장하기",
+    "지능형 수학 튜터 만들기",
+    "검증과 최적화"
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "part": 1,
+      "title": "Apple Intelligence와 Foundation Models",
+      "projects": [
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "part": 1,
+      "title": "한 번의 질문이 응답이 되기까지",
+      "projects": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "part": 1,
+      "title": "온디바이스 AI와 Private Cloud Compute",
+      "projects": [
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "part": 2,
+      "title": "Core ML로 이해하는 모델과 추론",
+      "projects": []
+    },
+    {
+      "id": 4,
+      "part": 2,
+      "title": "Apple Silicon과 추론 메모리",
+      "projects": []
+    },
+    {
+      "id": 5,
+      "part": 2,
+      "title": "Core AI로 신경망 배포하기",
+      "projects": [
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "part": 2,
+      "title": "MLX와 자체 언어 모델",
+      "projects": []
+    },
+    {
+      "id": 8,
+      "part": 3,
+      "title": "RAG로 교재에서 근거 찾기",
+      "projects": [
+        5
+      ]
+    },
+    {
+      "id": 9,
+      "part": 3,
+      "title": "Tool Calling과 에이전트의 동작 원리",
+      "projects": [
+        3
+      ]
+    },
+    {
+      "id": 10,
+      "part": 3,
+      "title": "모델 커스터마이징과 파인튜닝",
+      "projects": [
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "part": 4,
+      "title": "필기와 음성을 문제로 변환하기",
+      "projects": [
+        7
+      ]
+    },
+    {
+      "id": 12,
+      "part": 4,
+      "title": "생성 결과를 화면에 표현하기",
+      "projects": []
+    },
+    {
+      "id": 13,
+      "part": 4,
+      "title": "학생의 이해도와 학습 방향 결정하기",
+      "projects": [
+        8
+      ]
+    },
+    {
+      "id": 14,
+      "part": 5,
+      "title": "AI 응답의 품질 평가하기",
+      "projects": []
+    },
+    {
+      "id": 15,
+      "part": 5,
+      "title": "실기기 성능 측정과 최적화",
+      "projects": [
+        10
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "이 책에서 만들 것",
+      "module": 0
+    },
+    {
+      "id": "how",
+      "title": "이 책을 읽는 방법",
+      "module": 0
+    },
+    {
+      "id": "setup",
+      "title": "실습 환경 준비",
+      "module": 0
+    },
+    {
+      "id": "m1-s1",
+      "title": "모델을 쓸 수 있는가",
+      "module": 1
+    },
+    {
+      "id": "m1-s2",
+      "title": "기기가 지원되면 바로 답할 수 있을까?",
+      "module": 1
+    },
+    {
+      "id": "m1-s3",
+      "title": "한국어 튜터를 여는 두 조건",
+      "module": 1
+    },
+    {
+      "id": "m1-s4",
+      "title": "모델이 바뀌면 같은 답이 나올까?",
+      "module": 1
+    },
+    {
+      "id": "m1-s5",
+      "title": "Swift · 기기 상태와 한국어 지원 확인",
+      "module": 1
+    },
+    {
+      "id": "m1-s6",
+      "title": "직접 확인하기",
+      "module": 1
+    },
+    {
+      "id": "m1-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 1
+    },
+    {
+      "id": "m2-s1",
+      "title": "세션에 질문을 보내는 과정",
+      "module": 2
+    },
+    {
+      "id": "m2-s2",
+      "title": "후속 질문은 무엇을 기억할까?",
+      "module": 2
+    },
+    {
+      "id": "m2-s3",
+      "title": "두 번째 조각이 첫 문장을 포함하는 이유",
+      "module": 2
+    },
+    {
+      "id": "m2-s4",
+      "title": "도구 결과가 학생의 답변이 되는 과정",
+      "module": 2
+    },
+    {
+      "id": "m2-s5",
+      "title": "Swift · 누적 응답을 화면에 반영하기",
+      "module": 2
+    },
+    {
+      "id": "m2-s6",
+      "title": "직접 확인하기",
+      "module": 2
+    },
+    {
+      "id": "m2-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 2
+    },
+    {
+      "id": "m3-s1",
+      "title": "풀이를 기기 밖으로 보내기 전에",
+      "module": 3
+    },
+    {
+      "id": "m3-s2",
+      "title": "긴 풀이에서 어떤 정보만 보낼까?",
+      "module": 3
+    },
+    {
+      "id": "m3-s3",
+      "title": "원격 경로가 열리는 세 조건",
+      "module": 3
+    },
+    {
+      "id": "m3-s4",
+      "title": "전송이 끊겼을 때의 처리",
+      "module": 3
+    },
+    {
+      "id": "m3-s5",
+      "title": "Swift · 전송 동의와 한도 검사",
+      "module": 3
+    },
+    {
+      "id": "m3-s6",
+      "title": "직접 확인하기",
+      "module": 3,
+      "labId": "route"
+    },
+    {
+      "id": "m3-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 3
+    },
+    {
+      "id": "m6-s1",
+      "title": "MLModel은 무엇을 실행할까?",
+      "module": 6
+    },
+    {
+      "id": "m6-s2",
+      "title": "왜 답안 전체를 넘기지 않을까?",
+      "module": 6
+    },
+    {
+      "id": "m6-s3",
+      "title": "0.70은 어디에서 왔을까?",
+      "module": 6
+    },
+    {
+      "id": "m6-s4",
+      "title": "같은 모델이라는 말이 가리키는 세 가지",
+      "module": 6
+    },
+    {
+      "id": "m6-s5",
+      "title": "Swift · 입력 이름과 타입 확인",
+      "module": 6
+    },
+    {
+      "id": "m6-s6",
+      "title": "실습 · 실행 결과와 반례",
+      "module": 6
+    },
+    {
+      "id": "m6-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 6
+    },
+    {
+      "id": "memory-1",
+      "title": "AI 모델은 메모리를 어디에 사용하는가?",
+      "module": 4
+    },
+    {
+      "id": "memory-2",
+      "title": "모델의 가중치란 무엇인가?",
+      "module": 4
+    },
+    {
+      "id": "memory-3",
+      "title": "문장은 어떻게 토큰으로 변환되는가?",
+      "module": 4
+    },
+    {
+      "id": "memory-4",
+      "title": "모델은 다음 토큰을 어떻게 예측하는가?",
+      "module": 4
+    },
+    {
+      "id": "memory-5",
+      "title": "이전 계산 결과를 왜 저장하는가?",
+      "module": 4
+    },
+    {
+      "id": "m4-s1",
+      "title": "KV 캐시의 동작 원리",
+      "module": 4
+    },
+    {
+      "id": "m4-s2",
+      "title": "KV 캐시의 메모리 사용량 계산",
+      "module": 4
+    },
+    {
+      "id": "m4-s4",
+      "title": "양자화로 줄일 수 있는 메모리",
+      "module": 4
+    },
+    {
+      "id": "m4-s6",
+      "title": "실습 · 문맥 길이와 메모리",
+      "module": 4,
+      "labId": "lab"
+    },
+    {
+      "id": "m4-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 4
+    },
+    {
+      "id": "m5-s1",
+      "title": "변환 전후의 입력 맞추기",
+      "module": 5
+    },
+    {
+      "id": "m5-s2",
+      "title": "같은 이미지를 넣었다는 말은 충분할까?",
+      "module": 5
+    },
+    {
+      "id": "m5-s3",
+      "title": "최댓값의 위치가 같아도 앱의 행동은 바뀐다",
+      "module": 5
+    },
+    {
+      "id": "m5-s4",
+      "title": "모델 로딩과 실행 준비",
+      "module": 5
+    },
+    {
+      "id": "m5-s5",
+      "title": "Swift · 모델 로드 시간 측정",
+      "module": 5
+    },
+    {
+      "id": "m5-s6",
+      "title": "직접 확인하기",
+      "module": 5
+    },
+    {
+      "id": "m5-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 5
+    },
+    {
+      "id": "m7-s1",
+      "title": "문장이 모델의 입력이 되기까지",
+      "module": 7
+    },
+    {
+      "id": "m7-s2",
+      "title": "두 기기의 질문이 정말 같을까?",
+      "module": 7
+    },
+    {
+      "id": "m7-s3",
+      "title": "처음 달라진 위치로 원인을 좁힌다",
+      "module": 7
+    },
+    {
+      "id": "m7-s4",
+      "title": "가중치를 복사한 뒤에도 답이 달라지는 이유",
+      "module": 7
+    },
+    {
+      "id": "m7-s5",
+      "title": "Swift · 두 입력이 처음 달라지는 위치",
+      "module": 7
+    },
+    {
+      "id": "m7-s6",
+      "title": "직접 확인하기",
+      "module": 7
+    },
+    {
+      "id": "m7-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 7
+    },
+    {
+      "id": "m8-s1",
+      "title": "교재를 검색할 단위 정하기",
+      "module": 8
+    },
+    {
+      "id": "m8-s2",
+      "title": "교재의 어느 문장을 근거로 삼을까?",
+      "module": 8
+    },
+    {
+      "id": "m8-s3",
+      "title": "두 검색기의 점수를 직접 더하지 않는 이유",
+      "module": 8
+    },
+    {
+      "id": "m8-s4",
+      "title": "검색 색인은 어디에서 관리할까?",
+      "module": 8
+    },
+    {
+      "id": "m8-s5",
+      "title": "Swift · 교재에서 단어 찾기",
+      "module": 8
+    },
+    {
+      "id": "m8-s6",
+      "title": "직접 확인하기",
+      "module": 8
+    },
+    {
+      "id": "m8-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 8
+    },
+    {
+      "id": "m9-s1",
+      "title": "모델의 요청과 앱의 실행",
+      "module": 9
+    },
+    {
+      "id": "m9-s2",
+      "title": "요청한 일과 실행한 일은 어떻게 구분할까?",
+      "module": 9
+    },
+    {
+      "id": "m9-s3",
+      "title": "두 후보를 검산하려면 왜 모델로 돌아가야 할까?",
+      "module": 9
+    },
+    {
+      "id": "m9-s4",
+      "title": "같은 요청의 중복 실행 막기",
+      "module": 9
+    },
+    {
+      "id": "m9-s5",
+      "title": "Swift · 검산 요청과 호출 한도",
+      "module": 9
+    },
+    {
+      "id": "m9-s6",
+      "title": "직접 확인하기",
+      "module": 9,
+      "labId": "loop"
+    },
+    {
+      "id": "m9-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 9
+    },
+    {
+      "id": "m10-s1",
+      "title": "추가 학습이 필요한 오류",
+      "module": 10
+    },
+    {
+      "id": "m10-s2",
+      "title": "정답을 먼저 말하는 이유는 무엇일까?",
+      "module": 10
+    },
+    {
+      "id": "m10-s3",
+      "title": "한 번에 한 조건을 바꿔 원인을 분리한다",
+      "module": 10
+    },
+    {
+      "id": "m10-s4",
+      "title": "모델에 맞는 변경 방법 고르기",
+      "module": 10
+    },
+    {
+      "id": "m10-s5",
+      "title": "Swift · 문항별 결과 비교",
+      "module": 10
+    },
+    {
+      "id": "m10-s6",
+      "title": "직접 확인하기",
+      "module": 10
+    },
+    {
+      "id": "m10-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 10
+    },
+    {
+      "id": "m11-s1",
+      "title": "학생이 입력한 식 복원하기",
+      "module": 11
+    },
+    {
+      "id": "m11-s2",
+      "title": "글자를 맞히고도 식을 틀리는 이유",
+      "module": 11
+    },
+    {
+      "id": "m11-s3",
+      "title": "같은 2가 지수와 계수로 갈라지는 순간",
+      "module": 11
+    },
+    {
+      "id": "m11-s4",
+      "title": "인식한 식을 복습 화면으로 연결하기",
+      "module": 11
+    },
+    {
+      "id": "m11-s5",
+      "title": "Swift · 글자 인식 결과 읽기",
+      "module": 11
+    },
+    {
+      "id": "m11-s6",
+      "title": "직접 확인하기",
+      "module": 11
+    },
+    {
+      "id": "m11-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 11
+    },
+    {
+      "id": "m12-s1",
+      "title": "힌트 카드의 표시와 제출",
+      "module": 12
+    },
+    {
+      "id": "m12-s2",
+      "title": "화면에 보이면 제출해도 될까?",
+      "module": 12
+    },
+    {
+      "id": "m12-s3",
+      "title": "필드가 모두 있어도 제출을 막아야 할 때",
+      "module": 12
+    },
+    {
+      "id": "m12-s4",
+      "title": "생성 완료와 제출 가능을 나누기",
+      "module": 12
+    },
+    {
+      "id": "m12-s5",
+      "title": "Swift · 힌트 카드의 필드 선언",
+      "module": 12
+    },
+    {
+      "id": "m12-s6",
+      "title": "직접 확인하기",
+      "module": 12
+    },
+    {
+      "id": "m12-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 12
+    },
+    {
+      "id": "m13-s1",
+      "title": "한 번의 답에서 얻을 수 있는 정보",
+      "module": 13
+    },
+    {
+      "id": "m13-s2",
+      "title": "정답을 맞힌 학생이 모두 알고 있었을까?",
+      "module": 13
+    },
+    {
+      "id": "m13-s3",
+      "title": "75%가 어떻게 77.5%가 될까?",
+      "module": 13
+    },
+    {
+      "id": "m13-s4",
+      "title": "같은 답안은 한 번만 반영하기",
+      "module": 13
+    },
+    {
+      "id": "m13-s5",
+      "title": "Swift · 답안으로 숙련도 갱신",
+      "module": 13
+    },
+    {
+      "id": "m13-s6",
+      "title": "직접 확인하기",
+      "module": 13
+    },
+    {
+      "id": "m13-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 13
+    },
+    {
+      "id": "m14-s1",
+      "title": "무엇을 좋은 설명으로 볼까?",
+      "module": 14
+    },
+    {
+      "id": "m14-s2",
+      "title": "평균 점수가 그대로면 품질도 같을까?",
+      "module": 14
+    },
+    {
+      "id": "m14-s3",
+      "title": "두 번의 2점이 서로 다른 의미를 갖는 이유",
+      "module": 14
+    },
+    {
+      "id": "m14-s4",
+      "title": "평균 정확도가 가리는 실패",
+      "module": 14
+    },
+    {
+      "id": "m14-s5",
+      "title": "Swift · 새로 틀린 문항 추리기",
+      "module": 14
+    },
+    {
+      "id": "m14-s6",
+      "title": "직접 확인하기",
+      "module": 14
+    },
+    {
+      "id": "m14-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 14
+    },
+    {
+      "id": "m15-s1",
+      "title": "어디서부터 어디까지 잴까?",
+      "module": 15
+    },
+    {
+      "id": "m15-s2",
+      "title": "첫 글자가 늦는 것과 생성이 느린 것은 어떻게 구분할까?",
+      "module": 15
+    },
+    {
+      "id": "m15-s3",
+      "title": "사라진 1초는 어디에서 왔을까?",
+      "module": 15
+    },
+    {
+      "id": "m15-s4",
+      "title": "성능을 기록할 때 남기지 않을 정보",
+      "module": 15
+    },
+    {
+      "id": "m15-s5",
+      "title": "Swift · 첫 텍스트 도착 시간 측정",
+      "module": 15
+    },
+    {
+      "id": "m15-s6",
+      "title": "직접 확인하기",
+      "module": 15
+    },
+    {
+      "id": "m15-review",
+      "title": "핵심 정리와 연습 문제",
+      "module": 15
+    }
+  ]
+}

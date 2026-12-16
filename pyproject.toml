@@ -1,0 +1,27 @@
+# JunyoungJung · 2026-12-16
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apple-native-ai-handbook"
+version = "1.0.0"
+authors = [{name = "JunyoungJung"}]
+requires-python = ">=3.11"
+dependencies = [
+  "atlas-book-engine @ git+https://github.com/Jimmy-Jung/Atlas.git@e4a909cb9ca98fd9f8b62327b4262f258108fd5b",
+  "markdown-it-py>=4,<5",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["apple_native_ai"]
+
+[project.entry-points."atlas.publishers"]
+apple-native-ai = "apple_native_ai.book:build_site"
+
+[tool.atlas]
+publisher = "apple-native-ai"
+sources = ["web", "apple_native_ai", "TutorLab", "Example", "Distribution"]

@@ -1,0 +1,60 @@
+"""JunyoungJung · 2026-12-16 · 실제 패키지와 핸드북 원고의 연결 검사."""
+import re
+from pathlib import Path
+from unittest import TestCase
+
+from atlas import build_site
+from apple_native_ai.book import manuscript
+from apple_native_ai.practice_excerpts import practice_excerpts
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class HandbookTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = manuscript(ROOT)
+
+    def test_entry_point_and_assets(self):
+        files = build_site(ROOT)
+        self.assertTrue({"app.js", "book-data.js", "index.html", "shelf.js", "scroll-reader.js"} <= files.keys())
+        for name, raw in files.items():
+            self.assertFalse(name.startswith(("/", ".")))
+            if name.endswith(".js"):
+                for module in re.findall(r"^import .*? from './([\w.-]+.js)\?v=[0-9a-f]+'", raw.decode(), re.M):
+                    self.assertIn(module, files)
+        self.assertIn("Apple Native AI", files["index.html"].decode())
+        self.assertNotIn("Tutor Atlas", files["index.html"].decode())
+
+    def test_contents_and_legacy_ids(self):
+        book = self.data
+        self.assertEqual(len(book["parts"]), 5)
+        self.assertEqual([c["id"] for c in book["chapters"]], [1, 2, 3, 6, 4, 5, *range(7, 16)])
+        ids = [s["id"] for s in book["sections"]]
+        self.assertEqual(ids[:3], ["intro", "how", "setup"])
+        self.assertEqual(len(ids), 111)
+        self.assertIn("memory-1", ids)
+        self.assertIn("m8-s6", ids)
+        self.assertEqual(len(book["M"][3]["terms"][18]), 3)
+        self.assertIn("KV Cache", book["M"][3]["terms"][18][0])
+        self.assertEqual(sum("{{figure}}" in s["body"] for s in book["sections"]), 15)
+        self.assertEqual(len(book["J"]), 15)
+
+    def test_source_and_labs(self):
+        projects = self.data["P"]
+        self.assertEqual(len(projects), 11)
+        self.assertIn("static func search", projects[5]["code"])
+        self.assertEqual(self.data["simulated"], [5, 8, 9])
+        for i, topic in enumerate(self.data["M"]):
+            self.assertEqual(len(topic["terms"]), len(topic["paths"]))
+            self.assertEqual(len(topic["terms"]), len(topic["examples"]))
+            self.assertTrue(set(topic["refs"]) <= self.data["R"].keys())
+            self.assertTrue(all(0 <= j < 15 for j in self.data["incidentIDs"][i]))
+
+    def test_changed_excerpt_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "V5"):
+            practice_excerpts(ROOT, [dict(self.data["P"][5], line=13)])
+
+    def test_excerpts_stay_in_tutor_lab(self):
+        with self.assertRaisesRegex(ValueError, "경로"):
+            practice_excerpts(ROOT, [dict(self.data["P"][5], file="../Example/Run.swift")])

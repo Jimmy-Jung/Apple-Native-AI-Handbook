@@ -1,0 +1,12 @@
+# JunyoungJung · 2026-12-16
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+xcuserdata/
+.playwright-cli/
+site/
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate

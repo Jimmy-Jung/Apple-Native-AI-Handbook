@@ -1,0 +1,1749 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-16",
+  "V": [
+    {
+      "id": "2025-286",
+      "t": "Meet the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/286/",
+      "m": 1,
+      "ch": [
+        [
+          125,
+          "The model"
+        ],
+        [
+          320,
+          "Guided generation"
+        ],
+        [
+          465,
+          "Snapshot streaming"
+        ],
+        [
+          688,
+          "Tool calling"
+        ],
+        [
+          971,
+          "Stateful session"
+        ],
+        [
+          1262,
+          "Developer experience"
+        ]
+      ],
+      "p": 0
+    },
+    {
+      "id": "2025-301",
+      "t": "Deep dive into the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/301/",
+      "m": 2,
+      "ch": [
+        [
+          49,
+          "Sessions"
+        ],
+        [
+          477,
+          "Generable"
+        ],
+        [
+          869,
+          "Dynamic schemas"
+        ],
+        [
+          1090,
+          "Tool calling"
+        ]
+      ],
+      "p": 0
+    },
+    {
+      "id": "2026-241",
+      "t": "What’s new in the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/241/",
+      "m": 2,
+      "ch": [
+        [
+          154,
+          "New on-device model"
+        ],
+        [
+          201,
+          "Vision: image understanding"
+        ],
+        [
+          260,
+          "Private Cloud Compute"
+        ],
+        [
+          406,
+          "Model abstraction layer"
+        ],
+        [
+          452,
+          "Partner model integrations"
+        ],
+        [
+          580,
+          "System tools: Vision and Spotlight"
+        ]
+      ],
+      "p": 0
+    },
+    {
+      "id": "2026-242",
+      "t": "Build agentic app experiences with the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/242/",
+      "m": 9,
+      "ch": [
+        [
+          167,
+          "The example app and agents"
+        ],
+        [
+          227,
+          "Declaring a dynamic profile"
+        ],
+        [
+          285,
+          "Dynamic instructions"
+        ],
+        [
+          336,
+          "Configuring models per phase"
+        ],
+        [
+          441,
+          "Transcript management and history transforms"
+        ],
+        [
+          530,
+          "Custom modifiers"
+        ]
+      ],
+      "p": 0
+    },
+    {
+      "id": "2026-298",
+      "t": "Meet the Evaluations framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/298/",
+      "m": 14,
+      "ch": [
+        [
+          190,
+          "Demo app Book Tacker: a manual evaluation"
+        ],
+        [
+          271,
+          "Building your first evaluation"
+        ],
+        [
+          486,
+          "Running the evaluation and reading the report"
+        ],
+        [
+          657,
+          "Building robust datasets"
+        ],
+        [
+          860,
+          "Refining metrics and evaluators"
+        ],
+        [
+          941,
+          "Evaluation-driven development and hill-climbing"
+        ]
+      ],
+      "p": 0
+    },
+    {
+      "id": "2025-248",
+      "t": "Explore prompt design & safety for on-device foundation models",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/248/",
+      "m": 1,
+      "ch": [
+        [
+          150,
+          "Design for on-device LLM"
+        ],
+        [
+          374,
+          "Prompting best practices"
+        ],
+        [
+          663,
+          "AI safety"
+        ],
+        [
+          1117,
+          "Evaluate and test"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2025-259",
+      "t": "Code-along: Bring on-device AI to your app using the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/259/",
+      "m": 2,
+      "ch": [
+        [
+          150,
+          "Prompt engineering"
+        ],
+        [
+          679,
+          "Tool calling"
+        ],
+        [
+          1232,
+          "Streaming output"
+        ],
+        [
+          1472,
+          "Profiling"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-339",
+      "t": "Bring an LLM provider to the Foundation Models framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/339/",
+      "m": 2,
+      "ch": [
+        [
+          217,
+          "Packaging"
+        ],
+        [
+          288,
+          "Protocol"
+        ],
+        [
+          890,
+          "Authentication"
+        ],
+        [
+          951,
+          "Customization"
+        ],
+        [
+          1187,
+          "Next steps"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-319",
+      "t": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/319/",
+      "m": 3,
+      "ch": [
+        [
+          83,
+          "What is Private Cloud Compute"
+        ],
+        [
+          163,
+          "Integrating PCC with Foundation Models"
+        ],
+        [
+          240,
+          "Deciding between on-device and PCC"
+        ],
+        [
+          272,
+          "Reasoning levels and context size"
+        ],
+        [
+          375,
+          "Evaluating and combining models"
+        ],
+        [
+          430,
+          "Handling usage limits"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2024-10131",
+      "t": "Support semantic search with Core Spotlight",
+      "url": "https://developer.apple.com/videos/play/wwdc2024/10131/",
+      "m": 8,
+      "ch": [
+        [
+          97,
+          "Searchable content"
+        ],
+        [
+          305,
+          "Demo: Creating an index delegate extension"
+        ],
+        [
+          416,
+          "Results and suggestions"
+        ],
+        [
+          558,
+          "Ranking"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-246",
+      "t": "LLM search using Core Spotlight",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/246/",
+      "m": 8,
+      "ch": [
+        [
+          101,
+          "Grounding answers with Spotlight tool-calling"
+        ],
+        [
+          240,
+          "Configure and add SpotlightSearchTool"
+        ],
+        [
+          404,
+          "Displaying results and partial replies"
+        ],
+        [
+          406,
+          "Provide full items with an index delegate"
+        ],
+        [
+          492,
+          "Customizing with guidance profiles"
+        ],
+        [
+          662,
+          "Reference resolution with a contact resolver"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-299",
+      "t": "Create robust evaluations for agentic apps",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/299/",
+      "m": 14,
+      "ch": [
+        [
+          141,
+          "The dataset problem in BookTracker"
+        ],
+        [
+          226,
+          "Generating synthetic data with makeSamples"
+        ],
+        [
+          387,
+          "Customizing generation with SampleGenerator"
+        ],
+        [
+          518,
+          "Sampling strategies"
+        ],
+        [
+          611,
+          "Validating synthetic samples"
+        ],
+        [
+          784,
+          "Comparing evaluation results"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-335",
+      "t": "Improve your prompts by hill-climbing with Evaluations",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/335/",
+      "m": 14,
+      "ch": [
+        [
+          162,
+          "BookTracker's tagging problem"
+        ],
+        [
+          327,
+          "Analyzing the evaluation results"
+        ],
+        [
+          506,
+          "Drift between judge and human"
+        ],
+        [
+          577,
+          "Measuring drift with Cohen's kappa"
+        ],
+        [
+          746,
+          "Building a judge alignment evaluation"
+        ],
+        [
+          916,
+          "Analyzing alignment failures"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-243",
+      "t": "Debug and profile agentic app experiences with Instruments",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/243/",
+      "m": 15,
+      "ch": [
+        [
+          117,
+          "LLM app development mindset"
+        ],
+        [
+          239,
+          "Inspect and diagnose an agentic experience"
+        ],
+        [
+          302,
+          "Recording a trace with Instruments"
+        ],
+        [
+          364,
+          "Navigating the Instruments UI"
+        ],
+        [
+          727,
+          "Performance metrics"
+        ],
+        [
+          784,
+          "Next steps"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-347",
+      "t": "Secure your app: mitigate risks to agentic features",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/347/",
+      "m": 15,
+      "ch": [
+        [
+          126,
+          "Risks"
+        ],
+        [
+          392,
+          "Threat modeling"
+        ],
+        [
+          716,
+          "Implementing mitigations"
+        ],
+        [
+          723,
+          "Foundation Models"
+        ],
+        [
+          1075,
+          "App Intents"
+        ]
+      ],
+      "p": 1
+    },
+    {
+      "id": "2026-324",
+      "t": "Meet Core AI",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/324/",
+      "m": 5,
+      "ch": [
+        [
+          33,
+          "What is Core AI"
+        ],
+        [
+          297,
+          "Model conversion"
+        ],
+        [
+          376,
+          "App integration"
+        ],
+        [
+          648,
+          "Profiling with Instruments"
+        ],
+        [
+          675,
+          "Optimizing performance"
+        ],
+        [
+          853,
+          "Additional features"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-325",
+      "t": "Dive into Core AI model authoring and optimization",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/325/",
+      "m": 5,
+      "ch": [
+        [
+          109,
+          "Models and skills"
+        ],
+        [
+          207,
+          "Python workflow"
+        ],
+        [
+          354,
+          "Model optimization"
+        ],
+        [
+          640,
+          "Core AI Debugger"
+        ],
+        [
+          1167,
+          "Advanced authoring"
+        ],
+        [
+          1243,
+          "Custom Metal kernels"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-326",
+      "t": "Integrate on-device AI models into your app using Core AI",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/326/",
+      "m": 5,
+      "ch": [
+        [
+          76,
+          "App concept: camera-based vocab learning"
+        ],
+        [
+          172,
+          "Model discovery"
+        ],
+        [
+          460,
+          "Getting models with the Core AI models repository"
+        ],
+        [
+          517,
+          "Integration"
+        ],
+        [
+          655,
+          "Writing the Swift integration code"
+        ],
+        [
+          785,
+          "Diagnosing model specialization latency"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2024-10161",
+      "t": "Deploy machine learning and AI models on-device with Core ML",
+      "url": "https://developer.apple.com/videos/play/wwdc2024/10161/",
+      "m": 6,
+      "ch": [
+        [
+          67,
+          "Integration"
+        ],
+        [
+          209,
+          "MLTensor"
+        ],
+        [
+          510,
+          "Models with state"
+        ],
+        [
+          753,
+          "Multifunction models"
+        ],
+        [
+          927,
+          "Performance tools"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2025-298",
+      "t": "Explore large language models on Apple silicon with MLX",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/298/",
+      "m": 7,
+      "ch": [
+        [
+          187,
+          "MLX LM Introduction"
+        ],
+        [
+          231,
+          "Text generation"
+        ],
+        [
+          522,
+          "Quantization"
+        ],
+        [
+          699,
+          "Fine-tuning"
+        ],
+        [
+          1022,
+          "LLMs in MLXSwift"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2025-315",
+      "t": "Get started with MLX for Apple silicon",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/315/",
+      "m": 7,
+      "ch": [
+        [
+          75,
+          "MLX overview"
+        ],
+        [
+          261,
+          "Key features"
+        ],
+        [
+          615,
+          "Accelerating MLX"
+        ],
+        [
+          1050,
+          "MLX Swift"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-232",
+      "t": "Run local agentic AI on the Mac using MLX",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/232/",
+      "m": 7,
+      "ch": [
+        [
+          32,
+          "The chat and agentic loop"
+        ],
+        [
+          162,
+          "Local agentic AI stack"
+        ],
+        [
+          276,
+          "Setting up your own agent"
+        ],
+        [
+          339,
+          "Making agents fast"
+        ],
+        [
+          413,
+          "Concurrency and distributed inference"
+        ],
+        [
+          560,
+          "More examples"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-233",
+      "t": "Explore distributed inference and training with MLX",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/233/",
+      "m": 7,
+      "ch": [
+        [
+          129,
+          "Distributed communication"
+        ],
+        [
+          272,
+          "Setting up your cluster"
+        ],
+        [
+          633,
+          "Distributed inference and fine-tuning"
+        ],
+        [
+          815,
+          "Model parallelism strategies"
+        ],
+        [
+          953,
+          "Distributed fine-tuning"
+        ],
+        [
+          1114,
+          "CLI, Python, Swift, and C++ APIs"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-328",
+      "t": "Explore numerical computing in Swift with MLX",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/328/",
+      "m": 7,
+      "ch": [
+        [
+          57,
+          "MLX Swift and the Apple ecosystem"
+        ],
+        [
+          184,
+          "MLX Swift"
+        ],
+        [
+          268,
+          "Mandelbrot"
+        ],
+        [
+          394,
+          "Heat distribution"
+        ],
+        [
+          492,
+          "Faster convergence with SOR"
+        ],
+        [
+          617,
+          "Curve fitting"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2024-10163",
+      "t": "Discover Swift enhancements in the Vision framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2024/10163/",
+      "m": 11,
+      "ch": [
+        [
+          67,
+          "New Vision API"
+        ],
+        [
+          107,
+          "Get started with Vision"
+        ],
+        [
+          539,
+          "Optimize with Swift Concurrency"
+        ],
+        [
+          665,
+          "Update an existing Vision app"
+        ],
+        [
+          826,
+          "What’s new in Vision?"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2025-244",
+      "t": "Get to know App Intents",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/244/",
+      "m": 11,
+      "ch": [
+        [
+          45,
+          "App Intents ecosystem"
+        ],
+        [
+          167,
+          "Navigating the framework"
+        ],
+        [
+          1275,
+          "How it works"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2025-272",
+      "t": "Read documents using the Vision framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/272/",
+      "m": 11,
+      "ch": [
+        [
+          82,
+          "Reading documents"
+        ],
+        [
+          815,
+          "Camera lens smudge detection"
+        ],
+        [
+          1079,
+          "Hand pose update"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2025-277",
+      "t": "Bring advanced speech-to-text to your app with SpeechAnalyzer",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/277/",
+      "m": 11,
+      "ch": [
+        [
+          161,
+          "SpeechAnalyzer API"
+        ],
+        [
+          423,
+          "SpeechTranscriber model"
+        ],
+        [
+          546,
+          "Build a speech-to-text feature"
+        ]
+      ],
+      "p": 2
+    },
+    {
+      "id": "2026-345",
+      "t": "Discover new capabilities in the App Intents framework",
+      "url": "https://developer.apple.com/videos/play/wwdc2026/345/",
+      "m": 11,
+      "ch": [
+        [
+          160,
+          "Share entities across apps with ValueRepresentation"
+        ],
+        [
+          225,
+          "Register relevant entities with RelevantEntities"
+        ],
+        [
+          425,
+          "Handle entities efficiently with EntityCollection"
+        ],
+        [
+          535,
+          "Use entities across devices with SyncableEntity"
+        ],
+        [
+          661,
+          "Richer parameter types"
+        ],
+        [
+          758,
+          "Union value parameters"
+        ]
+      ],
+      "p": 2
+    }
+  ],
+  "R": {
+    "foundationmodels": "https://developer.apple.com/documentation/foundationmodels",
+    "foundationmodels/languagemodelsession": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession",
+    "foundationmodels/systemlanguagemodel": "https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel",
+    "foundationmodels/privatecloudcomputelanguagemodel": "https://developer.apple.com/documentation/foundationmodels/privatecloudcomputelanguagemodel",
+    "foundationmodels/languagemodel": "https://developer.apple.com/documentation/foundationmodels/languagemodel",
+    "foundationmodels/tool": "https://developer.apple.com/documentation/foundationmodels/tool",
+    "foundationmodels/generable": "https://developer.apple.com/documentation/foundationmodels/generable",
+    "foundationmodels/detecting-available-apple-foundation-models": "https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models",
+    "coreai": "https://developer.apple.com/documentation/coreai",
+    "coreml": "https://developer.apple.com/documentation/coreml",
+    "createml": "https://developer.apple.com/documentation/createml",
+    "naturallanguage": "https://developer.apple.com/documentation/naturallanguage",
+    "corespotlight": "https://developer.apple.com/documentation/corespotlight",
+    "vision": "https://developer.apple.com/documentation/vision",
+    "speech": "https://developer.apple.com/documentation/speech",
+    "appintents": "https://developer.apple.com/documentation/appintents",
+    "evaluations": "https://developer.apple.com/documentation/evaluations",
+    "swiftdata": "https://developer.apple.com/documentation/swiftdata",
+    "pdfkit": "https://developer.apple.com/documentation/pdfkit",
+    "pencilkit": "https://developer.apple.com/documentation/pencilkit",
+    "metrickit": "https://developer.apple.com/documentation/metrickit",
+    "backgroundtasks": "https://developer.apple.com/documentation/backgroundtasks",
+    "backgroundassets": "https://developer.apple.com/documentation/backgroundassets",
+    "swiftui": "https://developer.apple.com/documentation/swiftui",
+    "accelerate": "https://developer.apple.com/documentation/accelerate",
+    "os": "https://developer.apple.com/documentation/os",
+    "pcc": "https://developer.apple.com/private-cloud-compute/",
+    "security": "https://security.apple.com/blog/private-cloud-compute/",
+    "support": "https://support.apple.com/en-us/121115",
+    "mlx": "https://ml-explore.github.io/mlx/build/html/index.html",
+    "lm": "https://github.com/ml-explore/mlx-lm",
+    "swiftlm": "https://github.com/ml-explore/mlx-swift-lm",
+    "swiftmlx": "https://github.com/ml-explore/mlx-swift",
+    "fts": "https://www.sqlite.org/fts5.html",
+    "dev": "https://developer.apple.com/videos/play/wwdc2026/8121/",
+    "tools": "https://apple.github.io/coremltools/docs-guides/",
+    "swift": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/",
+    "ai": "https://developer.apple.com/core-ai/",
+    "test": "https://developer.apple.com/xcode/swift-testing/",
+    "guidelines": "https://developer.apple.com/app-store/review/guidelines/",
+    "lora": "https://arxiv.org/abs/2106.09685",
+    "qlora": "https://arxiv.org/abs/2305.14314",
+    "bkt": "https://doi.org/10.1007/BF01099821",
+    "rag": "https://arxiv.org/abs/2005.11401",
+    "Qwen": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "meta-llama": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+    "google": "https://huggingface.co/google/gemma-3-1b-it",
+    "microsoft": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+    "mistralai": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "HuggingFaceTB": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+    "repo": "https://github.com/apple/coreai-models",
+    "aimodel": "https://developer.apple.com/documentation/coreai/aimodel",
+    "catalog": "https://github.com/apple/coreai-models/blob/main/models/README.md",
+    "registry": "https://github.com/ml-explore/mlx-swift-lm/blob/main/Libraries/MLXLLM/LLMModelFactory.swift"
+  },
+  "T": [
+    {
+      "title": "OS·기기 호환성",
+      "lead": "2026-12-14 확인 · Xcode 27.2 공개 SDK와 Apple 기기표 기준이다. 27.2 SDK에 존재한다는 사실과 사용 중인 기기의 기능 활성화는 별도다. 아래 범위 밖의 베타 기능은 전제하지 않는다.",
+      "cols": [
+        "대상",
+        "지원 기준",
+        "확인할 사항"
+      ],
+      "rows": [
+        [
+          "iOS·iPadOS 26",
+          "AFM 2 Core · 4K",
+          "iPhone 15 Pro 계열, 16 계열 이후의 지원 기기와 A17 Pro iPad mini, M1 이상 iPad 등. 기본 Session, Tool, Guided Generation"
+        ],
+        [
+          "27.0~27.1 Core",
+          "AFM 3 Core · 4K",
+          "A17 Pro, A18 계열, A19, M1·M2, 8GB M3·M4 등. 런타임 조회 우선"
+        ],
+        [
+          "27.2 Core",
+          "M1 4K / 해당 M2 이후 및 지원 A 계열 8K",
+          "모델 파일이 준비된 뒤 contextSize로 다시 확인"
+        ],
+        [
+          "27 Core Advanced",
+          "AFM 3 Core Advanced · 8K",
+          "A19 Pro·A20 Pro 또는 통합 메모리 12GB 이상 M3 이후 등. variant로 실제 모델 확인"
+        ],
+        [
+          "27 PCC",
+          "AFM Cloud · 32K",
+          "인증·권한·지역·사용량·연결 확인. 기기 모델의 문맥과 구분"
+        ],
+        [
+          "27 개발 API",
+          "LanguageModel, DynamicProfile, Core AI, Evaluations",
+          "기본 세션은 26부터. 예제 앱은 비교 편의를 위해 27 이상으로 설정"
+        ],
+        [
+          "언어와 지역",
+          "한국어는 지원 언어에 포함",
+          "기기와 Siri 언어, 지역, Apple Intelligence 설정, 모델별 supportsLocale 확인. 중국 본토 등 별도 조건은 공식 지원표 참조"
+        ],
+        [
+          "기존 Adapter",
+          "26.4 사용 중단 권고 → 27 사용 종료",
+          "설치 SDK FoundationModels.swiftinterface의 SystemLanguageModel.Adapter 선언 기준"
+        ]
+      ],
+      "refs": [
+        "foundationmodels/detecting-available-apple-foundation-models",
+        "support",
+        "coreai",
+        "evaluations"
+      ]
+    },
+    {
+      "title": "세 가지 튜터 설계",
+      "lead": "공통 흐름은 문제 확인 → 검산 → 허용 힌트 결정 → 설명 생성 → 검증 → 화면 표시다. 판정에 필요한 식과 시도 ID는 앱이 관리한다. 실행 경로를 바꿀 때는 데이터 이동과 실패 복구를 함께 바꾼다.",
+      "cols": [
+        "구분",
+        "A · 기기 전용",
+        "B · Apple 혼합",
+        "C · 확장형"
+      ],
+      "rows": [
+        [
+          "실행",
+          "시스템 또는 자체 로컬 모델",
+          "기기 우선, 허용된 검토만 PCC",
+          "기기·PCC·외부 제공자별 어댑터"
+        ],
+        [
+          "데이터",
+          "교재와 기록을 로컬에 둠",
+          "확정 문제와 필요한 근거만 선별",
+          "대상별 전송 필드와 보존 조건을 별도 승인"
+        ],
+        [
+          "인증·저장",
+          "OS 상태 또는 자산 검증",
+          "관리 권한과 OS 인증, PCC 무상태 처리",
+          "자체 백엔드에서 인증, 보관과 삭제 정책 확인"
+        ],
+        [
+          "문맥·추론",
+          "기기 모델별 제한",
+          "PCC 32K와 추론 옵션 검토",
+          "공급자·버전마다 다름"
+        ],
+        [
+          "지연·오프라인",
+          "다운로드 완료 후 네트워크 없이 검증",
+          "통신 실패 시 축약한 기기 경로",
+          "오프라인 경로를 구현한 기능만 가능"
+        ],
+        [
+          "비용",
+          "기기 전력과 자산 배포",
+          "자격 범위 내 클라우드 API 비용 없음, 한도 존재",
+          "백엔드·토큰·운영 비용"
+        ],
+        [
+          "통제·호환",
+          "자체 모델만 가중치 선택 가능",
+          "Apple 제공 모델·자격·지원 기기 의존",
+          "교체 폭이 크나 호환성 검사 증가"
+        ],
+        [
+          "구현·유지",
+          "검산과 로컬 색인부터 시작",
+          "동의·한도·실패 분기가 추가",
+          "모델별 테스트와 관측, 장애 격리 필요"
+        ],
+        [
+          "추천 검증",
+          "교실 비행기 모드 시험",
+          "고난도 검토 품질 개선 대비 대기 시간",
+          "한국어·수식·도구별 같은 평가 세트"
+        ]
+      ],
+      "refs": [
+        "pcc",
+        "security",
+        "foundationmodels/languagemodel"
+      ]
+    },
+    {
+      "title": "프레임워크 선택",
+      "lead": "언어 응답, 텐서 실행, 도구 승인, 학습을 서로 다른 책임으로 나눈다. 요구에 맞는 가장 단순한 호출부터 검증한다.",
+      "cols": [
+        "후보",
+        "잘 맞는 상황",
+        "확인할 경계"
+      ],
+      "rows": [
+        [
+          "Foundation Models",
+          "요약·대화·도구·구조 출력",
+          "모델별 기능과 문맥 차이. 학생 데이터의 공개 범위는 앱 정책"
+        ],
+        [
+          "Core AI",
+          "신규 신경망의 변환과 .aimodel 배포",
+          "PyTorch 원본과 수치 비교. 학습 데이터 준비와 훈련은 별도"
+        ],
+        [
+          "Core ML",
+          "기존 .mlmodel, .mlpackage 또는 트리·표 예측",
+          "coremltools와 변환 지원 확인. 전체 자산을 일괄 교체할 필요 없음"
+        ],
+        [
+          "Create ML",
+          "지원 과제의 지도 학습",
+          "예측용 데이터와 정답 열 분리"
+        ],
+        [
+          "MLX",
+          "배열 계산·오픈 모델 실험·LoRA",
+          "지연 실행과 동기화, 모델 구조·라이선스 확인"
+        ],
+        [
+          "Metal · MPS",
+          "GPU 커널과 최적화한 그래픽·수치 연산",
+          "Neural Engine 직접 명령 경로로 간주하지 않음"
+        ],
+        [
+          "Accelerate",
+          "벡터 내적과 전처리",
+          "벡터 오차, 정규화, CPU 비용 측정"
+        ]
+      ],
+      "refs": [
+        "foundationmodels",
+        "coreai",
+        "coreml",
+        "createml",
+        "mlx",
+        "accelerate",
+        "dev"
+      ]
+    },
+    {
+      "title": "자체 모델 후보 6종",
+      "lead": "제작일 모델 카드의 safetensors 원소 수 × 0.5바이트를 가정한 이론값이다. 모델 이름의 표기와 달라질 수 있다. 4비트 파일의 실제 크기나 실행 가능 메모리를 뜻하지 않는다. 한국어 수학 점수와 iPhone·iPad 성능은 전 후보 미측정이다.",
+      "cols": [
+        "모델 판본",
+        "라이선스 표기",
+        "원소 / 4bit 가정",
+        "공식 자료에서 확인한 범위"
+      ],
+      "rows": [
+        [
+          "Qwen3-0.6B",
+          "apache-2.0",
+          "0.75B / 0.38 GB",
+          "Core AI iOS 내보내기 예시와 MLX 4bit 등록. 도구 템플릿, 텍스트"
+        ],
+        [
+          "Llama-3.2-1B-Instruct",
+          "llama3.2",
+          "1.24B / 0.62 GB",
+          "MLX 4bit 등록. 도구 템플릿, 텍스트. 공식 언어 목록에 한국어 없음"
+        ],
+        [
+          "gemma-3-1b-it",
+          "gemma",
+          "1.00B / 0.50 GB",
+          "Core AI 계열과 MLX QAT 4bit 등록. 이 1B 판본은 텍스트"
+        ],
+        [
+          "Phi-3.5-mini-instruct",
+          "mit",
+          "3.82B / 1.91 GB",
+          "MLX 4bit 등록. 다국어 표기, 텍스트. 도구 실행 별도 확인"
+        ],
+        [
+          "Ministral-3-3B-Instruct-2512",
+          "apache-2.0",
+          "3.85B / 1.92 GB",
+          "한국어 태그와 이미지·도구 구성. 이 판본의 iOS 실행 미확인"
+        ],
+        [
+          "SmolLM2-360M-Instruct",
+          "apache-2.0",
+          "0.36B / 0.18 GB",
+          "Core AI 계열 목록. 영어 태그, 텍스트. 개별 Swift 판본 미확인"
+        ]
+      ],
+      "refs": [
+        "Qwen",
+        "meta-llama",
+        "google",
+        "microsoft",
+        "mistralai",
+        "HuggingFaceTB",
+        "catalog",
+        "registry"
+      ]
+    },
+    {
+      "title": "검색 설계 비교",
+      "lead": "“이차방정식 17번”과 “두 수 중 하나가 왜 0이야?”를 같은 검색기로 풀 수 있는지 시험한다. 정답 문단 포함률과 검색 시간을 함께 기록한다.",
+      "cols": [
+        "전략",
+        "장점",
+        "한계와 실험"
+      ],
+      "rows": [
+        [
+          "전체 문맥",
+          "짧은 문제 설명을 그대로 유지",
+          "자료가 길면 응답 예산이 줄어든다"
+        ],
+        [
+          "Core Spotlight",
+          "시스템 색인·검색 활용",
+          "검색 노출 정책과 기기·언어 범위 확인"
+        ],
+        [
+          "SQLite FTS",
+          "번호와 용어 일치에 유리",
+          "수식 기호의 토큰화와 한국어 활용형 점검"
+        ],
+        [
+          "임베딩",
+          "바꿔 말한 질문 회수",
+          "모델 교체 시 색인 재생성. 비슷한 다른 식이 섞일 수 있음"
+        ],
+        [
+          "혼합 검색",
+          "서로 빠뜨린 근거를 보완",
+          "순위 결합과 재정렬 비용 측정"
+        ],
+        [
+          "외부 RAG",
+          "큰 자료의 중앙 관리",
+          "연결·전송 허용 범위·삭제 정책 확인"
+        ]
+      ],
+      "refs": [
+        "corespotlight",
+        "naturallanguage",
+        "fts",
+        "rag"
+      ]
+    },
+    {
+      "title": "Swift 앱의 책임 구분",
+      "lead": "실습 앱은 작은 예제여서 Core와 App을 한 앱 타깃에서 조립하고, 규칙만 Swift 패키지로도 테스트한다. 아래는 규모가 커졌을 때의 분리안이다. 소스 의존성과 실행 순서를 구별한다. 설계 참고는 로버트 C. 마틴 《클린 아키텍처》 22장 219쪽이다.",
+      "cols": [
+        "소유자",
+        "외부에 보이는 값",
+        "연결과 교체 이유"
+      ],
+      "rows": [
+        [
+          "TutorDomain",
+          "식·정오·숙련도",
+          "Policy.correct와 posterior가 SDK 없이 판정"
+        ],
+        [
+          "TutorApplication",
+          "시도 ID, 허용 힌트, 설명 요청",
+          "검산 후 교수 정책을 적용하고 설명 결과를 검사"
+        ],
+        [
+          "Presentation",
+          "화면 상태와 학생 이벤트",
+          "MainActor에서 부분값과 확정값 분리"
+        ],
+        [
+          "AgentRuntime",
+          "실행 상태·기한·승인 요청",
+          "허용된 도구와 남은 예산 관리. Session 내부 호출을 복제하지 않음"
+        ],
+        [
+          "Knowledge · Memory",
+          "근거 ID·쪽·확정된 사실",
+          "교재 색인과 학생 이력을 구분해 수명 관리"
+        ],
+        [
+          "Provider",
+          "세션 또는 설명 계약 구현",
+          "27의 LanguageModel과 Executor로 수용 가능하면 기존 계약 활용"
+        ],
+        [
+          "Composition Root",
+          "실제 객체와 대역",
+          "앱 시작점에서 기기·권한별 구현 선택. 테스트에는 고정 대역 주입"
+        ],
+        [
+          "교체 경계",
+          "예시 계약 explain(problem, evidence) → Hint",
+          "세션 개념을 모르는 도메인이 필요하거나 비언어 규칙까지 대체할 때만 앱 계약 추가"
+        ]
+      ],
+      "refs": [
+        "foundationmodels/languagemodel",
+        "swift"
+      ]
+    },
+    {
+      "title": "학습 일정과 검증 방법",
+      "lead": "1시간 동안 15개 모듈의 첫 문단을 훑고, 6~8시간 동안 P0와 퀴즈를 확인한다. 이후 4~6주에 걸쳐 기본 튜터를 확장한다. 매주 마지막에는 처음 가설, 실제 관찰, 다음에 바꿀 기준을 적는다.",
+      "cols": [
+        "시점",
+        "학습 경로",
+        "남길 결과"
+      ],
+      "rows": [
+        [
+          "0~10분",
+          "M01·02·03",
+          "학생 입력이 기기 밖으로 나가는 조건"
+        ],
+        [
+          "10~25분",
+          "M04~07",
+          "모델과 실행기를 구분한 그림, 메모리 예상치"
+        ],
+        [
+          "25~40분",
+          "M08~10",
+          "출처를 반환하는 도구 호출과 종료 조건"
+        ],
+        [
+          "40~50분",
+          "M11~13",
+          "사진·답안에서 힌트로 이어지는 흐름"
+        ],
+        [
+          "50~60분",
+          "M14·15",
+          "정답률, 조기 노출, 첫 텍스트의 측정 기준"
+        ],
+        [
+          "6~8시간",
+          "P0 중심으로 모듈당 24~32분",
+          "개념별 정의와 반례 한 가지"
+        ],
+        [
+          "1~2주",
+          "V0 → V1 → V2 → V3",
+          "질문, 부분 출력, 검산, 도구 한도"
+        ],
+        [
+          "3~4주",
+          "V5 → V8 → V10 기본 측정",
+          "비행기 모드 교재 검색과 개별 피드백"
+        ],
+        [
+          "5~6주",
+          "V4 또는 V7, V10 재측정",
+          "전송 거절, 인식 오류와 성능 회귀"
+        ],
+        [
+          "확장",
+          "V6 → V9",
+          "변환 오차와 튜닝 전후 문항별 비교"
+        ]
+      ],
+      "refs": [
+        "test",
+        "evaluations"
+      ]
+    }
+  ],
+  "A": [
+    {
+      "title": "생태계 전체",
+      "m": 11,
+      "nodes": [
+        "학생 입력",
+        "앱 정책",
+        "세션과 도구",
+        "모델 실행",
+        "응답 검증"
+      ],
+      "note": "학습 데이터는 검산과 교수 정책에도 쓰인다. 모델 호출 여부와 무관하게 답안 제출을 기록할 수 있다."
+    },
+    {
+      "title": "프레임워크 계층",
+      "m": 2,
+      "nodes": [
+        "SwiftUI",
+        "튜터 유스케이스",
+        "Session",
+        "언어 모델"
+      ],
+      "note": "특정 언어 모델이 Core AI 또는 MLX로 구현될 수 있다. 모든 AFM 호출의 내부 실행기를 단정하지 않는다."
+    },
+    {
+      "title": "Apple Silicon 실행",
+      "m": 4,
+      "nodes": [
+        "입력 버퍼",
+        "실행 계획",
+        "CPU·GPU·ANE",
+        "출력 버퍼"
+      ],
+      "note": "공유 메모리와 실제 연산 장치 선택을 구분한다. 장치별 사용률과 텐서 변환을 함께 확인한다."
+    },
+    {
+      "title": "온디바이스 추론",
+      "m": 4,
+      "nodes": [
+        "토큰화",
+        "Prefill",
+        "KV 갱신",
+        "Decode",
+        "정지 검사"
+      ],
+      "note": "종료 토큰이나 길이 제한까지 KV 갱신과 Decode를 반복한다. 취소 신호도 확인한다."
+    },
+    {
+      "title": "세션의 수명",
+      "m": 2,
+      "nodes": [
+        "모델 확인",
+        "세션 생성",
+        "요청 중",
+        "응답 확정",
+        "재사용·폐기"
+      ],
+      "note": "같은 문제의 후속 질문은 재사용 경로로, 학생 변경은 폐기 경로로 보낸다."
+    },
+    {
+      "title": "Guided Generation",
+      "m": 12,
+      "nodes": [
+        "Swift 타입",
+        "생성 제약",
+        "부분값",
+        "완성값",
+        "의미 검증"
+      ],
+      "note": "완성된 카드의 답안 인덱스나 정답 노출 여부는 앱이 확인한다."
+    },
+    {
+      "title": "도구 호출 순서",
+      "m": 2,
+      "nodes": [
+        "모델 요청",
+        "도구 선택",
+        "인자 검사",
+        "실행",
+        "결과 전달"
+      ],
+      "note": "결과는 세션을 거쳐 모델로 돌아간다. 후속 요청이면 도구 선택부터 다시 진행한다."
+    },
+    {
+      "title": "Agent Loop 상태",
+      "m": 9,
+      "nodes": [
+        "대기",
+        "판단",
+        "승인·예산",
+        "실행",
+        "재판단"
+      ],
+      "note": "재판단에서 추가 호출이면 승인·예산으로 복귀한다. 최종 출력, 한도, 오류, 거절, 취소는 각각 종료 사유다."
+    },
+    {
+      "title": "Dynamic Profiles",
+      "m": 9,
+      "nodes": [
+        "단계 결정",
+        "프로필 선택",
+        "지시·도구 적용",
+        "단계 갱신"
+      ],
+      "note": "설명에서 검토로 옮겨도 원격 전송 동의는 앱이 다시 검사한다. 독립 검토라면 세션도 분리한다."
+    },
+    {
+      "title": "PCC 요청과 검증",
+      "m": 3,
+      "nodes": [
+        "전송 허용",
+        "자격·한도",
+        "노드 증명",
+        "암호화 요청",
+        "결과"
+      ],
+      "note": "보안 절차를 개념적으로 묶은 그림이다. 애플리케이션이 직접 노드를 선택하는 API로 읽지 않는다."
+    },
+    {
+      "title": "하이브리드 라우팅",
+      "m": 3,
+      "nodes": [
+        "필요 능력",
+        "민감도",
+        "사용 가능 경로",
+        "실행",
+        "품질 확인"
+      ],
+      "note": "오프라인 또는 동의 거절이면 원격 후보를 없앤다. 대안이 없으면 학습자에게 지원 범위를 안내한다."
+    },
+    {
+      "title": "Core AI 변환",
+      "m": 5,
+      "nodes": [
+        "PyTorch",
+        "그래프 내보내기",
+        ".aimodel",
+        "수치 대조",
+        "특수화"
+      ],
+      "note": "전처리도 고정한다. 같은 입력에서 원본과 비교한 뒤 압축을 적용하면 오차 원인을 나눌 수 있다."
+    },
+    {
+      "title": "Core ML 배포",
+      "m": 6,
+      "nodes": [
+        "학습·변환",
+        "모델 패키지",
+        "컴파일",
+        "MLModel",
+        "예측"
+      ],
+      "note": "입력 열 이름과 자료형, 범주 인코딩을 실제 앱 입력과 대조한다."
+    },
+    {
+      "title": "MLX 튜닝",
+      "m": 7,
+      "nodes": [
+        "기반 판본",
+        "LoRA",
+        "보류 평가",
+        "양자화",
+        "Swift 검증"
+      ],
+      "note": "토크나이저와 채팅 템플릿을 묶어 전달한다. 압축 뒤에도 같은 문항으로 회귀를 확인한다."
+    },
+    {
+      "title": "기기 내 RAG",
+      "m": 8,
+      "nodes": [
+        "페이지 분할",
+        "색인",
+        "검색 순위 결합",
+        "근거 전달",
+        "인용 검사"
+      ],
+      "note": "검색이 비면 근거 없음으로 종료한다. 인용 쪽이 후보에 포함되어도 실제로 주장을 뒷받침하는지 확인한다."
+    },
+    {
+      "title": "멀티모달 입력",
+      "m": 11,
+      "nodes": [
+        "사진·필기",
+        "문자와 위치",
+        "수식 구조",
+        "학생 확인"
+      ],
+      "note": "분수와 지수는 2차원 관계를 보존한다. 수정한 식을 원본 후보보다 우선한다."
+    },
+    {
+      "title": "음성 대화",
+      "m": 11,
+      "nodes": [
+        "오디오 버퍼",
+        "부분 전사",
+        "확정 질문",
+        "설명 생성",
+        "합성 발화"
+      ],
+      "note": "학생이 발화를 시작하면 합성 재생을 중단하고 새 질문의 ID로 바꾼다."
+    },
+    {
+      "title": "학습 상태 갱신",
+      "m": 13,
+      "nodes": [
+        "시도 ID",
+        "중복 확인",
+        "검산",
+        "숙련도",
+        "다음 힌트"
+      ],
+      "note": "같은 ID라면 저장한 결과를 반환한다. 정오답과 상태 갱신을 함께 저장한다."
+    },
+    {
+      "title": "생성 UI",
+      "m": 12,
+      "nodes": [
+        "스키마",
+        "부분 상태",
+        "값 검증",
+        "카드 선택",
+        "이벤트"
+      ],
+      "note": "미지원 버전은 텍스트로 축소한다. 사용자가 누른 이벤트만 영상 재생기로 전달한다."
+    },
+    {
+      "title": "Swift 격리",
+      "m": 9,
+      "nodes": [
+        "MainActor",
+        "요청 ID",
+        "예산 actor",
+        "도구 결과",
+        "MainActor"
+      ],
+      "note": "비동기 대기 뒤 현재 요청 ID를 다시 확인한다. 취소한 이전 턴의 결과는 그리지 않는다."
+    },
+    {
+      "title": "모듈 의존성",
+      "m": 9,
+      "nodes": [
+        "Presentation",
+        "Application",
+        "Domain"
+      ],
+      "note": "소스 의존성 예시다. 외부 실행 구현도 앱 계약 쪽을 참조하고 시작점에서 조립한다. 런타임 호출은 반대로 흐를 수 있다."
+    },
+    {
+      "title": "평가와 프로파일링",
+      "m": 14,
+      "nodes": [
+        "고정 문항",
+        "모델별 실행",
+        "정오·호출 채점",
+        "시간·메모리",
+        "회귀 검토"
+      ],
+      "note": "지원하지 않는 과제를 제외한 비율을 별도로 보고한다. 단일 평균이 개인정보나 정답 노출 실패를 덮지 않게 한다."
+    }
+  ],
+  "J": [
+    {
+      "t": "Foundation Models를 사용할 수 없다",
+      "c": "설정과 다운로드 상태가 다르다",
+      "s": "기기 지원 → 기본 모델 availability → 한국어 지원 순으로 검사한다. 다운로드 도중에는 V5 검색으로 계속한다.",
+      "m": [
+        1,
+        2
+      ],
+      "p": 0
+    },
+    {
+      "t": "어려운 수학 문제를 틀린다",
+      "c": "인식 오류 또는 추론 실패",
+      "s": "확정한 식을 대입 검산한다. 식이 맞으면 짧은 하위 문제로 나눠 재평가한다. 동의와 자격이 있을 때만 PCC와 비교한다.",
+      "m": [
+        13,
+        3,
+        14
+      ],
+      "p": 4
+    },
+    {
+      "t": "대화가 길어지면 실패한다",
+      "c": "문맥 한도 또는 KV 메모리 압박",
+      "s": "짧은 새 세션, 긴 이력, 긴 단일 입력을 나눠 재현한다. 한도 오류면 식·근거 ID·마지막 질문만 남긴다. 프로세스 종료면 피크 메모리를 본다.",
+      "m": [
+        2,
+        4,
+        15
+      ],
+      "p": 1
+    },
+    {
+      "t": "모델이 엉뚱한 함수를 호출한다",
+      "c": "도구 설명과 인자 경계 중복",
+      "s": "Transcript의 실제 호출을 확인한다. 도구 하나씩 제거하고 사용 조건과 금지 예를 보강한다. 인자를 결정적으로 검사한다.",
+      "m": [
+        9,
+        2,
+        14
+      ],
+      "p": 3
+    },
+    {
+      "t": "퀴즈 데이터 생성에 실패한다",
+      "c": "구조 제약 충돌 또는 부분 결과 사용",
+      "s": "필수 필드를 한 개로 줄인다. 생성 오류와 선택지 중복을 분리하고 필드를 하나씩 다시 추가한다.",
+      "m": [
+        12,
+        2
+      ],
+      "p": 2
+    },
+    {
+      "t": "모델 실행 중 앱이 종료된다",
+      "c": "동시 상주 또는 메모리 부족",
+      "s": "종료 진단과 Allocations를 비교한다. 한 모델만 남겨 재현한 뒤 입력 길이와 정밀도를 차례로 줄인다.",
+      "m": [
+        4,
+        15
+      ],
+      "p": 6
+    },
+    {
+      "t": "모델 로딩이 오래 걸린다",
+      "c": "최초 특수화와 반복 로딩 혼동",
+      "s": "같은 자산과 입력으로 콜드·웜 시간을 나눈다. 캐시 키, 파일 교체와 사전 컴파일 가능 여부를 확인한다.",
+      "m": [
+        5,
+        15
+      ],
+      "p": 6
+    },
+    {
+      "t": "배터리 소모와 발열이 크다",
+      "c": "불필요한 연속 추론",
+      "s": "화면 밝기와 입력을 고정하고 출력을 절반으로 제한한다. 취소 후에도 작업이 남는지 프로파일한다.",
+      "m": [
+        15,
+        4
+      ],
+      "p": 10
+    },
+    {
+      "t": "PCC에 연결되지 않는다",
+      "c": "권한·쿼터·연결 문제",
+      "s": "프로비저닝과 빌드 조건, 인증 준비, quotaUsage를 확인한다. 한도 초과 시 로컬에서 가능한 과제를 다시 고른다.",
+      "m": [
+        3,
+        1
+      ],
+      "p": 4
+    },
+    {
+      "t": "교재 검색이 부정확하다",
+      "c": "분할 경계 또는 검색 표현 불일치",
+      "s": "정답 구간이 색인에 있는지 먼저 본다. 단어와 의미 검색의 상위 후보를 각각 기록하고 순위 결합 전후를 비교한다.",
+      "m": [
+        8,
+        14
+      ],
+      "p": 5
+    },
+    {
+      "t": "손글씨 수식을 잘못 인식한다",
+      "c": "2차원 관계 소실",
+      "s": "원본과 문자 상자를 겹쳐 보고 지수·분수 오류만 별도 집계한다. 풀이 전 식을 확인받는다.",
+      "m": [
+        11,
+        12
+      ],
+      "p": 7
+    },
+    {
+      "t": "Swift Concurrency 오류가 발생한다",
+      "c": "세션을 여러 작업이 공유",
+      "s": "동시 전송을 차단한다. actor의 await 전후에 실행 ID를 대조하고 UI 반영은 MainActor로 한정한다.",
+      "m": [
+        9,
+        12
+      ],
+      "p": 3
+    },
+    {
+      "t": "백그라운드에서 Agent가 중단된다",
+      "c": "프로세스 실행 시간 제한",
+      "s": "상태 전환 전 마지막 확정 단계와 시도 ID를 저장한다. 복귀 시 이미 수행된 효과를 확인한 뒤 재개한다.",
+      "m": [
+        9,
+        15
+      ],
+      "p": 3
+    },
+    {
+      "t": "OS 업데이트 후 응답 품질이 바뀌었다",
+      "c": "모델 변형 또는 지시 변화",
+      "s": "앱과 검색 결과를 고정하고 모델 버전·문맥 크기를 비교한다. 동일 문항의 회귀 ID를 추적한다.",
+      "m": [
+        14,
+        1,
+        15
+      ],
+      "p": 9
+    },
+    {
+      "t": "첫 글자가 반복되거나 답변이 두 번 표시된다",
+      "c": "누적 스냅샷 연결 또는 이중 구독",
+      "s": "이벤트마다 요청 ID와 글자 수만 기록한다. 같은 ID의 스냅샷은 교체하고 오래된 요청은 무시한다.",
+      "m": [
+        2,
+        12
+      ],
+      "p": 1
+    }
+  ]
+}

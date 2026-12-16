@@ -1,0 +1,107 @@
+"""JunyoungJung · 2026-12-16 · Atlas CLI와 미리보기가 공유하는 교재 생성기."""
+from base64 import b64encode
+import json
+import re
+from pathlib import Path
+
+from atlas import assemble_site
+from markdown_it import MarkdownIt
+
+from .practice_excerpts import practice_excerpts
+
+
+def read(path):
+    return re.sub(r"^<!--.*?-->\s*", "", path.read_text(encoding="utf-8")).strip()
+
+
+def manuscript(root):
+    content = root / "content"
+    data = {}
+    for source in ("textbook/index", "textbook/glossary", "exercises/questions",
+                   "workshops/projects", "scenarios/search", "references/resources",
+                   "foundations/topics"):
+        values = json.loads(read(content / f"{source}.json"))
+        data.update({k: v for k, v in values.items() if k not in ("author", "date")})
+
+    def figure(key):
+        return read(content / f"figures/{key}.svg")
+
+    data["knowledge"] = [figure("map"), figure("compact")]
+    data["loopSVG"] = figure("loop")
+    chapters = data["chapters"]
+    ids = {c["id"] for c in chapters}
+    if len(ids) != len(chapters) or ids != set(range(1, len(data["M"]) + 1)):
+        raise ValueError("목차의 모듈 ID가 중복되거나 누락되었습니다.")
+    for i, module in enumerate(data["M"], 1):
+        if module["id"] != i or not set(module["related"]) <= ids:
+            raise ValueError(f"M{i} 개념 연결 확인")
+        module["graphic"] = figure(f"m{i}")
+    projects = practice_excerpts(root, data["P"])
+    expected = list(range(len(projects)))
+    if [v["id"] for v in projects] != expected or sorted(
+        v for c in chapters for v in c["projects"]
+    ) != expected:
+        raise ValueError("실습 번호와 장 연결 확인")
+    for key in ("prompts", "criteria", "lessons", "termIDs", "outcomes", "explanations", "incidentIDs"):
+        if len(data[key]) != len(chapters):
+            raise ValueError(f"{key} 장별 항목 수 확인")
+    if len(data["J"]) != len(data["tests"]):
+        raise ValueError("문제 해결 항목과 진단 질문 수 확인")
+
+    # 저장소에서 검토한 원고에만 표, SVG, 실습용 HTML을 허용한다.
+    md = MarkdownIt("commonmark", {"html": True}).enable("table")
+    seen = set()
+    for item in data["sections"]:
+        key = item["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", key) or key in seen or item["module"] not in ids | {0}:
+            raise ValueError(f"절 ID 또는 소속 장 확인 · {key}")
+        seen.add(key)
+        source = read(content / f"textbook/{key}.md")
+        if not source or not item["title"].strip():
+            raise ValueError(f"빈 절 · {key}")
+        for name in ("Run.swift", "HintScore.mlmodel"):
+            slot = "{{download:" + name + "}}"
+            if slot in source:
+                encoded = b64encode((root / "Example" / name).read_bytes()).decode()
+                source = source.replace(slot, "data:application/octet-stream;base64," + encoded)
+        for token in re.findall(r"{{(.*?)}}", source):
+            if token not in {"figure", "lab:lab", "lab:route", "lab:loop", *(f"swift:{i}" for i in expected)}:
+                raise ValueError(f"{key} · 지원하지 않는 블록 {token}")
+        # 기존 코드 블록 안의 빈 줄은 Markdown 문단으로 나누지 않는다.
+        blocks = re.split(r"(<div class=\"source\">.*?</pre></div>)", source, flags=re.S)
+        item["body"] = "".join(b if n % 2 else md.render(b) for n, b in enumerate(blocks))
+    if seen != {p.stem for p in (content / "textbook").glob("*.md")}:
+        raise ValueError("목차와 절 원고 목록이 다릅니다.")
+    groups = [s["module"] for s in data["sections"]]
+    sequence = [mid for i, mid in enumerate(groups) if not i or mid != groups[i - 1]]
+    if sequence != [0, *(c["id"] for c in chapters)] or groups.count(0) != 3:
+        raise ValueError("도입과 장 순서 확인")
+    for c in chapters:
+        mid = c["id"]
+        required = {f"m{mid}-s6", f"m{mid}-review"}
+        if not required <= seen or not 1 <= c["part"] <= len(data["parts"]):
+            raise ValueError(f"M{mid} · 본문 실습과 마무리 절, 소속 부 확인")
+    for group, title, description, links, example, code in data["topics"]:
+        if not all((group, title, description, links, example, code)) or not set(links) <= ids:
+            raise ValueError(f"기초 지식 연결 확인 · {title}")
+    if ids != {mid for t in data["topics"] for mid in t[3]}:
+        raise ValueError("기초 지식이 없는 장을 확인하세요.")
+    return data
+
+
+def build_site(root: Path) -> dict[str, bytes]:
+    web = root / "web"
+    try:
+        data = manuscript(root)
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError(f"교재 원고 구조 확인 · {error}") from error
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    files = {
+        "book-data.js": f"export const data = {payload}\n",
+        "navigation.js": read(web / "navigation.js"),
+        "learning.css": read(web / "learning.css"),
+        "app.js": "\n".join(read(web / name) for name in
+                            ("app.js", "experiments.js", "book.js", "study.js", "workspace.js", "reader.js")),
+    }
+    files["dialogs.js"] = "export const dialogs = " + json.dumps(read(web / "dialogs.html"), ensure_ascii=False) + "\n"
+    return assemble_site(title="Apple Native AI", head=read(web / "head.html"), files=files)
