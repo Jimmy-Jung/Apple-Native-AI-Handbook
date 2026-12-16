@@ -2,7 +2,7 @@
 
 JunyoungJung · 2026-12-16
 
-## 교재와 실습
+## 정식판 1.1.0
 
 **[교재 열기](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html)** · [배포 ZIP](Distribution/Apple-Native-AI-Atlas.zip) · [인쇄용 PDF](Distribution/Apple-Native-AI-Atlas/Handbook.pdf) · [편집용 Markdown](Distribution/Apple-Native-AI-Atlas/Handbook.md)
 

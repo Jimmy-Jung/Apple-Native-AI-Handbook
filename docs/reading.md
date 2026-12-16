@@ -1,4 +1,4 @@
-# Apple Native AI Engineering Handbook · 읽기 안내
+# Apple Native AI Engineering Handbook · 정식판 1.1.0
 
 JunyoungJung · 2026-12-16
 
