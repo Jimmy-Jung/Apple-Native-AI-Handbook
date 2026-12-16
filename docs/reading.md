@@ -9,7 +9,7 @@ JunyoungJung · 2026-12-16
 - 상단의 북마크로 다시 볼 절을 저장하세요. 학습 도구에서 실험, 기초 지식, 관련 개념과 메모를 열 수 있습니다.
 - [근거 찾기](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#evidence)에서 예제 교재를 검색하고 인용할 문장을 확인해 보세요.
 - [입문 수업](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#learn)에서 풀이 검산, 검색, 도구 호출과 회귀 비교를 차례로 체험해 보세요.
-- [Playground](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#playground)에서는 합성 데이터로 규칙을 실행합니다. 입력값과 최근 실행 요약은 페이지를 새로고침하면 사라집니다. 실제 Swift 앱은 [TutorLab 실행 안내](../TutorLab/README.md)를 따릅니다.
+- [Playground](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#playground)에서는 합성 데이터로 규칙을 실행합니다. 입력값과 최근 실행 요약은 페이지를 새로고침하면 사라집니다. 실제 Swift 앱은 [TutorLab 실행 안내](../practice/TutorLab/README.md)를 따릅니다.
 - [나의 학습](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#notes)에서 메모와 진도를 JSON으로 내보내고 이전 판의 기록도 가져올 수 있습니다. 파일 위치, 브라우저, 서버 주소가 달라지면 기록이 자동으로 이어지지 않을 수 있습니다.
 - [인쇄판](../Distribution/Apple-Native-AI-Atlas/Handbook.pdf)과 [편집판](../Distribution/Apple-Native-AI-Atlas/Handbook.md)은 같은 111절 원고를 사용합니다. Markdown을 옮길 때는 figures 폴더도 함께 옮기세요. 동적 실험, 사전, 학습 기록은 웹 교재에서 이용합니다.
 

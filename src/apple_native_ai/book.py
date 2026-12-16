@@ -50,19 +50,28 @@ def manuscript(root):
 
     # 저장소에서 검토한 원고에만 표, SVG, 실습용 HTML을 허용한다.
     md = MarkdownIt("commonmark", {"html": True}).enable("table")
+    # 폴더는 독자가 보는 장 순서, 파일명은 저장 기록과 링크에서 쓰는 절 ID다.
+    textbook = content / "textbook"
+    folders = {c["id"]: f"chapter-{n:02d}" for n, c in enumerate(chapters, 1)}
+    folders[0] = "00-intro"
+    remaining = set(textbook.rglob("*.md"))
     seen = set()
     for item in data["sections"]:
         key = item["id"]
         if not re.fullmatch(r"[a-z0-9-]+", key) or key in seen or item["module"] not in ids | {0}:
             raise ValueError(f"절 ID 또는 소속 장 확인 · {key}")
         seen.add(key)
-        source = read(content / f"textbook/{key}.md")
+        path = textbook / folders[item["module"]] / f"{key}.md"
+        if path not in remaining:
+            raise ValueError(f"목차에 있는 원고가 없습니다 · {path.relative_to(content)}")
+        remaining.remove(path)
+        source = read(path)
         if not source or not item["title"].strip():
             raise ValueError(f"빈 절 · {key}")
         for name in ("Run.swift", "HintScore.mlmodel"):
             slot = "{{download:" + name + "}}"
             if slot in source:
-                encoded = b64encode((root / "Example" / name).read_bytes()).decode()
+                encoded = b64encode((root / "practice" / "Example" / name).read_bytes()).decode()
                 source = source.replace(slot, "data:application/octet-stream;base64," + encoded)
         for token in re.findall(r"{{(.*?)}}", source):
             if token not in {"figure", "lab:lab", "lab:route", "lab:loop", *(f"swift:{i}" for i in expected)}:
@@ -70,8 +79,9 @@ def manuscript(root):
         # 기존 코드 블록 안의 빈 줄은 Markdown 문단으로 나누지 않는다.
         blocks = re.split(r"(<div class=\"source\">.*?</pre></div>)", source, flags=re.S)
         item["body"] = "".join(b if n % 2 else md.render(b) for n, b in enumerate(blocks))
-    if seen != {p.stem for p in (content / "textbook").glob("*.md")}:
-        raise ValueError("목차와 절 원고 목록이 다릅니다.")
+    if remaining:
+        extra = ", ".join(str(p.relative_to(content)) for p in sorted(remaining))
+        raise ValueError(f"목차에 없는 원고입니다 · {extra}")
     groups = [s["module"] for s in data["sections"]]
     sequence = [mid for i, mid in enumerate(groups) if not i or mid != groups[i - 1]]
     if sequence != [0, *(c["id"] for c in chapters)] or groups.count(0) != 3:
@@ -90,7 +100,7 @@ def manuscript(root):
 
 
 def build_site(root: Path) -> dict[str, bytes]:
-    web = root / "web"
+    web = root / "src" / "web"
     try:
         data = manuscript(root)
     except (KeyError, IndexError, TypeError) as error:

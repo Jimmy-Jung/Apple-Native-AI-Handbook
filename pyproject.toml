@@ -17,11 +17,11 @@ dependencies = [
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["apple_native_ai"]
+packages = ["src/apple_native_ai"]
 
 [project.entry-points."atlas.publishers"]
 apple-native-ai = "apple_native_ai.book:build_site"
 
 [tool.atlas]
 publisher = "apple-native-ai"
-sources = ["web", "apple_native_ai", "TutorLab", "Example", "Distribution"]
+sources = ["src", "practice", "Distribution"]

@@ -8,7 +8,7 @@ JunyoungJung · 2026-12-14
 
 1. 압축을 풀고 `TutorLab.xcodeproj`를 Xcode 27.2에서 연다. 프로젝트는 이미 생성되어 있다. `project.yml`은 재생성이 필요한 경우에만 쓴다.
 2. Mac에서는 `TutorLab_macOS`와 My Mac을 선택한다. iPhone과 iPad에서는 `TutorLab_iOS`를 선택하고 본인 팀과 고유한 번들 ID를 지정한다. 배포 대상은 두 플랫폼 모두 27.0 이상이다.
-3. 실행 후 단계 선택에서 V0으로 모델 상태를 확인한다. 기기 모델이 준비되지 않았다면 V5, V8, V9부터 시작한다. [단계별 설명](../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#swift)의 번호와 화면 번호가 대응한다.
+3. 실행 후 단계 선택에서 V0으로 모델 상태를 확인한다. 기기 모델이 준비되지 않았다면 V5, V8, V9부터 시작한다. [단계별 설명](../../Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#swift)의 번호와 화면 번호가 대응한다.
 
 ## 실습 범위
 

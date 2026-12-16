@@ -3,13 +3,15 @@ from argparse import ArgumentParser
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
-ROOT = Path(__file__).resolve().parent
+from . import PROJECT_ROOT
+
+PRACTICE = PROJECT_ROOT / "practice"
 NAME = "Apple-Native-AI-Atlas"
 
 
 def package(edition):
     output = edition / f"{NAME}.zip"
-    if edition.is_relative_to(ROOT):
+    if edition.is_relative_to(PROJECT_ROOT):
         raise ValueError("빌드 출력 폴더를 프로젝트 밖으로 지정하세요.")
     if output.is_symlink():
         raise ValueError("ZIP의 실제 저장 경로를 확인하세요.")
@@ -21,20 +23,21 @@ def package(edition):
             add(edition / name, name)
         for i in range(1, 16):
             add(edition / f"figures/m{i}.svg", f"figures/m{i}.svg")
-        for name in ("Start.command", "Example/Run.swift", "Example/HintScore.mlmodel",
+        add(PROJECT_ROOT / "Start.command", "Start.command")
+        for name in ("Example/Run.swift", "Example/HintScore.mlmodel",
                      "TutorLab/App/TutorLab.swift", "TutorLab/Core/Rules.swift", "TutorLab/Package.swift",
                      "TutorLab/Tests/RulesTests.swift", "TutorLab/project.yml",
                      "TutorLab/TutorLab.xcodeproj/project.pbxproj",
                      "TutorLab/TutorLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
                      "TutorLab/TutorLab.xcodeproj/xcshareddata/xcschemes/TutorLab_iOS.xcscheme"):
-            add(ROOT / name, name)
+            add(PRACTICE / name, name)
         # 저장소와 ZIP에서 같은 안내문을 쓰되 교재와 실습의 상대 경로를 맞춘다.
-        prefix = f"../Distribution/{NAME}/"
-        guide = (ROOT / "TutorLab/README.md").read_text().replace(prefix, "../")
+        prefix = f"Distribution/{NAME}/"
+        guide = (PRACTICE / "TutorLab/README.md").read_text().replace("../../" + prefix, "../")
         archive.writestr(f"{NAME}/TutorLab/README.md", guide)
-        reader = (ROOT / "docs/reading.md").read_text().replace(prefix, "")
+        reader = (PROJECT_ROOT / "docs/reading.md").read_text().replace("../" + prefix, "")
         reader = reader.replace("](../Start.command)", "](Start.command)")
-        reader = reader.replace("](../TutorLab/README.md)", "](TutorLab/README.md)")
+        reader = reader.replace("](../practice/TutorLab/README.md)", "](TutorLab/README.md)")
         archive.writestr(f"{NAME}/README.md", reader)
     return output
 

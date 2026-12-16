@@ -14,8 +14,15 @@ Mac에서는 [Start.command](Start.command)를 열면 로컬 교재가 실행됩
 | --- | --- |
 | 전체 이해 | [지식맵](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#map)에서 모델이 도구 실행을 요청하고 결과를 다시 받는 과정을 확인합니다. |
 | 체계적 학습 | [교재 읽기](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#intro)에서 5부 15장 111절을 이어 읽습니다. 상단의 학습 도구에서 기초 지식과 관련 개념, 실험, 메모를 엽니다. |
-| 실전 구현 | [8장 RAG](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#m8)에서 [V5 검색](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#try-v5)을 실행하고 [검색 순위 결합](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#ranking)과 비교합니다. 실제 코드는 [TutorLab](TutorLab/README.md)에서 실행합니다. |
+| 실전 구현 | [8장 RAG](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#m8)에서 [V5 검색](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#try-v5)을 실행하고 [검색 순위 결합](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#ranking)과 비교합니다. 실제 코드는 [TutorLab](practice/TutorLab/README.md)에서 실행합니다. |
 
-## 교재 제작
+## 저장소 구성
 
-[원고](content/textbook/index.json)와 [실습 코드](TutorLab/)를 Atlas로 묶어 웹 교재, PDF, Markdown을 만듭니다. [빌드와 배포 안내](docs/atlas.md)에서 원고 수정, 로컬 미리보기와 검증 방법을 확인하세요.
+| 위치 | 용도 |
+| --- | --- |
+| [content](content/) | [목차](content/textbook/index.json), 장별 원고, 그림, 연습 문제와 참고 자료 |
+| [practice](practice/) | [TutorLab 실습 앱](practice/TutorLab/README.md)과 [4장 예제](practice/Example/) |
+| [src](src/) | [웹 화면과 모의 실험](src/web/), [Atlas 출판 모듈과 배포 도구](src/apple_native_ai/) |
+| [tests](tests/) | 원고와 실습 검사, [브라우저 테스트](tests/browser/) |
+| [docs](docs/) | [읽기 안내](docs/reading.md)와 [빌드·배포 방법](docs/atlas.md) |
+| [Distribution](Distribution/) | 독자가 바로 여는 정식판과 실습 자료가 포함된 ZIP |

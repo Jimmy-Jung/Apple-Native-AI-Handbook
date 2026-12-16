@@ -8,7 +8,9 @@ import re
 import subprocess
 
 from atlas.cli import main as atlas_main
-from apple_native_ai.book import manuscript
+
+from . import PROJECT_ROOT
+from .book import manuscript
 
 
 def offline(site, output):
@@ -87,7 +89,7 @@ def reader_edition(root, output):
             edition.append(f'<p><b>적용 문제</b>　{escape(data["prompts"][mid-1])}</p>'
                            f'<p><b>해설</b>　{escape(data["explanations"][mid-1])}</p></div>')
     text = "\n".join(edition)
-    css = (root / "web/print.css").read_text()
+    css = (root / "src/web/print.css").read_text()
     (output / "print.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8">'
         '<link rel="icon" href="data:,"><title>Apple Native AI Engineering Handbook</title><meta name="author" content="JunyoungJung">'
         f'<style>{css}</style><body>{text}</body></html>')
@@ -104,7 +106,7 @@ def main():
     parser.add_argument("--offline", action="store_true", help="esbuild로 단일 HTML도 생성")
     parser.add_argument("--print-edition", action="store_true", help="Pandoc으로 인쇄·편집판도 생성")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
+    root = PROJECT_ROOT
     output = args.output.absolute()
     if root.is_relative_to(output.resolve()) or output.resolve().is_relative_to(root):
         parser.error("프로젝트 외부에 별도 출력 폴더를 지정하세요.")

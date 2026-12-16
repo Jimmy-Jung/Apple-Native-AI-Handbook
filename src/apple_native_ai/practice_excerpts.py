@@ -4,7 +4,7 @@ from textwrap import dedent
 
 
 def practice_excerpts(root, projects):
-    directory = (root / "TutorLab").resolve()
+    directory = (root / "practice" / "TutorLab").resolve()
     for project in projects:
         path = (directory / project["file"]).resolve()
         if path.suffix != ".swift" or not path.is_relative_to(directory):
