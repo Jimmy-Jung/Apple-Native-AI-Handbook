@@ -9,7 +9,7 @@ version = "1.0.0"
 authors = [{name = "JunyoungJung"}]
 requires-python = ">=3.11"
 dependencies = [
-  "atlas-book-engine @ git+https://github.com/Jimmy-Jung/Atlas.git@e4a909cb9ca98fd9f8b62327b4262f258108fd5b",
+  "atlas-book-engine @ git+https://github.com/Jimmy-Jung/Atlas.git@v0.3.0",
   "markdown-it-py>=4,<5",
 ]
 

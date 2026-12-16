@@ -4,7 +4,9 @@ JunyoungJung · 2026-12-16
 
 ## 교재를 수정할 때
 
-[출판 모듈](../src/apple_native_ai/book.py)이 원고와 TutorLab 실습 코드를 조합하고 Atlas의 `assemble_site`를 호출합니다. [pyproject.toml](../pyproject.toml)과 [uv.lock](../uv.lock)은 Atlas 0.2.0의 커밋 `e4a909c`를 사용합니다. 새 원고에 쓰는 `atlas.yaml`이 루트에 있으면 Atlas가 기본 리더를 선택하므로 이 프로젝트는 `atlas.publishers` 등록을 사용합니다.
+[출판 모듈](../src/apple_native_ai/book.py)이 원고와 TutorLab 실습 코드를 조합하고 Atlas의 `assemble_site`를 호출합니다. [pyproject.toml](../pyproject.toml)은 [Atlas v0.3.0](https://github.com/Jimmy-Jung/Atlas/tree/v0.3.0)을 지정하고 [uv.lock](../uv.lock)은 해당 커밋 `1f3d404`를 고정합니다.
+
+이 교재는 `atlas.publishers`로 전용 리더를 등록합니다. 루트에 `atlas.yaml`을 추가하면 Atlas가 기본 리더를 선택합니다. 따라서 TutorLab 발췌에는 기존 `{{swift:번호}}` 표기와 SHA-256 검사를 유지합니다.
 
 | 변경 대상 | 원본과 규칙 |
 | --- | --- |
