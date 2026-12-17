@@ -42,6 +42,9 @@ function createLeaf(p) {
   const holder = document.createElement('template')
   holder.innerHTML = lesson(p)
   const leaf = holder.content.firstElementChild
+  for (const pre of leaf.querySelectorAll('pre[data-language="swift"]')) {
+    pre.innerHTML = swiftCode(pre.textContent)
+  }
   if (p.c) explainTerms(p.c, [leaf.querySelector('.lessonText')])
   if (p === pages.at(-1)) leaf.insertAdjacentHTML('beforeend', '<footer id="end">' + finish() + '</footer>')
   for (const element of leaf.querySelectorAll('[data-live]')) updateExperiment(element)

@@ -80,7 +80,12 @@ async (page) => {
       await el('.basics-list a').first().click()
       check(await el('.book-basics h1').isVisible(), '기초 지식')
       const lesson = el('.book-basics .foundation-lesson')
-      check(await lesson.locator('.handbook-code pre').isVisible(), '기초 지식 Swift 예제')
+      const swift = lesson.locator('.handbook-code pre code.language-swift')
+      check(await swift.isVisible(), '기초 지식 Swift 예제')
+      check(await swift.evaluate(code => {
+        const keyword = code.querySelector('.hljs-keyword')
+        return keyword && getComputedStyle(keyword).color !== getComputedStyle(code).color
+      }), '기초 지식 팝업의 Swift 구문 강조')
       const answer = lesson.locator('details p').first()
       check(!(await answer.isVisible()), '풀이 전 해설 접기')
       await lesson.locator('summary').click()

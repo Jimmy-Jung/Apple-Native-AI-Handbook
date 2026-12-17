@@ -130,6 +130,7 @@ def build_site(root: Path) -> dict[str, bytes]:
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     files = {
         "book-data.js": f"export const data = {payload}\n",
+        "highlight-swift.min.js": read(root / "vendor/highlight-swift.min.js"),
         "navigation.js": read(web / "navigation.js"),
         "learning.css": read(web / "learning.css"),
         "app.js": "\n".join(read(web / name) for name in

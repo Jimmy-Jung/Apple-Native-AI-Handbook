@@ -47,15 +47,6 @@
     padding: 1px 4px;
     border-radius: 4px;
   }
-  .kw {
-    color: #b8b0ff;
-  }
-  .str {
-    color: #ade6bd;
-  }
-  .cm {
-    color: #a4b8c8;
-  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -1139,6 +1130,27 @@ body:not(.book-mode) #main {
   tab-size: 4;
   font-size: max(13px, 0.82em);
   line-height: 1.75;
+}
+.handbook-code pre code.language-swift {
+  --keyword: #e0afff;
+  --string: #91e6be;
+  --name: #8fcaff;
+  --number: #ffbd86;
+  --comment: #acbfd4;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+.handbook-code pre .hljs-subst {
+  color: #f1f6ff;
+}
+.handbook-code pre .hljs-operator {
+  color: #c6d8f3;
+}
+.handbook-code pre .hljs-type,
+.handbook-code pre .hljs-title.class_ {
+  color: #73dfde;
 }
 .model-diagram {
   container-type: inline-size;

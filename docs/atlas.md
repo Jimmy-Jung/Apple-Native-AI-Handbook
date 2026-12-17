@@ -8,6 +8,8 @@ JunyoungJung · 2026-12-16
 
 이 교재는 `atlas.publishers`로 전용 리더를 등록합니다. 루트에 `atlas.yaml`을 추가하면 Atlas가 기본 리더를 선택합니다. 따라서 TutorLab 발췌에는 기존 `{{swift:번호}}` 표기와 SHA-256 검사를 유지합니다.
 
+Swift 구문 강조에는 Atlas가 제공하는 Highlight.js 코어와 [Swift 문법](../vendor/highlight-swift.min.js)을 사용합니다. 문법 파일은 `@highlightjs/cdn-assets@11.11.1`의 `es/languages/swift.min.js`입니다. 코어를 업데이트할 때는 문법 버전도 맞춥니다. 본문에 직접 작성하는 Swift 예제에는 `<pre data-language="swift">`를 쓰고, 실행 결과에는 `<pre>`만 씁니다. 코드 안의 `<`, `>`, `&`는 HTML 엔티티로 표기합니다.
+
 | 변경 대상 | 원본과 규칙 |
 | --- | --- |
 | 부·장·절 | [목차](../content/textbook/index.json)의 순서가 표시 번호를 결정합니다. 기존 모듈 번호와 절 ID는 주소와 학습 기록에 쓰입니다. |

@@ -25,6 +25,22 @@ async (page) => {
           for (const pre of root.querySelectorAll('pre')) {
             const box = pre.closest('.handbook-code')
             const button = box?.querySelector('button')
+            const swift = pre.querySelector('code.language-swift')
+            const output = box?.querySelector('div > span')?.textContent === 'Mac에서 확인한 출력'
+            if (output ? pre.querySelector('span') : !swift?.querySelector('.hljs-keyword, .hljs-meta'))
+              layout.push([key, 'syntax'])
+            if (key.startsWith('foundation-') && pre.textContent !== data.topics[key.slice(11)][5])
+              layout.push([key, 'source'])
+            if (/^v\d+$/.test(key) && pre.textContent !== data.P[key.slice(1)].code)
+              layout.push([key, 'source'])
+            if (key === 'foundation-0') {
+              const colors = ['keyword', 'title', 'type', 'number'].map((name) => {
+                const token = pre.querySelector('.hljs-' + name)
+                return token && getComputedStyle(token).color
+              })
+              if (colors.includes(null) || new Set([...colors, getComputedStyle(pre).color]).size !== 5)
+                layout.push([key, 'colors'])
+            }
             if (
               !button ||
               !pre.clientWidth ||

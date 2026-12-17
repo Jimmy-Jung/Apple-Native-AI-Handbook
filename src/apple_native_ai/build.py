@@ -28,7 +28,8 @@ def offline(site, output):
     script = script.replace('"mark.svg"', f'"{icon}"').replace("</script", "<\\/script")
     package = distribution("atlas-book-engine")
     license_file = next(p for p in package.files if str(p).endswith("dist-info/licenses/LICENSE"))
-    notice = "<!-- Atlas · " + license_file.read_text() + " -->"
+    notice = ("<!-- Atlas · " + license_file.read_text() + " -->"
+              "<!-- Highlight.js · " + (site / "highlight.LICENSE.md").read_text() + " -->")
     output.write_text(source.replace("</body>", notice + "<script>" + script + "</script></body>"))
 
 

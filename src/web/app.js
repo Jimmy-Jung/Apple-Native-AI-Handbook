@@ -1,5 +1,7 @@
 // JunyoungJung · 2026-12-16
 import { introArticle, outline, toolPanel, bindBasics } from './reading-ui.js'
+import hljs from './highlight-core.min.js'
+import swift from './highlight-swift.min.js'
 import { dialogs } from './dialogs.js'
 import { data } from './book-data.js'
 import { navigation, category } from './navigation.js'
@@ -40,17 +42,11 @@ const chapterName = (id) => {
   return c.n + '장 · ' + c.title
 }
 
+hljs.registerLanguage('swift', swift)
+
 function swiftCode(source) {
-  const re =
-    /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:let|var|in|func|if|else|for|struct|enum|static|return|import|try|await|async|guard|throw|true|false|case|switch|private|nil)\b)/g
-  return source
-    .split(re)
-    .map((v, i) =>
-      i % 2
-        ? `<span class="${v.startsWith('//') ? 'cm' : v.startsWith('"') ? 'str' : 'kw'}">${esc(v)}</span>`
-        : esc(v)
-    )
-    .join('')
+  const { value } = hljs.highlight(source, { language: 'swift', ignoreIllegals: true })
+  return `<code class="language-swift">${value}</code>`
 }
 function codeBlock(label, code) {
   return `<div class="handbook-code"><div><span>${esc(label)}</span><button type="button" onclick="copy(this)">코드 복사</button></div><pre>${swiftCode(code)}</pre></div>`
