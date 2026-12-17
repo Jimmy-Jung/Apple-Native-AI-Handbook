@@ -1,0 +1,54 @@
+# JunyoungJung · 2026-12-17
+# 검증을 마친 Distribution/ 정식판을 다시 빌드하지 않고 그대로 GitHub Pages에 올린다.
+# 교재 HTML은 그림·스크립트를 모두 포함하므로 index.html로 복사하면 바로 열린다.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Distribution/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 배포가 겹치면 마지막 커밋만 반영하고, 이미 진행 중인 배포는 끝까지 마친다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 배포 사이트 구성
+        run: |
+          set -eu
+          book=Distribution/Apple-Native-AI-Atlas
+          mkdir -p _site
+          cp "$book/Apple-Native-AI-Atlas.html" _site/index.html
+          cp "$book/Handbook.pdf" "$book/Handbook.md" _site/
+          cp -R "$book/figures" _site/figures
+          cp Distribution/Apple-Native-AI-Atlas.zip _site/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

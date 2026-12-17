@@ -72,6 +72,12 @@ uv run --locked python -m apple_native_ai.package "$OUTPUT_DIR"
 
 [배포 스크립트](../src/apple_native_ai/package.py)는 명시한 교재, Swift 프로젝트와 예제만 넣습니다. `Distribution/Apple-Native-AI-Atlas/`는 검증한 독자용 사본입니다. 빌드할 때 자동으로 덮어쓰지 않습니다.
 
+## GitHub Pages
+
+`main`에 `Distribution/` 변경이 push되면 [Pages 워크플로](../.github/workflows/pages.yml)가 정식판을 <https://jimmy-jung.github.io/Apple-Native-AI-Handbook/>에 올립니다. CI에서 다시 빌드하지 않습니다. 단일 HTML을 `index.html`로 복사하고 PDF, Markdown, figures와 ZIP을 함께 게시합니다. 따라서 Pages에는 위 절차로 검증해 `Distribution/`에 넣은 사본만 반영됩니다. 수동 재배포는 Actions 탭에서 **GitHub Pages → Run workflow**를 실행합니다.
+
+학습 기록은 브라우저의 접속 주소별로 저장됩니다. 로컬 교재에서 쓰던 기록을 Pages로 옮기려면 **기록 → 나의 학습**에서 JSON으로 내보낸 뒤 가져옵니다.
+
 ## 배포 전 확인
 
 - [화면 검사](../tests/browser/pages.js)는 서문과 본문 108절, 절별 지식맵, 개념 사전 상세 화면을 390·1024·1360px에서 확인합니다.

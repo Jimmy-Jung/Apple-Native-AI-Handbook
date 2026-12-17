@@ -4,7 +4,7 @@ JunyoungJung · 2026-12-16
 
 ## 정식판 1.1.0
 
-**[교재 열기](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html)** · [배포 ZIP](Distribution/Apple-Native-AI-Atlas.zip) · [인쇄용 PDF](Distribution/Apple-Native-AI-Atlas/Handbook.pdf) · [편집용 Markdown](Distribution/Apple-Native-AI-Atlas/Handbook.md)
+**[온라인으로 읽기](https://jimmy-jung.github.io/Apple-Native-AI-Handbook/)** · [교재 열기](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html) · [배포 ZIP](Distribution/Apple-Native-AI-Atlas.zip) · [인쇄용 PDF](Distribution/Apple-Native-AI-Atlas/Handbook.pdf) · [편집용 Markdown](Distribution/Apple-Native-AI-Atlas/Handbook.md)
 
 Mac에서는 [Start.command](Start.command)를 열면 로컬 교재가 실행됩니다. 배포 HTML에는 본문, 그림과 브라우저 실험이 포함되어 있습니다. 실습 프로젝트와 예제 파일이 필요하면 배포 ZIP을 풀어 사용하세요.
 
