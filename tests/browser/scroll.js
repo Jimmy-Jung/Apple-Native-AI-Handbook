@@ -13,7 +13,7 @@ async (page) => {
         )
         const ids = data.sections.map((s) => s.id)
         const failures = []
-        const before = document.querySelector('#book-count').textContent
+        const before = document.querySelector('#book-progress').value
         const sequence = [...ids.slice(1), ...ids.slice(0, -1).reverse()]
         for (const key of sequence) {
           const el = document.querySelector('[data-key="' + key + '"]')
@@ -26,7 +26,7 @@ async (page) => {
           const current = document.querySelector('#toc-list [aria-current]')?.hash
           if (current !== '#' + key) failures.push([key, current])
         }
-        if (before !== document.querySelector('#book-count').textContent) failures.push('스크롤로 읽음 수 변경')
+        if (before !== document.querySelector('#book-progress').value) failures.push('스크롤로 읽음 수 변경')
         return { width: innerWidth, height: innerHeight, moves: sequence.length, failures: failures.slice(0, 6) }
       })
     )
