@@ -1,14 +1,22 @@
 # Apple Native AI Engineering Handbook
 
-JunyoungJung · 2026-12-16
+JunyoungJung · 2026-12-17 · [정식판 1.2.0](https://github.com/Jimmy-Jung/Apple-Native-AI-Handbook/releases/tag/v1.2.0)
 
-## 정식판 1.1.0
+> “2x + 3 = 11을 풀었는데 x = 7이 나왔어요. 어디서 틀렸죠?”
 
-**[온라인으로 읽기](https://jimmy-jung.github.io/Apple-Native-AI-Handbook/)** · [교재 열기](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html) · [배포 ZIP](Distribution/Apple-Native-AI-Atlas.zip) · [인쇄용 PDF](Distribution/Apple-Native-AI-Atlas/Handbook.pdf) · [편집용 Markdown](Distribution/Apple-Native-AI-Atlas/Handbook.md)
+두 학생 모두 7이라고 답했습니다. 한 명은 항을 옮길 때 부호를 틀렸고, 다른 한 명은 뺄셈을 틀렸습니다. 두 학생에게 각각 어떤 힌트를 줄까요?
 
-Mac에서는 [Start.command](Start.command)를 열면 로컬 교재가 실행됩니다. 배포 HTML에는 본문, 그림과 브라우저 실험이 포함되어 있습니다. 실습 프로젝트와 예제 파일이 필요하면 배포 ZIP을 풀어 사용하세요.
+Swift로 수학 튜터를 만들면서 기기에서 모델을 준비하고, 교재의 근거를 찾고, 검산 도구를 호출해 학생에게 맞는 질문을 만드는 과정을 따라갑니다. 총 5부 15장 108절입니다.
 
-서문은 진도에서 제외합니다. 서문을 다시 열어도 마지막으로 읽은 본문 위치는 유지됩니다. 읽음 수는 절 끝의 **읽음으로 표시**를 눌렀을 때 바뀝니다. 이미 체크된 절은 **읽음 표시 취소**로 되돌릴 수 있습니다. 상단의 북마크와 학습 도구에서 작성한 메모는 **기록 → 나의 학습**에 모입니다. 브라우저나 접속 주소를 바꾸기 전에 기록을 JSON으로 내보내세요. 같은 메뉴에서 기존 기록을 가져올 수 있습니다.
+**[온라인으로 읽기](https://jimmy-jung.github.io/Apple-Native-AI-Handbook/)** · [로컬 교재](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html) · [배포 ZIP](Distribution/Apple-Native-AI-Atlas.zip) · [인쇄용 PDF](Distribution/Apple-Native-AI-Atlas/Handbook.pdf) · [편집용 Markdown](Distribution/Apple-Native-AI-Atlas/Handbook.md)
+
+## 첫 실험
+
+[8.3절](Distribution/Apple-Native-AI-Atlas/Apple-Native-AI-Atlas.html#m8-s3)에서 **검색 순위와 상수 바꾸기**를 엽니다. 단어 검색에서 2위인 32쪽을 의미 검색에서도 발견하면 어떤 쪽부터 읽게 될까요? 상수 k를 1, 2, 60으로 바꾸면서 두 목록에 등장하는 문서가 언제 앞서는지 비교해 보세요.
+
+웹 실험은 모델 없이 실행할 수 있습니다. 실제 Swift 코드는 [TutorLab](practice/TutorLab/README.md)에서 확인하세요. Mac에서는 [Start.command](Start.command)로 로컬 교재를 열 수 있습니다. 실습 프로젝트가 필요하면 배포 ZIP을 푸세요.
+
+## 어디서 시작할까?
 
 | 목적 | 시작점 |
 | --- | --- |
