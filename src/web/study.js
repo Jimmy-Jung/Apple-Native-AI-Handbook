@@ -147,7 +147,7 @@ function supplement(key) {
       heading(
         '탐색',
         '기초 지식맵',
-        '기초 개념을 고르면 작은 수로 계산하고 Swift 표현과 관련 장을 대조할 수 있습니다.'
+        '궁금한 주제를 골라 예제를 따라가세요. Swift 코드의 결과를 예측한 뒤 확인 문제를 풀고 해설과 비교해 보세요.'
       ) +
       [...new Set(topics.map((t) => t[0]))]
         .map(
@@ -171,14 +171,12 @@ function supplement(key) {
         .join('')
     )
   if (/^foundation-\d+$/.test(key) && topics[key.slice(11)]) {
-    const [group, title, desc, ids, example, swift] = topics[key.slice(11)]
+    const [group, title, desc, ids, lesson, swift, practice] = topics[key.slice(11)]
     return (
       heading(group, title, desc) +
-      flow(['입력', '계산', '적용']) +
-      '<p>' +
-      example +
-      '</p>' +
-      codeBlock('Swift · 계산 예시', swift) +
+      '<div class="foundation-lesson">' + lesson +
+      codeBlock('Swift · 직접 확인하기', swift) +
+      practice + '</div>' +
       '<h2>교재에서 이어 보기</h2><div class="row">' +
       ml(ids) +
       '</div>' +

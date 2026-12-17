@@ -56,6 +56,16 @@ class HandbookTests(TestCase):
         self.assertIn("Reciprocal Rank Fusion (RRF)",
                       [book["M"][7]["terms"][i][0] for i in by_key["m8-s3"]["concepts"]])
 
+    def test_foundation_lessons(self):
+        self.assertEqual(len(self.data["topics"]), 12)
+        for _, title, _, _, lesson, swift, practice in self.data["topics"]:
+            with self.subTest(topic=title):
+                self.assertIn("<h2>", lesson)
+                self.assertNotIn("**", lesson + practice)
+                self.assertNotIn("```", swift)
+                self.assertIn("<h2>확인 문제</h2>", practice)
+                self.assertRegex(practice, r"(?s)<details>\s*<summary>해설 보기</summary>\s*<p>.+?</p>\s*</details>")
+
     def test_source_and_labs(self):
         projects = self.data["P"]
         self.assertEqual(len(projects), 11)

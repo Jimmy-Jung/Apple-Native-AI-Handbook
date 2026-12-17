@@ -21,6 +21,8 @@ JunyoungJung · 2026-12-16
 
 서문은 목차의 첫 항목이며 연속 읽기에만 포함됩니다. [사용 방법](../content/guides/how.md)과 [실습 환경 준비](../content/guides/setup.md)는 기존 주소를 유지합니다. 절별 `concepts`는 해당 모듈의 `terms` 배열에서 가져올 번호이며 첫 항목이 핵심 개념입니다. `foundation`은 기초 주제 번호입니다. 기존 개념의 주소와 이해 상태를 보존하려면 새 용어는 배열 끝에 추가하고 같은 위치에 예제와 흐름을 넣으세요.
 
+기초 지식의 주소는 [주제 목록](../content/foundations/topics.json)의 배열 순서로 정합니다. 각 항목은 분야, 제목, 소개, 관련 모듈 번호 목록, 확장자를 뺀 원고 파일명 순입니다. [벡터와 내적](../content/foundations/vectors.md)처럼 설명과 확인 문제 사이에 Swift 코드 블록을 하나 넣고 해설은 `details`로 접습니다. 기초 지식맵과 학습 도구의 팝업이 같은 원고를 사용합니다.
+
 저장소의 [TutorLab](../practice/TutorLab/)과 [Example](../practice/Example/)은 `practice/` 아래에 있습니다. [ZIP 제작 모듈](../src/apple_native_ai/package.py)은 압축을 푼 독자가 교재에 적힌 경로를 그대로 쓸 수 있도록 두 폴더를 교재 HTML 옆에 배치합니다.
 
 ## 실행과 검증

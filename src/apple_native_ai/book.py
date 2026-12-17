@@ -100,9 +100,22 @@ def manuscript(root):
         required = {f"m{mid}-s6", f"m{mid}-review"}
         if not required <= seen or not 1 <= c["part"] <= len(data["parts"]):
             raise ValueError(f"M{mid} · 본문 실습과 마무리 절, 소속 부 확인")
-    for group, title, description, links, example, code in data["topics"]:
-        if not all((group, title, description, links, example, code)) or not set(links) <= ids:
+    foundations = content / "foundations"
+    remaining = set(foundations.glob("*.md"))
+    for topic in data["topics"]:
+        group, title, description, links, slug = topic
+        path = foundations / f"{slug}.md"
+        if not all(topic) or not set(links) <= ids or path not in remaining:
             raise ValueError(f"기초 지식 연결 확인 · {title}")
+        remaining.remove(path)
+        # 원고의 Swift 블록을 본문과 같은 복사 가능한 코드 상자로 표시한다.
+        parts = re.split(r"^```swift\n(.+?)\n```$", read(path), flags=re.M | re.S)
+        if len(parts) != 3 or not all(p.strip() for p in parts):
+            raise ValueError(f"기초 지식 설명, Swift 예제와 풀이 확인 · {title}")
+        before, swift, after = parts
+        topic[4:] = [md.render(before), swift, md.render(after)]
+    if remaining:
+        raise ValueError(f"목차에 없는 기초 지식 원고 · {sorted(remaining)}")
     if ids != {mid for t in data["topics"] for mid in t[3]}:
         raise ValueError("기초 지식이 없는 장을 확인하세요.")
     return data
