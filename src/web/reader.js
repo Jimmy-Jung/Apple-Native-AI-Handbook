@@ -54,7 +54,7 @@ function openPage(p, key) {
   activePage = p
   if (p.c) state.last = p.key
   mastery = 0.4
-  toolTab ??= p.labId || (p.c && (p === p.c.pages[0] || p.key === sectionKey(p.c))) ? 'sim' : 'words'
+  toolTab ??= p.action || p.labId || (p.c && (p === p.c.pages[0] || p.key === p.c.workshop)) ? 'sim' : 'words'
   panel()
   rebuildNav()
   pager = scrollReader({
@@ -120,7 +120,7 @@ function render() {
           ? byModule(+key.slice(5))
           : null
   const p = target
-    ? pageIndex.get(sectionKey(target))
+    ? pageIndex.get(target.workshop)
     : pageIndex.get(key.replace(/-toc$/, '').replace(/-s9$/, '-review'))
   navigation(p ? 'intro' : category(key), p ? p.key : key, p?.key || resume()?.key || 'intro')
   if (p) tocAnchor = locateChapter(p.c)

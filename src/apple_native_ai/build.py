@@ -38,8 +38,14 @@ def reader_edition(root, output):
     data = manuscript(root)
     parts, chapters = data["parts"], data["chapters"]
     order = {c["id"]: i for i, c in enumerate(chapters, 1)}
+    count = sum(bool(s["module"]) for s in data["sections"])
     edition = ['<h1>Apple Native AI Engineering Handbook</h1>',
-               '<p>JunyoungJung · 2026-12-17　/　5부 15장 108절</p>']
+               f'<p>JunyoungJung · 2026-12-17　/　{len(parts)}부 {len(chapters)}장 {count}절</p>']
+    labels = {}
+    for c in chapters:
+        entries = [s for s in data["sections"] if s["module"] == c["id"]]
+        for n, entry in enumerate(entries, 1):
+            labels[entry["id"]] = f'{order[c["id"]]}.{n}　{entry["title"]}'
     for i, part in enumerate(parts, 1):
         edition.append(f"<h3>{i}부　{escape(part)}</h3>")
         for c in chapters:
@@ -48,23 +54,21 @@ def reader_edition(root, output):
 
     def code(match):
         project = data["P"][int(match[1])]
-        return f'<pre><code class="language-swift">{escape(project["code"])}</code></pre>'
+        return (f'<p class="source">TutorLab V{project["id"]} · {escape(project["file"])} {project["line"]}행</p>'
+                f'<pre><code class="language-swift">{escape(project["code"])}</code></pre>')
 
     previous = None
-    for section in data["sections"]:
+    for position, section in enumerate(data["sections"]):
         mid = section["module"]
         if not mid:
-            edition.extend(['<h2 id="intro">들어가며</h2>', section["body"].replace("<h2>", "<h3>").replace("</h2>", "</h3>")])
+            intro = section["body"].replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+            edition.append(f'<section class="preface"><h2 id="intro">들어가며</h2>{intro}</section>')
             continue
         if mid != previous:
-            previous, n = mid, 0
+            previous = mid
             title = f'{order[mid]}장　{chapters[order[mid]-1]["title"]}'
             edition.append(f'<h2 id="chapter-{mid}">{escape(title)}</h2>')
-        n += 1
-        number = f"{order[mid]}.{n}　" if mid else ""
-        if section["id"].endswith("-review"):
-            edition.append('<div class="review">')
-        edition.append(f'<h3 id="{section["id"]}">{number}{escape(section["title"])}</h3>')
+        edition.append(f'<h3 id="{section["id"]}">{escape(labels[section["id"]])}</h3>')
         body = re.sub(r"<h2\b", "<h4", section["body"]).replace("</h2>", "</h4>")
         if "{{figure}}" in body:
             module = data["M"][mid - 1]
@@ -76,22 +80,22 @@ def reader_edition(root, output):
         body = re.sub(r'<a href="data:[^"]*" download="([^"]+)">.*?</a>', r'<code>Example/\1</code>', body)
         body = re.sub(r'{{lab:(\w+)}}', '<p>모의 실험은 Atlas 교재의 시뮬레이터에서 진행하세요.</p>', body)
         body = re.sub(r'{{swift:(\d+)}}', code, body.replace("<p>{{swift:", "{{swift:").replace("}}</p>", "}}"))
+        answer = section["exercise"].replace("<summary>해설 보기</summary>", "<summary>해설</summary>")
+        body += f'<section class="exercise"><h4>직접 해 보기</h4>{answer}</section>'
         body = re.sub(r"</?(?:details|summary)\b[^>]*>", lambda m: {
             "<summary>": "<p><b>", "</summary>": "</b></p>"
         }.get(m[0], ""), body)
         edition.append(body)
-        if mid and n == 1:
-            _, scene, question, yes, _, why, _ = data["lessons"][order[mid] - 1]
-            edition.append(f'<p><b>먼저 생각해 보기</b>　{escape(scene)} {escape(question)}</p>'
-                           f'<p>{escape(yes)}　{escape(why)}</p>')
-        if section["id"] == f"m{mid}-s6":
+        if section["id"] == chapters[order[mid] - 1]["workshop"]:
             for index in chapters[order[mid] - 1]["projects"]:
                 project = data["P"][index]
                 edition.append(f'<h4>TutorLab V{index}　{escape(project["title"])}</h4>'
                                f'<p>{escape(project["steps"])}</p><p>완료 기준　{escape(project["done"])}</p>')
-        if section["id"].endswith("-review"):
-            edition.append(f'<p><b>적용 문제</b>　{escape(data["prompts"][mid-1])}</p>'
-                           f'<p><b>해설</b>　{escape(data["explanations"][mid-1])}</p></div>')
+        if position == len(data["sections"]) - 1 or data["sections"][position + 1]["module"] != mid:
+            edition.append(f'<p><b>장 적용 문제</b>　{escape(data["prompts"][mid-1])}</p>'
+                           f'<p><b>해설</b>　{escape(data["explanations"][mid-1])}</p>')
+        if target := section.get("related"):
+            edition.append(f'<p class="source">함께 읽기　<a href="#{target}">{escape(labels[target])}</a></p>')
     edition.extend(['<h2 id="setup">실습 환경 준비</h2>', data["guides"]["setup"]])
     edition.append('<p><a href="https://jimmy-jung.github.io/Apple-Native-AI-Handbook/Apple-Native-AI-Atlas.zip">'
                    '실습 자료 ZIP 내려받기</a> · 압축을 풀면 Example과 TutorLab 폴더가 있다. '
@@ -125,8 +129,10 @@ def reader_edition(root, output):
         '<link rel="icon" href="data:,"><title>Apple Native AI Engineering Handbook</title><meta name="author" content="JunyoungJung">'
         f'<style>{css}</style><body>{text}</body></html>')
     # GFM은 HTML 제목의 id를 보존하지 않으므로 목차용 앵커를 따로 둔다.
-    text = re.sub(r'<div class="review">(.*?)</div>', r'\1', text, flags=re.S)
-    text = re.sub(r'<h2 id="(chapter-\d+)">', r'<a id="\1"></a><h2>', text)
+    text = re.sub(r'<(h[23]) id="([a-z0-9-]+)">', r'<a id="\2"></a><\1>', text)
+    text = re.sub(r'<section class="(?:exercise|preface)">(.*?)</section>', r'\1', text, flags=re.S)
+    text = re.sub(r'<ol class="lesson-flow"[^>]*>(.*?)</ol>',
+                  lambda m: '<p><b>' + ' → '.join(re.findall(r'<li>(.*?)</li>', m[1])) + '</b></p>', text)
     subprocess.run(["pandoc", "-f", "html", "-t", "gfm", "--wrap=none", "-o", "Handbook.md"],
                    input=text, cwd=output, text=True, check=True)
 

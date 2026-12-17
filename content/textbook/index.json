@@ -15,7 +15,8 @@
       "title": "Apple Intelligence와 Foundation Models",
       "projects": [
         0
-      ]
+      ],
+      "workshop": "m1-s6"
     },
     {
       "id": 2,
@@ -24,7 +25,8 @@
       "projects": [
         1,
         2
-      ]
+      ],
+      "workshop": "m2-s6"
     },
     {
       "id": 3,
@@ -32,19 +34,22 @@
       "title": "온디바이스 AI와 Private Cloud Compute",
       "projects": [
         4
-      ]
+      ],
+      "workshop": "m3-s6"
     },
     {
       "id": 6,
       "part": 2,
       "title": "Core ML로 이해하는 모델과 추론",
-      "projects": []
+      "projects": [],
+      "workshop": "m6-s6"
     },
     {
       "id": 4,
       "part": 2,
       "title": "Apple Silicon과 추론 메모리",
-      "projects": []
+      "projects": [],
+      "workshop": "m4-s6"
     },
     {
       "id": 5,
@@ -52,13 +57,15 @@
       "title": "Core AI로 신경망 배포하기",
       "projects": [
         6
-      ]
+      ],
+      "workshop": "m5-s6"
     },
     {
       "id": 7,
       "part": 2,
       "title": "MLX와 자체 언어 모델",
-      "projects": []
+      "projects": [],
+      "workshop": "m7-s6"
     },
     {
       "id": 8,
@@ -66,7 +73,8 @@
       "title": "RAG로 교재에서 근거 찾기",
       "projects": [
         5
-      ]
+      ],
+      "workshop": "m8-s6"
     },
     {
       "id": 9,
@@ -74,7 +82,8 @@
       "title": "Tool Calling과 에이전트의 동작 원리",
       "projects": [
         3
-      ]
+      ],
+      "workshop": "m9-s6"
     },
     {
       "id": 10,
@@ -82,7 +91,8 @@
       "title": "모델 커스터마이징과 파인튜닝",
       "projects": [
         9
-      ]
+      ],
+      "workshop": "m10-s6"
     },
     {
       "id": 11,
@@ -90,13 +100,15 @@
       "title": "필기와 음성을 문제로 변환하기",
       "projects": [
         7
-      ]
+      ],
+      "workshop": "m11-s6"
     },
     {
       "id": 12,
       "part": 4,
       "title": "생성 결과를 화면에 표현하기",
-      "projects": []
+      "projects": [],
+      "workshop": "m12-s6"
     },
     {
       "id": 13,
@@ -104,13 +116,15 @@
       "title": "학생의 이해도와 학습 방향 결정하기",
       "projects": [
         8
-      ]
+      ],
+      "workshop": "m13-s6"
     },
     {
       "id": 14,
       "part": 5,
       "title": "AI 응답의 품질 평가하기",
-      "projects": []
+      "projects": [],
+      "workshop": "m14-s6"
     },
     {
       "id": 15,
@@ -118,7 +132,8 @@
       "title": "실기기 성능 측정과 최적화",
       "projects": [
         10
-      ]
+      ],
+      "workshop": "m15-s6"
     }
   ],
   "sections": [
@@ -129,139 +144,182 @@
     },
     {
       "id": "m1-s1",
-      "title": "모델을 쓸 수 있는가",
+      "title": "설정을 켜면 누가 힌트를 만들까?",
       "module": 1,
       "concepts": [
         0,
         1,
         2
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m3-s1",
+      "action": "모델 준비와 언어 지원 조합하기"
     },
     {
       "id": "m1-s2",
-      "title": "기기가 지원되면 바로 답할 수 있을까?",
+      "title": "모델을 사용할 수 없는 세 가지 이유",
       "module": 1,
       "concepts": [
         11,
         10,
         13
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m1-s5",
+      "flow": [
+        "사용 불가",
+        "사유 확인",
+        "설정 안내·대기·다른 활동"
+      ],
+      "action": "모델 준비와 언어 지원 조합하기"
     },
     {
       "id": "m1-s3",
-      "title": "한국어 튜터를 여는 두 조건",
+      "title": "한국어로 질문을 보낼 수 있는 두 조건",
       "module": 1,
       "concepts": [
         12,
         10,
         4
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m1-s6",
+      "action": "모델 준비와 언어 지원 조합하기"
     },
     {
       "id": "m1-s4",
-      "title": "모델이 바뀌면 같은 답이 나올까?",
+      "title": "어제와 오늘의 힌트가 달라진 이유",
       "module": 1,
       "concepts": [
         16,
         14,
         15
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m14-s3",
+      "flow": [
+        "어제의 요청 보관",
+        "한 조건만 변경",
+        "힌트 내용 대조"
+      ]
     },
     {
       "id": "m1-s5",
-      "title": "Swift · 기기 상태와 한국어 지원 확인",
+      "title": "V0의 상태 출력에서 읽을 수 있는 정보",
       "module": 1,
       "concepts": [
         4,
         10,
         12
       ],
-      "foundation": 10
+      "foundation": 11,
+      "related": "m1-s2",
+      "action": "모델 준비와 언어 지원 조합하기"
     },
     {
       "id": "m1-s6",
-      "title": "실습 · 오프라인에서 첫 질문 보내기",
+      "title": "네트워크 없이 첫 질문과 후속 질문 보내기",
       "module": 1,
       "concepts": [
         10,
         11,
         12
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m2-s2",
+      "flow": [
+        "V0 준비 확인",
+        "연결 끊기",
+        "V1에서 두 번 질문"
+      ]
     },
     {
       "id": "m1-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "생성 없이도 오답을 좁히는 질문",
       "module": 1,
       "concepts": [
         2,
         5,
         3
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m6-s1",
+      "flow": [
+        "x = 7",
+        "17 ≠ 11",
+        "직전 식을 요청"
+      ]
     },
     {
       "id": "m2-s1",
-      "title": "세션에 질문을 보내는 과정",
+      "title": "학생의 질문이 세션에 들어가면",
       "module": 2,
       "concepts": [
         3,
         0,
         1
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m1-s5"
     },
     {
       "id": "m2-s2",
-      "title": "후속 질문은 무엇을 기억할까?",
+      "title": "“그다음은요?”에 필요한 대화 기록",
       "module": 2,
       "concepts": [
         8,
         7,
         26
       ],
-      "foundation": 9
+      "foundation": 9,
+      "related": "m2-review"
     },
     {
       "id": "m2-s3",
-      "title": "두 번째 조각이 첫 문장을 포함하는 이유",
+      "title": "문장이 도착할 때마다 길어지는 이유",
       "module": 2,
       "concepts": [
         17,
         18,
         3
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m2-s5",
+      "action": "응답 순서 바꿔 보기"
     },
     {
       "id": "m2-s4",
-      "title": "도구 결과가 학생의 답변이 되는 과정",
+      "title": "검산 도구가 돌려준 말과 모델의 설명",
       "module": 2,
       "concepts": [
         21,
         19,
         20
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m9-s2",
+      "flow": [
+        "x = 3 검산 요청",
+        "“양변이 다릅니다.”",
+        "모델의 설명을 검토"
+      ]
     },
     {
       "id": "m2-s5",
-      "title": "Swift · 누적 응답을 화면에 반영하기",
+      "title": "첫 글자가 온 시각을 한 번만 기록하기",
       "module": 2,
       "concepts": [
         18,
         17,
         29
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m15-s5",
+      "action": "응답 순서 바꿔 보기"
     },
     {
       "id": "m2-s6",
-      "title": "실습 · 두 턴의 대화와 힌트 카드",
+      "title": "힌트 카드의 두 칸이 채워지면 성공일까?",
       "module": 2,
       "concepts": [
         12,
@@ -269,44 +327,58 @@
         14,
         18
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m12-s5",
+      "flow": [
+        "질문과 개념 생성",
+        "힌트에 답이 있는지 확인",
+        "표시 여부 결정"
+      ]
     },
     {
       "id": "m2-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "다음 질문에 넘겨도 되는 대화 고르기",
       "module": 2,
       "concepts": [
         27,
         28,
         26
       ],
-      "foundation": 9
+      "foundation": 9,
+      "related": "m13-s4",
+      "flow": [
+        "다음 질문 도착",
+        "학생과 문제 확인",
+        "세션 유지 또는 교체"
+      ]
     },
     {
       "id": "m3-s1",
-      "title": "풀이를 기기 밖으로 보내기 전에",
+      "title": "풀이가 기기를 떠나는 순간",
       "module": 3,
       "concepts": [
         0,
         6,
         7
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m1-s6"
     },
     {
       "id": "m3-s2",
-      "title": "긴 풀이에서 어떤 정보만 보낼까?",
+      "title": "식과 현재 단계만 남겨 질문 만들기",
       "module": 3,
       "concepts": [
         7,
         6,
         16
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m11-s5"
     },
     {
       "id": "m3-s3",
-      "title": "원격 경로가 열리는 세 조건",
+      "title": "앱에 권한이 있어도 보낼 수 없는 요청",
       "module": 3,
       "concepts": [
         12,
@@ -314,33 +386,41 @@
         13,
         14
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m3-s5"
     },
     {
       "id": "m3-s4",
-      "title": "전송이 끊겼을 때의 처리",
+      "title": "답이 오기 전에 연결이 끊기면",
       "module": 3,
       "concepts": [
         17,
         14,
         10
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m9-s4",
+      "flow": [
+        "연결 끊김",
+        "전송 상태 확인",
+        "재시도 여부 결정"
+      ]
     },
     {
       "id": "m3-s5",
-      "title": "Swift · 전송 동의와 한도 검사",
+      "title": "V4가 기기에서 답한 이유 찾기",
       "module": 3,
       "concepts": [
         13,
         11,
         6
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m3-s3"
     },
     {
       "id": "m3-s6",
-      "title": "실습 · 전송 동의와 한도 비교",
+      "title": "동의 거절과 한도 소진을 나눠 실험하기",
       "module": 3,
       "labId": "route",
       "concepts": [
@@ -348,187 +428,237 @@
         10,
         17
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m1-review"
     },
     {
       "id": "m3-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "다시 시도할 때 이전 동의는 어디까지 유효할까?",
       "module": 3,
       "concepts": [
         6,
         5,
         9
       ],
-      "foundation": 7
+      "foundation": 11,
+      "related": "m15-s4",
+      "flow": [
+        "이전 요청",
+        "수정한 풀이와 범위 대조",
+        "전송 여부 다시 결정"
+      ]
     },
     {
       "id": "m6-s1",
-      "title": "MLModel은 무엇을 실행할까?",
+      "title": "학생의 오답에서 힌트를 고르기까지",
       "module": 6,
       "concepts": [
         1,
         0,
         6
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m1-review",
+      "action": "힌트 기준 바꿔 보기"
     },
     {
       "id": "m6-s2",
-      "title": "왜 답안 전체를 넘기지 않을까?",
+      "title": "학생의 풀이를 두 숫자로 줄이면 무엇이 사라질까?",
       "module": 6,
       "concepts": [
         4,
         5,
         19
       ],
-      "foundation": 1
+      "foundation": 1,
+      "related": "m13-s2"
     },
     {
       "id": "m6-s3",
-      "title": "0.70은 어디에서 왔을까?",
+      "title": "0.70은 어떻게 계산한 점수일까?",
       "module": 6,
       "concepts": [
         17,
         6,
         16
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m6-s6",
+      "action": "힌트 기준 바꿔 보기"
     },
     {
       "id": "m6-s4",
-      "title": "같은 모델이라는 말이 가리키는 세 가지",
+      "title": "분류와 회귀는 무엇을 정답으로 삼을까?",
       "module": 6,
       "concepts": [
-        13,
-        9,
-        1
+        17,
+        16,
+        13
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m5-s3"
     },
     {
       "id": "m6-s5",
-      "title": "Swift · 입력 이름과 타입 확인",
+      "title": "Swift에서 예측 전후로 확인할 이름과 타입",
       "module": 6,
       "concepts": [
-        5,
         4,
-        1
+        1,
+        6
       ],
-      "foundation": 1
+      "foundation": 1,
+      "related": "m6-s2"
     },
     {
       "id": "m6-s6",
-      "title": "실습 · 실행 결과와 반례",
+      "title": "네 번의 예측으로 힌트 규칙 확인하기",
       "module": 6,
       "concepts": [
         6,
         17,
         19
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m12-s3",
+      "action": "힌트 기준 바꿔 보기"
     },
     {
       "id": "m6-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "드문 오류를 놓치는 모델을 어떻게 찾아낼까?",
       "module": 6,
       "concepts": [
-        2,
-        3,
-        23
+        16,
+        17,
+        19
       ],
-      "foundation": 6
+      "foundation": 2,
+      "related": "m14-s2",
+      "flow": [
+        "실제 오류 모으기",
+        "찾아낸 사례 세기",
+        "놓친 사례 검토"
+      ]
     },
     {
       "id": "memory-1",
-      "title": "AI 모델은 메모리를 어디에 사용하는가?",
+      "title": "같은 모델인데 대화가 길어지면 왜 메모리가 늘까?",
       "module": 4,
       "concepts": [
         21,
         18,
         24
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m15-s3",
+      "flow": [
+        "문맥이 길어짐",
+        "저장할 위치 증가",
+        "KV 캐시 증가"
+      ]
     },
     {
       "id": "memory-2",
-      "title": "모델의 가중치란 무엇인가?",
+      "title": "7B 모델의 가중치는 얼마나 클까?",
       "module": 4,
       "concepts": [
         20,
         7,
         9
       ],
-      "foundation": 1
+      "foundation": 1,
+      "related": "m4-s4"
     },
     {
       "id": "memory-3",
-      "title": "문장은 어떻게 토큰으로 변환되는가?",
+      "title": "한글 질문은 몇 개의 토큰이 될까?",
       "module": 4,
       "concepts": [
         7,
         8,
         17
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m7-s2"
     },
     {
       "id": "memory-4",
-      "title": "모델은 다음 토큰을 어떻게 예측하는가?",
+      "title": "다음 토큰을 고르면 무엇을 다시 계산할까?",
       "module": 4,
       "concepts": [
         17,
         9,
         10
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m2-s3",
+      "flow": [
+        "다음 토큰 선택",
+        "입력 끝에 추가",
+        "새 위치의 점수 계산"
+      ]
     },
     {
       "id": "memory-5",
-      "title": "이전 계산 결과를 왜 저장하는가?",
+      "title": "어텐션은 앞의 어떤 정보를 가져올까?",
       "module": 4,
       "concepts": [
-        22,
-        17,
-        18
+        18,
+        7,
+        8
       ],
-      "foundation": 9
+      "foundation": 5,
+      "related": "m4-s1",
+      "flow": [
+        "질의와 키 비교",
+        "위치별 비중 계산",
+        "값의 가중합"
+      ]
     },
     {
       "id": "m4-s1",
-      "title": "KV 캐시의 동작 원리",
+      "title": "KV 캐시에 남는 값과 새로 계산할 값",
       "module": 4,
       "concepts": [
         18,
         12,
         17
       ],
-      "foundation": 9
+      "foundation": 9,
+      "related": "memory-5"
     },
     {
       "id": "m4-s2",
-      "title": "KV 캐시의 메모리 사용량 계산",
+      "title": "토큰 한 개에서 512 MiB까지 계산하기",
       "module": 4,
       "concepts": [
-        4,
         18,
-        24
+        4,
+        7
       ],
-      "foundation": 7
+      "foundation": 9,
+      "related": "m4-s6"
     },
     {
       "id": "m4-s4",
-      "title": "양자화로 줄일 수 있는 메모리",
+      "title": "가중치를 4비트로 줄이면 캐시도 줄어들까?",
       "module": 4,
       "concepts": [
         19,
         20,
         21
       ],
-      "foundation": 8
+      "foundation": 8,
+      "related": "memory-2",
+      "flow": [
+        "가중치 비트 수 감소",
+        "가중치 공간 감소",
+        "KV 저장량은 별도 계산"
+      ]
     },
     {
       "id": "m4-s6",
-      "title": "실습 · 문맥 길이와 메모리",
+      "title": "문맥 길이와 가중치 크기를 따로 바꿔 보기",
       "module": 4,
       "labId": "lab",
       "concepts": [
@@ -536,198 +666,275 @@
         5,
         18
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m15-s2"
     },
     {
       "id": "m4-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "긴 대화가 느려진 구간 찾기",
       "module": 4,
       "concepts": [
         27,
         28,
         25
       ],
-      "foundation": 6
+      "foundation": 6,
+      "related": "m15-s5",
+      "flow": [
+        "요청 시작",
+        "첫 출력 도착",
+        "마지막 출력 도착"
+      ]
     },
     {
       "id": "m5-s1",
-      "title": "변환 전후의 입력 맞추기",
+      "title": "필기 검출기를 앱으로 옮길 때 함께 가져갈 것",
       "module": 5,
       "concepts": [
         7,
         8,
         10
       ],
-      "foundation": 1
+      "foundation": 1,
+      "related": "m6-s5"
     },
     {
       "id": "m5-s2",
-      "title": "같은 이미지를 넣었다는 말은 충분할까?",
+      "title": "같은 사진에서 서로 다른 텐서가 만들어지는 이유",
       "module": 5,
       "concepts": [
         10,
         11,
         12
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m11-s1",
+      "flow": [
+        "같은 사진",
+        "크기와 채널 순서 확인",
+        "입력 배열 대조"
+      ]
     },
     {
       "id": "m5-s3",
-      "title": "최댓값의 위치가 같아도 앱의 행동은 바뀐다",
+      "title": "출력 오차 0.010이 바꾼 화면",
       "module": 5,
       "concepts": [
         21,
         20,
         4
       ],
-      "foundation": 8
+      "foundation": 8,
+      "related": "m6-s3"
     },
     {
       "id": "m5-s4",
-      "title": "모델 로딩과 실행 준비",
+      "title": "처음 모델을 열 때만 오래 걸리는 이유",
       "module": 5,
       "concepts": [
         13,
         9,
         14
       ],
-      "foundation": 6
+      "foundation": 6,
+      "related": "m15-s2",
+      "flow": [
+        "모델 자산",
+        "실행 준비",
+        "첫 추론"
+      ]
     },
     {
       "id": "m5-s5",
-      "title": "Swift · 모델 로드 시간 측정",
+      "title": "V6의 로드 시간은 어디서부터 어디까지일까?",
       "module": 5,
       "concepts": [
         9,
         13,
         19
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m15-s5"
     },
     {
       "id": "m5-s6",
-      "title": "실습 · 모델 변환 전후의 오차",
+      "title": "변환과 압축 중 어느 단계에서 결과가 달라졌을까?",
       "module": 5,
       "concepts": [
         19,
         14,
         15
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m14-s3",
+      "flow": [
+        "동일한 입력",
+        "변환 전후 점수",
+        "힌트가 바뀐 사례"
+      ]
     },
     {
       "id": "m5-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "같은 풀이를 새 학생이 열면 무엇을 초기화할까?",
       "module": 5,
       "concepts": [
-        16,
         17,
-        18
+        14,
+        16
       ],
-      "foundation": 7
+      "foundation": 11,
+      "related": "m2-review",
+      "flow": [
+        "학생 전환",
+        "모델 준비 결과는 재사용",
+        "학생별 상태 초기화"
+      ]
     },
     {
       "id": "m7-s1",
-      "title": "문장이 모델의 입력이 되기까지",
+      "title": "같은 질문을 모델은 어떤 숫자로 읽을까?",
       "module": 7,
       "concepts": [
         10,
         11,
         13
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "memory-3"
     },
     {
       "id": "m7-s2",
-      "title": "두 기기의 질문이 정말 같을까?",
+      "title": "학생의 말이 끝나고 튜터 차례가 되는 지점",
       "module": 7,
       "concepts": [
         11,
         10,
         8
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m2-s2",
+      "flow": [
+        "대화 메시지",
+        "역할 표지 추가",
+        "토큰 ID 대조"
+      ],
+      "action": "입력 ID 대조하기"
     },
     {
       "id": "m7-s3",
-      "title": "처음 달라진 위치로 원인을 좁힌다",
+      "title": "처음 달라진 토큰에서 원인 좁히기",
       "module": 7,
       "concepts": [
-        6,
         10,
-        4
+        11,
+        13
       ],
-      "foundation": 1
+      "foundation": 4,
+      "related": "m7-s5",
+      "action": "입력 ID 대조하기"
     },
     {
       "id": "m7-s4",
-      "title": "가중치를 복사한 뒤에도 답이 달라지는 이유",
+      "title": "첫 토큰이 달라질 때 샘플링과 양자화 구분하기",
       "module": 7,
       "concepts": [
         12,
         8,
         15
       ],
-      "foundation": 8
+      "foundation": 8,
+      "related": "memory-4",
+      "flow": [
+        "같은 입력 ID",
+        "다음 토큰 선택",
+        "종료 조건 검사"
+      ]
     },
     {
       "id": "m7-s5",
-      "title": "Swift · 두 입력이 처음 달라지는 위치",
+      "title": "Swift 배열로 누락된 토큰까지 찾기",
       "module": 7,
       "concepts": [
+        10,
         1,
-        6,
-        10
+        11
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m7-s2",
+      "action": "입력 ID 대조하기"
     },
     {
       "id": "m7-s6",
-      "title": "실습 · 두 기기의 입력 대조",
+      "title": "두 기기의 입력과 응답 시간 대조하기",
       "module": 7,
       "concepts": [
         13,
         12,
         20
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m1-s4",
+      "flow": [
+        "두 기기의 기록",
+        "첫 차이 찾기",
+        "그 단계만 바꿔 재실행"
+      ]
     },
     {
       "id": "m7-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "4비트 모델을 배포하기 전에 확인할 것",
       "module": 7,
       "concepts": [
-        19,
-        17,
-        18
+        15,
+        8,
+        19
       ],
-      "foundation": 9
+      "foundation": 8,
+      "related": "m15-s2",
+      "flow": [
+        "가중치 압축",
+        "기기에서 품질과 자원 확인",
+        "배포 여부 결정"
+      ]
     },
     {
       "id": "m8-s1",
-      "title": "교재를 검색할 단위 정하기",
+      "title": "교재를 어디서 나눠야 문맥이 남을까?",
       "module": 8,
       "concepts": [
         5,
         1,
         6
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m8-s4",
+      "flow": [
+        "12쪽의 성질",
+        "13쪽의 예제와 연결",
+        "각 문장의 출처 보존"
+      ]
     },
     {
       "id": "m8-s2",
-      "title": "교재의 어느 문장을 근거로 삼을까?",
+      "title": "같은 뜻을 찾는 검색과 같은 말을 찾는 검색",
       "module": 8,
       "concepts": [
+        19,
+        20,
         27,
-        6,
-        28
+        13
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m8-s5",
+      "flow": [
+        "‘영인수 성질’",
+        "표현이 다른 후보 탐색",
+        "32쪽 원문 대조"
+      ]
     },
     {
       "id": "m8-s3",
-      "title": "두 검색기의 점수를 직접 더하지 않는 이유",
+      "title": "두 검색기의 점수를 직접 더하면 왜 순서가 바뀔까?",
       "module": 8,
       "concepts": [
         21,
@@ -736,110 +943,142 @@
         19,
         30
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m8-s5",
+      "action": "검색 순위와 상수 바꾸기"
     },
     {
       "id": "m8-s4",
-      "title": "검색 색인은 어디에서 관리할까?",
+      "title": "개정판에서 엉뚱한 쪽이 열리는 이유",
       "module": 8,
       "concepts": [
-        15,
-        16,
-        25
+        25,
+        6,
+        26,
+        18
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m8-s1",
+      "flow": [
+        "교재 개정",
+        "색인과 판본 대조",
+        "새 쪽 확인"
+      ]
     },
     {
       "id": "m8-s5",
-      "title": "Swift · 교재에서 단어 찾기",
+      "title": "검색어를 두 번 써도 점수가 그대로인 이유",
       "module": 8,
       "concepts": [
         20,
         17,
         6
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m8-s6"
     },
     {
       "id": "m8-s6",
-      "title": "실습 · 같은 뜻을 다른 말로 검색하기",
+      "title": "같은 뜻으로 다시 물었는데 근거가 사라진다면",
       "module": 8,
       "concepts": [
         0,
         23,
         27
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m8-s2",
+      "flow": [
+        "‘곱이 5’",
+        "한 글자 제외",
+        "‘곱이’로 32쪽 검색"
+      ]
     },
     {
       "id": "m8-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "쪽 번호가 맞아도 인용이 틀릴 수 있다",
       "module": 8,
       "concepts": [
+        27,
         28,
-        22,
-        27
+        6
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m14-s4",
+      "flow": [
+        "인용한 쪽 열기",
+        "조건과 결론 대조",
+        "인용 여부 판단"
+      ]
     },
     {
       "id": "m9-s1",
-      "title": "모델의 요청과 앱의 실행",
+      "title": "모델이 검산을 부탁하면 누가 계산할까?",
       "module": 9,
       "concepts": [
         3,
         0,
         4
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m2-s4"
     },
     {
       "id": "m9-s2",
-      "title": "요청한 일과 실행한 일은 어떻게 구분할까?",
+      "title": "호출 기록에서 요청과 실행 구별하기",
       "module": 9,
       "concepts": [
         4,
         22,
         10
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m2-s2",
+      "flow": [
+        "호출 인자",
+        "실행 기록",
+        "도구가 돌려준 값"
+      ]
     },
     {
       "id": "m9-s3",
-      "title": "두 후보를 검산하려면 왜 모델로 돌아가야 할까?",
+      "title": "첫 검산 뒤에 모델이 다시 판단하는 이유",
       "module": 9,
       "concepts": [
         1,
         8,
         24
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m9-s6"
     },
     {
       "id": "m9-s4",
-      "title": "같은 요청의 중복 실행 막기",
+      "title": "다시 누른 제출 버튼과 중복 실행 막기",
       "module": 9,
       "concepts": [
         30,
         27,
         25
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m13-s4"
     },
     {
       "id": "m9-s5",
-      "title": "Swift · 검산 요청과 호출 한도",
+      "title": "검산 함수에 들어가기 전에 한도 확인하기",
       "module": 9,
       "concepts": [
         24,
         1,
         21
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m2-s4"
     },
     {
       "id": "m9-s6",
-      "title": "실습 · 검산 한도와 미검증 후보",
+      "title": "호출 한도와 취소가 남기는 서로 다른 기록",
       "module": 9,
       "labId": "loop",
       "concepts": [
@@ -847,348 +1086,473 @@
         28,
         29
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m9-s3"
     },
     {
       "id": "m9-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "중단된 수업을 어느 단계부터 다시 시작할까?",
       "module": 9,
       "concepts": [
-        0,
         26,
-        23
+        25,
+        10
       ],
-      "foundation": 5
+      "foundation": 5,
+      "related": "m3-s4",
+      "flow": [
+        "중단 지점 확인",
+        "완료된 일 구분",
+        "남은 일만 재개"
+      ]
     },
     {
       "id": "m10-s1",
-      "title": "추가 학습이 필요한 오류",
+      "title": "튜터가 답부터 말할 때 어디를 고칠까?",
       "module": 10,
       "concepts": [
         12,
         0,
         3
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m14-s4"
     },
     {
       "id": "m10-s2",
-      "title": "정답을 먼저 말하는 이유는 무엇일까?",
+      "title": "한 단계만 묻도록 지시와 예시 다듬기",
       "module": 10,
       "concepts": [
         1,
         0,
         2
       ],
-      "foundation": 4
+      "foundation": 4,
+      "related": "m2-s6",
+      "flow": [
+        "학생의 마지막 줄",
+        "한 단계만 질문",
+        "정답 노출 확인"
+      ]
     },
     {
       "id": "m10-s3",
-      "title": "한 번에 한 조건을 바꿔 원인을 분리한다",
+      "title": "정답 노출이 줄어든 원인 찾기",
       "module": 10,
       "concepts": [
         10,
         9,
         12
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m14-s3"
     },
     {
       "id": "m10-s4",
-      "title": "모델에 맞는 변경 방법 고르기",
+      "title": "가중치를 바꿀 수 있는 모델 고르기",
       "module": 10,
       "concepts": [
         4,
         5,
         6
       ],
-      "foundation": 3
+      "foundation": 3,
+      "related": "m4-s4",
+      "flow": [
+        "모델 사용 조건",
+        "변경 가능한 범위",
+        "조정 방법 선택"
+      ]
     },
     {
       "id": "m10-s5",
-      "title": "Swift · 문항별 결과 비교",
+      "title": "이전에 맞힌 문항을 놓친 순간 찾기",
       "module": 10,
       "concepts": [
-        14,
         12,
-        13
+        10,
+        3
       ],
-      "foundation": 8
+      "foundation": 2,
+      "related": "m14-s5"
     },
     {
       "id": "m10-s6",
-      "title": "실습 · 변경 후 놓친 문항 찾기",
+      "title": "달라진 답을 따라가며 실패 원인 좁히기",
       "module": 10,
       "concepts": [
         0,
         1,
         12
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m12-s3",
+      "flow": [
+        "회귀 문항 A",
+        "원래 응답 대조",
+        "추출한 숫자 확인"
+      ]
     },
     {
       "id": "m10-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "다음 학습에 쓸 대화와 평가에 남길 대화",
       "module": 10,
       "concepts": [
-        3,
-        7,
-        8
+        10,
+        12,
+        7
       ],
-      "foundation": 3
+      "foundation": 3,
+      "related": "m14-s2",
+      "flow": [
+        "대화 묶기",
+        "유사 사례 확인",
+        "학습·평가 자료 분리"
+      ]
     },
     {
       "id": "m11-s1",
-      "title": "학생이 입력한 식 복원하기",
+      "title": "사진에서 읽은 글자를 식으로 복원하기",
       "module": 11,
       "concepts": [
         1,
         0,
         11
       ],
-      "foundation": 6
+      "foundation": 6,
+      "related": "m5-s2"
     },
     {
       "id": "m11-s2",
-      "title": "말로 들은 분수는 어떻게 식이 될까?",
+      "title": "말로 들은 ‘2분의 1’을 식으로 옮기기",
       "module": 11,
       "concepts": [
         16,
         17,
         18
       ],
-      "foundation": 6
+      "foundation": 10,
+      "related": "m2-s3",
+      "flow": [
+        "‘2분의 1’",
+        "분모 2, 분자 1",
+        "1/2"
+      ]
     },
     {
       "id": "m11-s3",
-      "title": "같은 2가 지수와 계수로 갈라지는 순간",
+      "title": "숫자 2의 위치로 지수와 계수 구별하기",
       "module": 11,
       "concepts": [
         4,
         2,
         11
       ],
-      "foundation": 0
+      "foundation": 0,
+      "related": "m6-s2"
     },
     {
       "id": "m11-s4",
-      "title": "인식한 식을 복습 화면으로 연결하기",
+      "title": "학생이 고친 식으로 복습 구간 열기",
       "module": 11,
       "concepts": [
         24,
         25,
         26
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m8-s4",
+      "flow": [
+        "학생이 고친 식",
+        "관련 구간 확인",
+        "복습 화면 열기"
+      ]
     },
     {
       "id": "m11-s5",
-      "title": "Swift · 글자 인식 결과 읽기",
+      "title": "Vision이 찾은 후보에서 문자열만 꺼내면",
       "module": 11,
       "concepts": [
         0,
         1,
         9
       ],
-      "foundation": 6
+      "foundation": 6,
+      "related": "m11-s3"
     },
     {
       "id": "m11-s6",
-      "title": "실습 · 인식과 수식 변환 구분",
+      "title": "필기에서 사라진 획과 잘못 묶인 기호 찾기",
       "module": 11,
       "concepts": [
         11,
         10,
         12
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m12-s4",
+      "flow": [
+        "사진 속 글자",
+        "인식 문자열",
+        "학생이 확인한 식"
+      ]
     },
     {
       "id": "m11-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "설명 도중 학생이 말을 고치면",
       "module": 11,
       "concepts": [
-        18,
-        23,
-        15
+        20,
+        17,
+        22
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m3-s2",
+      "flow": [
+        "학생이 말하기 시작",
+        "합성 발화 중지",
+        "수정한 질문 확인"
+      ]
     },
     {
       "id": "m12-s1",
-      "title": "힌트 카드의 표시와 제출",
+      "title": "첫 힌트를 학생이 고를 수 있는 카드로 만들기",
       "module": 12,
       "concepts": [
         3,
         4,
         6
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m2-s6"
     },
     {
       "id": "m12-s2",
-      "title": "화면에 보이면 제출해도 될까?",
+      "title": "생성 중인 카드는 어디까지 보여 줄까?",
       "module": 12,
       "concepts": [
         10,
         11,
         7
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m2-s3",
+      "flow": [
+        "일부 필드 도착",
+        "미리 보기",
+        "제출은 보류"
+      ],
+      "action": "힌트의 제출 조건 바꾸기"
     },
     {
       "id": "m12-s3",
-      "title": "필드가 모두 있어도 제출을 막아야 할 때",
+      "title": "선택지와 정답 인덱스를 함께 검산하기",
       "module": 12,
       "concepts": [
         16,
         4,
         17
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m10-s6"
     },
     {
       "id": "m12-s4",
-      "title": "생성 완료와 제출 가능을 나누기",
+      "title": "다음 문제로 넘어간 뒤 도착한 힌트 처리하기",
       "module": 12,
       "concepts": [
         13,
         9,
         7
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m9-s4",
+      "flow": [
+        "생성 완료",
+        "현재 문항과 정답 검사",
+        "제출 허용 여부"
+      ],
+      "action": "힌트의 제출 조건 바꾸기"
     },
     {
       "id": "m12-s5",
-      "title": "Swift · 힌트 카드의 필드 선언",
+      "title": "HintCard가 보장하는 형식과 힌트의 품질",
       "module": 12,
       "concepts": [
         2,
         4,
         16
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m2-s6",
+      "action": "힌트의 제출 조건 바꾸기"
     },
     {
       "id": "m12-s6",
-      "title": "실습 · 제출을 보류할 조건",
+      "title": "제출을 보류할 이유를 하나씩 바꿔 보기",
       "module": 12,
       "concepts": [
         7,
         8,
         13
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m14-s4",
+      "flow": [
+        "질문과 개념 확인",
+        "정답 노출 검사",
+        "표시 여부 결정"
+      ]
     },
     {
       "id": "m12-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "앱이 모르는 카드가 도착했을 때",
       "module": 12,
       "concepts": [
-        6,
+        17,
         5,
-        17
+        6
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m12-s5",
+      "flow": [
+        "카드 수신",
+        "지원하는 형식인지 확인",
+        "표시 방법 선택"
+      ]
     },
     {
       "id": "m13-s1",
-      "title": "한 번의 답에서 얻을 수 있는 정보",
+      "title": "한 번의 오답에서 무엇을 알 수 있을까?",
       "module": 13,
       "concepts": [
         2,
         1,
         3
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m1-review"
     },
     {
       "id": "m13-s2",
-      "title": "정답을 맞힌 학생이 모두 알고 있었을까?",
+      "title": "맞혔을 때와 틀렸을 때 숙련도는 어떻게 달라질까?",
       "module": 13,
       "concepts": [
-        9,
-        8,
-        15
+        7,
+        6,
+        2
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m6-s2",
+      "flow": [
+        "이전 추정치",
+        "답안 관찰",
+        "숙련도 갱신"
+      ]
     },
     {
       "id": "m13-s3",
-      "title": "75%가 어떻게 77.5%가 될까?",
+      "title": "정답 직후의 75%가 왜 77.5%로 바뀔까?",
       "module": 13,
       "concepts": [
         7,
         6,
         4
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m13-s5"
     },
     {
       "id": "m13-s4",
-      "title": "같은 답안은 한 번만 반영하기",
+      "title": "답안이 두 번 도착해도 한 번만 반영하는 법",
       "module": 13,
       "concepts": [
         17,
         6,
         15
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m9-s4",
+      "flow": [
+        "같은 시도 재전송",
+        "시도 ID 대조",
+        "한 번만 갱신"
+      ]
     },
     {
       "id": "m13-s5",
-      "title": "Swift · 답안으로 숙련도 갱신",
+      "title": "정답과 오답이 코드에서 갈라지는 지점",
       "module": 13,
       "concepts": [
         6,
         7,
         2
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m13-s3"
     },
     {
       "id": "m13-s6",
-      "title": "실습 · 제출 순서와 숙련도",
+      "title": "같은 두 답을 반대로 제출하면 어떻게 될까?",
       "module": 13,
       "concepts": [
         15,
         9,
         16
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m13-s4",
+      "flow": [
+        "첫 번째 답",
+        "바뀐 숙련도",
+        "두 번째 답 반영"
+      ]
     },
     {
       "id": "m13-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "힌트를 언제 한 단계 줄여도 될까?",
       "module": 13,
       "concepts": [
         16,
         11,
         12
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m14-s4",
+      "flow": [
+        "도움받은 풀이",
+        "새 문제에서 확인",
+        "다음 힌트 조절"
+      ]
     },
     {
       "id": "m14-s1",
-      "title": "무엇을 좋은 설명으로 볼까?",
+      "title": "좋은 힌트를 어떻게 구별할까?",
       "module": 14,
       "concepts": [
         13,
         2,
         12
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m10-s1"
     },
     {
       "id": "m14-s2",
-      "title": "평균 점수가 그대로면 품질도 같을까?",
+      "title": "채점하지 못한 요청은 어디에 셀까?",
       "module": 14,
       "concepts": [
         14,
         4,
         5
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m6-review",
+      "flow": [
+        "전체 요청",
+        "채점 가능 문항",
+        "정답 수"
+      ]
     },
     {
       "id": "m14-s3",
@@ -1199,7 +1563,8 @@
         5,
         2
       ],
-      "foundation": 3
+      "foundation": 2,
+      "related": "m10-s5"
     },
     {
       "id": "m14-s4",
@@ -1210,117 +1575,161 @@
         13,
         11
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m12-s6",
+      "flow": [
+        "요청한 도움 수준",
+        "실제 힌트",
+        "정답 노출 판정"
+      ]
     },
     {
       "id": "m14-s5",
-      "title": "Swift · 새로 틀린 문항 추리기",
+      "title": "회귀 문항을 찾는 두 가지 조건",
       "module": 14,
       "concepts": [
         10,
         14,
         18
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m10-s6"
     },
     {
       "id": "m14-s6",
-      "title": "실습 · 회귀 문항 추적",
+      "title": "예측값 하나를 바꾸고 회귀 목록 읽기",
       "module": 14,
       "concepts": [
         5,
         4,
         6
       ],
-      "foundation": 3
+      "foundation": 2,
+      "related": "m14-s3",
+      "flow": [
+        "기존 성공 문항",
+        "새로 실패한 ID",
+        "원문 대조"
+      ]
     },
     {
       "id": "m14-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "정답을 맞힌 튜터가 검산도 했을까?",
       "module": 14,
       "concepts": [
-        0,
+        7,
         9,
-        24
+        20
       ],
-      "foundation": 2
+      "foundation": 2,
+      "related": "m9-s2",
+      "flow": [
+        "검산 요청",
+        "도구 반환 기록 대조",
+        "설명과 실행을 따로 채점"
+      ]
     },
     {
       "id": "m15-s1",
-      "title": "어디서부터 어디까지 잴까?",
+      "title": "학생의 기다림은 어디서 시작될까?",
       "module": 15,
       "concepts": [
         11,
         0,
         10
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m2-s5",
+      "action": "첫 출력과 생성 속도 비교하기"
     },
     {
       "id": "m15-s2",
-      "title": "첫 텍스트가 늦는 것과 생성이 느린 것은 어떻게 구분할까?",
+      "title": "첫 텍스트가 늦을까, 이어지는 설명이 느릴까?",
       "module": 15,
       "concepts": [
         16,
         17,
         14
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m4-review",
+      "flow": [
+        "요청 시작",
+        "첫 텍스트",
+        "응답 완료"
+      ],
+      "action": "첫 출력과 생성 속도 비교하기"
     },
     {
       "id": "m15-s3",
-      "title": "사라진 1초는 어디에서 왔을까?",
+      "title": "첫 실행에서 더 걸린 1초의 출처",
       "module": 15,
       "concepts": [
         12,
         13,
         15
       ],
-      "foundation": 11
+      "foundation": 11,
+      "related": "m5-s4",
+      "action": "첫 출력과 생성 속도 비교하기"
     },
     {
       "id": "m15-s4",
-      "title": "성능을 기록할 때 남기지 않을 정보",
+      "title": "풀이 원문 없이 느렸던 수업 재현하기",
       "module": 15,
       "concepts": [
         29,
         30,
         31
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m3-s2",
+      "flow": [
+        "원문 대신 구간 표시",
+        "경과 시간 계산",
+        "필요한 기록만 보관"
+      ]
     },
     {
       "id": "m15-s5",
-      "title": "Swift · 첫 텍스트 도착 시간 측정",
+      "title": "V10은 어느 순간에 시계를 멈출까?",
       "module": 15,
       "concepts": [
-        17,
+        11,
         16,
-        11
+        17
       ],
-      "foundation": 10
+      "foundation": 10,
+      "related": "m2-s3"
     },
     {
       "id": "m15-s6",
-      "title": "실습 · 응답 시간과 두 학생의 힌트",
+      "title": "기기에서 첫 요청과 반복 요청 비교하기",
       "module": 15,
       "concepts": [
         0,
         1,
         5
       ],
-      "foundation": 6
+      "foundation": 6,
+      "related": "m14-s1",
+      "flow": [
+        "앱 재실행 직후 3회",
+        "연속 실행 10회",
+        "구간별 시간 비교"
+      ]
     },
     {
       "id": "m15-review",
-      "title": "핵심 정리와 연습 문제",
+      "title": "한 수업을 마친 뒤, 두 학생에게 건넬 질문",
       "module": 15,
       "concepts": [
+        11,
         18,
-        19,
-        20
+        29
       ],
-      "foundation": 7
+      "foundation": 7,
+      "related": "m1-review"
     }
   ]
 }

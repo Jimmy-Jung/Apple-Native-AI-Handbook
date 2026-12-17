@@ -14,7 +14,8 @@ async (page) => {
       await tab.locator('[data-key="m1-s1"]').waitFor()
       await tab.mouse.move(1100, height / 2)
       const seen = []
-      for (let i = 0; i < 45; i++) {
+      // 긴 절에서도 실제 휠 입력으로 각 경계를 순서대로 지나는지 확인한다.
+      for (let i = 0; i < 120; i++) {
         const { key, last, remaining } = await tab.evaluate(() => ({
           key: document.querySelector('#toc-list [aria-current]').dataset.section,
           last: document.querySelector('main').lastElementChild.dataset.key,

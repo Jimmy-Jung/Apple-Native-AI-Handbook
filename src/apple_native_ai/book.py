@@ -2,6 +2,7 @@
 from base64 import b64encode
 import json
 import re
+from html import escape
 from pathlib import Path
 
 from atlas import assemble_site
@@ -78,28 +79,48 @@ def manuscript(root):
         if not source or not item["title"].strip():
             raise ValueError(f"빈 절 · {key}")
         for name in ("Run.swift", "HintScore.mlmodel"):
-            slot = "{{download:" + name + "}}"
+            slot = f'href="../../../practice/Example/{name}"'
             if slot in source:
                 encoded = b64encode((root / "practice" / "Example" / name).read_bytes()).decode()
-                source = source.replace(slot, "data:application/octet-stream;base64," + encoded)
+                source = source.replace(slot, f'href="data:application/octet-stream;base64,{encoded}"')
         for token in re.findall(r"{{(.*?)}}", source):
             if token not in {"figure", "lab:lab", "lab:route", "lab:loop", *(f"swift:{i}" for i in expected)}:
                 raise ValueError(f"{key} · 지원하지 않는 블록 {token}")
         # 기존 코드 블록 안의 빈 줄은 Markdown 문단으로 나누지 않는다.
         blocks = re.split(r"(<div class=\"handbook-code\">.*?</pre></div>)", source, flags=re.S)
-        item["body"] = "".join(b if n % 2 else md.render(b) for n, b in enumerate(blocks))
+        rendered = "".join(b if n % 2 else md.render(b) for n, b in enumerate(blocks))
+        if not item["module"]:
+            item["body"] = rendered
+            continue
+        # 웹에서는 문제 바로 옆에 실험을 열고, 인쇄판에서는 해설까지 펼친다.
+        body, _, exercise = rendered.partition("<h2>직접 해 보기</h2>")
+        if (body.count("<h2") < 2 or not exercise.startswith("\n<p>")
+                or exercise.count("<summary>해설 보기</summary>") != 1
+                or "<h2>" in exercise):
+            raise ValueError(f"절별 설명과 직접 해 보기, 해설 확인 · {key}")
+        if flow := item.get("flow"):
+            if len(flow) != 3 or not all(flow):
+                raise ValueError(f"사례의 세 단계 확인 · {key}")
+            steps = "".join(f"<li>{escape(label)}</li>" for label in flow)
+            diagram = f'<ol class="lesson-flow" aria-label="사례의 흐름">{steps}</ol>'
+            body = body.replace("<h2", diagram + "\n<h2", 1)
+        item["body"] = body
+        item["exercise"] = exercise.strip()
     if remaining:
         extra = ", ".join(str(p.relative_to(content)) for p in sorted(remaining))
         raise ValueError(f"목차에 없는 원고입니다 · {extra}")
+    for item in data["sections"][1:]:
+        if item["related"] not in seen - {"intro", item["id"]}:
+            raise ValueError(f"함께 읽기 대상 확인 · {item['id']}")
     groups = [s["module"] for s in data["sections"]]
     sequence = [mid for i, mid in enumerate(groups) if not i or mid != groups[i - 1]]
     if sequence != [0, *(c["id"] for c in chapters)] or groups.count(0) != 1 or data["sections"][0]["id"] != "intro":
         raise ValueError("도입과 장 순서 확인")
     for c in chapters:
         mid = c["id"]
-        required = {f"m{mid}-s6", f"m{mid}-review"}
-        if not required <= seen or not 1 <= c["part"] <= len(data["parts"]):
-            raise ValueError(f"M{mid} · 본문 실습과 마무리 절, 소속 부 확인")
+        local_ids = {s["id"] for s in data["sections"] if s["module"] == mid}
+        if c["workshop"] not in local_ids or not 1 <= c["part"] <= len(data["parts"]):
+            raise ValueError(f"M{mid} · 실습 위치와 소속 부 확인")
     foundations = content / "foundations"
     remaining = set(foundations.glob("*.md"))
     for topic in data["topics"]:

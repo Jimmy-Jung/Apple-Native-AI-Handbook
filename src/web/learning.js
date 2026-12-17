@@ -42,25 +42,14 @@ function conceptLinks(p) {
     `<details><summary>${esc(m.terms[i][0])}</summary><p>${esc(m.terms[i][1])}</p>${link(termKey(p.c, i), '개념 사전에서 보기', 'textlink')}</details>`
   ).join('')
 }
-function sectionReview(p) {
-  const m = p.c.m, [i] = p.concepts
-  return `<section class="study-block" aria-label="절별 개념 확인">
-    <div class="study-heading"><b>${link(termKey(p.c, i), esc(m.terms[i][0]), 'textlink')}</b>
-    ${link('map/' + p.key, '지식맵', 'textlink')}</div>
-    ${pathDiagram(m, i)}
-    <details class="recall"><summary>개념 확인 · 이 흐름을 튜터에 적용하면?</summary>
-      <p>${esc(m.examples[i])}</p><p>${esc(m.terms[i][1])}</p>
-      ${link('foundation-' + p.foundation, '기초 설명 · ' + topics[p.foundation][1], 'textlink')}
-    </details></section>`
-}
 function sectionLab(p) {
   const m = p.c.m
   const indexes = p.concepts.slice(0, 3)
   const correct = indexes[0]
   indexes.sort((a,b) => a - b)
   const choices = indexes.map(i => `<button class="study-choice" data-choice="${i}">${esc(m.terms[i][0])}</button>`).join('')
-  return `<div class="study-question"><b>사례에 쓰인 개념 찾기</b><p>${esc(m.examples[correct])}</p>${choices}
-    <p role="status"></p></div>${panelLab(p.c)}<div class="lab-links">${experimentsFor(p.c)}</div>`
+  return `${panelLab(p.c)}<div class="study-question"><b>사례에 쓰인 개념 찾기</b><p>${esc(m.examples[correct])}</p>${choices}
+    <p role="status"></p></div><div class="lab-links">${experimentsFor(p.c)}</div>`
 }
 function dictionarySearch() {
   return `<label class="study-search">용어와 예시 검색<input type="search" id="term-query" placeholder="예: KV Cache, 검색 순위"></label>

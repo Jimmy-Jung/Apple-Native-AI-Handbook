@@ -1531,7 +1531,57 @@ body:not(.book-mode) #main {
 .study-folder { border-bottom: 1px solid var(--line); padding: 16px 0 }
 .study-search { display: grid; gap: 8px; margin-block: 16px }
 #main [data-dictionary] [hidden], #main [data-dictionary][hidden], #page-controls [hidden] { display: none }
-#main .leaf .study-block details.recall { border: 0; padding: 0; margin: 14px 0 0 }
+#main .leaf .lesson-task {
+  border-left: 3px solid var(--blue-ink);
+  background: var(--tint);
+  padding: 16px 20px;
+  margin: 28px 0 20px;
+}
+#main .leaf .lesson-task h2 {
+  margin: 0;
+  font-size: 1.06em;
+  color: var(--blue-ink);
+}
+#main .leaf .lesson-task details { border: 0; margin: 12px 0 0; padding: 0 }
+#main .leaf .lesson-task p:last-child { margin-bottom: 0 }
+#main .leaf .lesson-task .book-practice { margin: 8px 0 0 }
+#main .leaf .connection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: .88em;
+  margin-top: 16px;
+}
+#main .lesson-flow {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 14px 0;
+  margin: 22px 0;
+  border-block: 1px solid var(--line);
+  gap: 28px;
+}
+#main .lesson-flow li {
+  position: relative;
+  text-align: center;
+  flex: 1;
+  color: var(--blue-ink);
+  font-size: .92em;
+  font-weight: 620;
+  line-height: 1.55;
+  margin: 0;
+}
+#main .lesson-flow li + li::before {
+  position: absolute;
+  content: '→';
+  left: -14px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 600px) {
+  #main .lesson-flow { flex-direction: column; gap: 24px }
+  #main .lesson-flow li + li::before { top: -12px; left: 50%; transform: translate(-50%, -50%) rotate(90deg) }
+}
 #main .study-detail h1, #main .study-heading a, #book-tools summary { overflow-wrap: anywhere }
 @media (max-width: 620px) {
   .study-block, .study-question { padding: 15px }

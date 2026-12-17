@@ -54,9 +54,9 @@ function codeBlock(label, code) {
 function excerpt(v) {
   return codeBlock(`TutorLab　/　V${v.id} · ${v.file} ${v.line}행`, v.code)
 }
-const pages = data.sections.map(({ id: key, title, module, body, labId, concepts, foundation }, pos) => {
+const pages = data.sections.map(({ id: key, module, ...section }, pos) => {
   const c = byModule(module)
-  const p = { key, title, c, body, labId, concepts, foundation, pos, num: c ? c.n + '.' + (c.pages.length + 1) : '' }
+  const p = { key, c, ...section, pos, num: c ? c.n + '.' + (c.pages.length + 1) : '' }
   if (c) c.pages.push(p)
   return p
 })

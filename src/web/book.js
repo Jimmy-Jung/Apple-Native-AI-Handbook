@@ -254,7 +254,7 @@ function cover() {
          .map((c) =>
            link(
              c.pages[0].key,
-             `<span>${c.n}장</span><div>${c.title}<div class="small">M${pad(c.id)}　·　${outcomes[c.id - 1]}${state.applied[c.id] ? '　✓ 적용 확인' : ''}</div></div><small>${count(c.pages)} / ${c.pages.length}</small>`,
+             `<span>${c.n}장</span><div>${c.title}<div class="small">${outcomes[c.id - 1]}${state.applied[c.id] ? '　✓ 적용 확인' : ''}</div></div><small>${count(c.pages)} / ${c.pages.length}</small>`,
              ''
            )
          )
@@ -263,7 +263,6 @@ function cover() {
    .join('')}<h3>학습 자료</h3>${resourcesMenu.map(([id, t]) => link(id, t, '')).join('')}</div>`
 }
 const appliedCount = () => chapters.filter((c) => state.applied[c.id]).length
-const sectionKey = (c) => 'm' + c.id + '-s6'
 const exerciseFor = (v) => chapters.find((c) => c.projects.includes(v))
 function quiz(c, transfer = false) {
   const [topic, scene, q, yes, no, why, wrong] = lessons[c.n - 1]
@@ -334,7 +333,7 @@ function troubleshoot(c) {
  ${incidentIDs[c.id - 1].map((i) => diagnosis(i)).join('')}</div>`
 }
 function practice(v) {
-  return `<details class="practice" ${simulated.includes(v.id) ? '' : `data-anchor="try-v${v.id}" open`}>
+  return `<details class="practice" ${simulated.includes(v.id) ? '' : `data-anchor="try-v${v.id}"`}>
  <summary>TutorLab V${v.id}　${v.title}</summary><small>${v.dep} · ${v.file} ${v.line}행</small>
  <p>${v.steps}</p><details><summary>Swift 코드와 대조하기</summary>${excerpt(v)}</details>
  <details><summary>완료 기준과 확장 과제</summary><p>${v.done}</p><p><b>확장 과제</b>　${v.more}</p></details>
@@ -444,35 +443,32 @@ function readButton(p) {
   return `<button class="btn read-toggle" aria-pressed="${read}">${icon('check', 17)}${read ? '읽음 표시 취소' : '읽음으로 표시'}</button>`
 }
 function lesson(p) {
-  const c = p.c,
-    first = c && p === c.pages[0],
-    last = c && p === c.pages.at(-1)
-  const path = c
-    ? `<b>${c.part}부</b> ${parts[c.part - 1]} ${icon('chev', 14)} ${c.n}장　${c.title}`
-    : '들어가며'
-  const practice = c && p.key === sectionKey(c)
-  const resources = c
-    ? `<details class="extra"><summary>참고 자료와 실습</summary>
-    <div class="row wrap">${link('m' + c.id + '-s7', '개념 사전에서 보기 ' + icon('arrow', 15), 'btn')}
-    ${link(sectionKey(c), '실습', 'btn') + link('fix-m' + c.id, '문제 해결', 'btn') + link('m' + c.id + '-review', '적용 문제', 'btn')}</div>
-    ${guideLinks(c.m)}</details>`
+  const c = p.c, first = p === c.pages[0], last = p === c.pages.at(-1)
+  const practice = p.key === c.workshop
+  const path = `<b>${c.part}부</b> ${parts[c.part - 1]} ${icon('chev', 14)} ${c.n}장　${c.title}`
+  const related = pageIndex.get(p.related)
+  const experiment = p.action
+    ? `<button class="book-practice" aria-controls="book-tools">${icon('lab', 16)} ${esc(p.action)} ${icon('arrow', 15)}</button>`
     : ''
   return `<article class="reading textbook leaf" data-key="${p.key}" data-book-id="${p.key}" tabindex="-1">
     <div class="book-part">${path}</div>
-    <h1>${c ? `<span>${p.num}</span> ` : ''}${p.title}${first ? ` <small>${esc(c.m.en)}</small>` : ''}</h1>
-    ${practice ? workshop(c) : ''}
-    <div class="lessonText" ${p.key === 'm8-s6' ? 'data-anchor="citation-check"' : ''}>${bodyHTML(p)}</div>
-    ${
-      first
-        ? `<button class="book-practice" aria-controls="book-tools">${icon('lab', 16)} 실험하기 ${icon('arrow', 15)}</button>
-      <p class="book-apply"><b>학습 목표</b>　${outcomes[c.id - 1]}</p>${quiz(c)}`
-        : ''
-    }
-    ${practice ? troubleshoot(c) : ''}
+    <h1><span>${p.num}</span> ${esc(p.title)}${first ? ` <small>${esc(c.m.en)}</small>` : ''}</h1>
+    <div class="lessonText">${bodyHTML(p)}</div>
+    <section class="lesson-task" ${practice && c.id === 8 ? 'data-anchor="citation-check"' : ''}>
+      <h2>직접 해 보기</h2>
+      ${p.exercise.replace('<details>', experiment + '<details>')}
+    </section>
+    ${practice ? workshop(c) + troubleshoot(c) : ''}
+    ${first ? `<details class="extra"><summary>이 장의 질문 · ${esc(lessons[c.n - 1][0])}</summary>${quiz(c)}</details>` : ''}
     ${last ? quiz(c, true) + memo('m' + c.id, '장 전체 메모') : ''}
-    ${sectionReview(p)}
-    ${resources}
+    <details class="extra"><summary>참고 자료와 실습</summary>
+      <div class="row wrap">${link('map/' + p.key, '이 절의 지식맵', 'textlink')}
+      ${link(c.workshop, '실습으로 이동', 'textlink')}
+      ${link('m' + c.id + '-s7', '개념 사전', 'textlink')}</div>
+      ${guideLinks(c.m)}
+    </details>
     <div class="book-mark">${readButton(p)}</div>
+    ${related ? `<aside class="connection"><b>함께 읽기</b> ${pageLink(related)}</aside>` : ''}
     </article>`
 }
 function finish() {
@@ -595,7 +591,7 @@ function results() {
       p.num,
       p.title,
       c?.title || '들어가며',
-      p.body.replace(/{{swift:(\d+)}}/g, (_, i) => P[i].code).replace(/<[^>]*>/g, ' ') + extra
+      (p.body + (p.exercise || '')).replace(/{{swift:(\d+)}}/g, (_, i) => P[i].code).replace(/<[^>]*>/g, ' ') + extra
     )
   }
   topics.forEach((t, i) => add('foundation-' + i, '기초', t[1], t[2]))
@@ -650,7 +646,7 @@ function notes() {
    .map((p) => list('book/' + p.key + '/memo', p.num, p.title, '메모 편집 · ' + esc(state.notes[p.key])))
    .join('')}
  ${!bookmarks.length && !sections.some((p) => state.notes[p.key]) ? '<p>교재에서 북마크를 누르거나 메모를 남기면 여기에 표시됩니다.</p>' : ''}
- <h2>적용 문제</h2><div class="row">${chapters.map((c) => link('m' + c.id + '-review', c.n + '장' + (state.applied[c.id] ? ' ✓' : ''), 'pill')).join('')}</div>
+ <h2>적용 문제</h2><div class="row">${chapters.map((c) => link(c.pages.at(-1).key, c.n + '장' + (state.applied[c.id] ? ' ✓' : ''), 'pill')).join('')}</div>
  <h2>읽은 절과 장·실습 기록</h2>` +
     (records
       .filter(([id]) => (state.notes[id] && !pages.some((p) => p.key === id)) || done(id))

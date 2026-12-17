@@ -22,9 +22,9 @@ function experimentsFor(c) {
   return (
     direct +
     practice +
-    link(sectionKey(c), '본문에서 직접 확인하기', '') +
+    link(c.workshop, pageIndex.get(c.workshop).title, '') +
     link('fix-m' + c.id, '예상과 다를 때', '') +
-    link('m' + c.id + '-review', '적용 문제', '')
+    link(c.pages.at(-1).key, '장 적용 문제', '')
   )
 }
 function modelControls(key) {
@@ -38,7 +38,8 @@ function modelControls(key) {
       slider('first', '첫 토큰까지 걸린 시간 (ms)', 50, 2000, 350, 50) +
       slider('rate', '이후 생성 속도 (토큰/초)', 1, 100, 25),
     ranking:
-      slider('rank', '32쪽의 단어 검색 순위', 1, 5, 2) + check('semantic', '의미 검색에서 32쪽을 1위로 발견')
+      slider('rank', '32쪽의 단어 검색 순위', 1, 5, 2) + check('semantic', '의미 검색에서 32쪽을 1위로 발견') +
+      slider('constant', '순위에 더하는 상수 k', 1, 60, 60)
   }
   return cases[key] ? `<div class="box" data-model="${key}">${cases[key]}<output></output></div>` : ''
 }
@@ -85,11 +86,16 @@ function calculate(box) {
       text = `첫 출력 ${value('first')}ms · 초당 ${value('rate')}토큰<br>총 101토큰을 받는 시간은 ${value('first') / 1000}초 + 100 ÷ ${value('rate')} = ${(value('first') / 1000 + 100 / value('rate')).toFixed(2)}초입니다. 첫 토큰과 이후 100개를 나눠 계산했습니다.`
       break
     case 'ranking': {
-      const rank = value('rank'),
+      const rank = value('rank'), k = value('constant'),
         semantic = on('semantic')
-      const score = 1 / (60 + rank) + (semantic ? 1 / 61 : 0),
-        other = 1 / (rank === 1 ? 62 : 61)
-      text = `단어 검색 ${rank}위 · 32쪽 점수 1/(60+${rank})${semantic ? ' + 1/61' : ''} = ${score.toFixed(5)}<br>19쪽 점수 ${other.toFixed(5)} · ${score > other ? '32' : '19'}쪽부터 확인합니다. 19쪽은 단어 검색에서만 발견했고 32쪽이 1위일 때는 2위입니다. TutorLab V5에는 단어 검색만 구현되어 있습니다.`
+      const score = 1 / (k + rank) + (semantic ? 1 / (k + 1) : 0)
+      const other = 1 / (k + (rank === 1 ? 2 : 1))
+      const a = 1 / (k + 1), b = 2 / (k + 4)
+      text = `단어 검색 ${rank}위 · 32쪽 점수 1/(${k}+${rank})${semantic ? ' + 1/' + (k + 1) : ''} = ${score.toFixed(5)}
+        <br>19쪽 점수 ${other.toFixed(5)} · ${score > other ? '32' : '19'}쪽부터 확인합니다. 19쪽은 단어 검색에서만 발견했고 32쪽이 1위일 때는 2위입니다.
+        <p><b>8.3절의 반례 · k = ${k}</b><br>한 목록에서 1위인 A는 ${a.toFixed(5)}, 두 목록에서 각각 4위인 B는 ${b.toFixed(5)}입니다.
+        ${a === b ? '두 문서가 동점입니다.' : (a > b ? 'A' : 'B') + '를 먼저 읽습니다.'}</p>
+        <small>TutorLab V5에는 단어 검색만 구현되어 있습니다.</small>`
     }
   }
   box.querySelector('output').innerHTML = text

@@ -108,11 +108,29 @@ th,
 button {
   display: none;
 }
-.review {
+.exercise {
   break-inside: avoid;
-  border-top: 1px solid #b8c8e4;
-  margin-top: 4mm;
+  border-left: 2pt solid #155ad9;
+  margin: 5mm 0;
+  padding: 2mm 4mm;
+  background: #f1f6ff;
 }
+.exercise h4 { color: #114da7; margin: 0 }
+.exercise p { margin: 1.5mm 0 }
+.source { font-size: 9.5pt; color: #435778 }
+.source:has(+ pre) { break-after: avoid }
+.lesson-flow {
+  display: flex;
+  gap: 8mm;
+  padding: 3mm 0;
+  list-style: none;
+  break-inside: avoid;
+  color: #12488d;
+  border-block: 1px solid #d1def0;
+  font-size: 10pt;
+}
+.lesson-flow li { flex: 1; text-align: center; position: relative; margin: auto }
+.lesson-flow li + li::before { content: '→'; position: absolute; left: -6mm }
 @page {
   @bottom-center {
     content: counter(page);
@@ -122,3 +140,8 @@ button {
     color: #566f94;
   }
 }
+.preface { font-size: 10.5pt; line-height: 1.56 }
+.preface h2 { padding-top: 3mm; margin-bottom: 4mm }
+.preface h3 { margin-top: 4mm }
+.preface p, .preface blockquote, .preface ol { margin-block: 2mm }
+.preface blockquote { margin-inline: 0; color: #114da7 }

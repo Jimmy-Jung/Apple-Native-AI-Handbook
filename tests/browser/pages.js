@@ -94,6 +94,13 @@ async (page) => {
           if (document.documentElement.scrollWidth > innerWidth + 1) wide.push(id)
           if (!el?.querySelector('.lessonText')?.textContent.trim() || el?.innerText.includes('{{'))
             blocks.push(id)
+          if (id !== 'intro') {
+            const task = el?.querySelector('.lesson-task')
+            const related = el?.querySelector('.connection a')
+            if (!task?.querySelector('details > summary') || !task.querySelector('details > p') ||
+                !related || !data.sections.some(s => '#' + s.id === related.hash))
+              blocks.push(id + ' 과제·연결')
+          }
           if (el) checkLayout(el, id)
           tested++
         }
