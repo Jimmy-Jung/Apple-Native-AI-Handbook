@@ -39,7 +39,7 @@ def reader_edition(root, output):
     parts, chapters = data["parts"], data["chapters"]
     order = {c["id"]: i for i, c in enumerate(chapters, 1)}
     edition = ['<h1>Apple Native AI Engineering Handbook</h1>',
-               '<p>JunyoungJung · 2026-12-16　/　5부 15장 108절</p>']
+               '<p>JunyoungJung · 2026-12-17　/　5부 15장 108절</p>']
     for i, part in enumerate(parts, 1):
         edition.append(f"<h3>{i}부　{escape(part)}</h3>")
         for c in chapters:
@@ -65,7 +65,7 @@ def reader_edition(root, output):
         if section["id"].endswith("-review"):
             edition.append('<div class="review">')
         edition.append(f'<h3 id="{section["id"]}">{number}{escape(section["title"])}</h3>')
-        body = section["body"].replace("<h2>", "<h4>").replace("</h2>", "</h4>")
+        body = re.sub(r"<h2\b", "<h4", section["body"]).replace("</h2>", "</h4>")
         if "{{figure}}" in body:
             module = data["M"][mid - 1]
             name = f"figures/m{mid}.svg"
@@ -93,6 +93,32 @@ def reader_edition(root, output):
             edition.append(f'<p><b>적용 문제</b>　{escape(data["prompts"][mid-1])}</p>'
                            f'<p><b>해설</b>　{escape(data["explanations"][mid-1])}</p></div>')
     edition.extend(['<h2 id="setup">실습 환경 준비</h2>', data["guides"]["setup"]])
+    edition.append('<p><a href="https://jimmy-jung.github.io/Apple-Native-AI-Handbook/Apple-Native-AI-Atlas.zip">'
+                   '실습 자료 ZIP 내려받기</a> · 압축을 풀면 Example과 TutorLab 폴더가 있다. '
+                   '웹 모의 실험은 <a href="https://jimmy-jung.github.io/Apple-Native-AI-Handbook/">온라인 교재</a>에서 연다.</p>')
+    # 장 순서가 바뀌어도 각 모듈의 참고 자료를 따라간다.
+    references = {
+        1: ("foundationmodels/detecting-available-apple-foundation-models", "Apple 모델별 지원 조건"),
+        2: ("foundationmodels/languagemodelsession", "LanguageModelSession"),
+        3: ("pcc", "Private Cloud Compute 접근 조건"),
+        6: ("coreml", "Core ML"),
+        4: ("mlx", "MLX 배열과 메모리"),
+        5: ("repo", "Apple Core AI 모델과 Swift 패키지"),
+        7: ("swiftlm", "MLX Swift LM"),
+        8: ("rag", "검색 증강 생성 논문"),
+        9: ("foundationmodels/tool", "Foundation Models의 Tool"),
+        10: ("qlora", "QLoRA 논문"),
+        11: ("speech", "Speech"),
+        12: ("foundationmodels/generable", "Generable"),
+        13: ("bkt", "지식 추적과 숙련도 추정 논문"),
+        14: ("evaluations", "Evaluations"),
+        15: ("metrickit", "MetricKit"),
+    }
+    edition.append('<h2>장별 참고 자료</h2><ol>')
+    for chapter in chapters:
+        key, label = references[chapter["id"]]
+        edition.append(f'<li>{escape(chapter["title"])} · <a href="{escape(data["R"][key])}">{escape(label)}</a></li>')
+    edition.append('</ol>')
     text = "\n".join(edition)
     css = (root / "src/web/print.css").read_text()
     (output / "print.html").write_text('<!doctype html><html lang="ko"><meta charset="utf-8">'
